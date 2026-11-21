@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "  D",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "B": {
+      "item": "forbiddenmagic:dreamwood_rod"
+    },
+    "D": {
+      "item": "botania:pixie_dust"
+    }
+  },
+  "vis": 156,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "research": {
+    "entry": "forbiddenmagic:rod_dreamwood"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:dreamwood_staff_rod"
+  }
+}

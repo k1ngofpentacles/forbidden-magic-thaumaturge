@@ -369,7 +369,9 @@ def tag(path, values):
 tag('data/curios/tags/item/ring.json', [f'{NS}:ring_nutrition'])
 tag('data/curios/tags/item/necklace.json', [f'{NS}:sub_collar'])
 tag(f'data/{T}/tags/item/scribing_tools.json', [f'{NS}:crystalwell', f'{NS}:primewell'])
-tag(f'data/{T}/tags/item/wand_rods.json', [f'{NS}:tainted_rod', f'{NS}:infernal_rod', f'{NS}:profane_rod', f'{NS}:equivalent_rod'])
+tag(f'data/{T}/tags/item/wand_rods.json', [f'{NS}:tainted_rod', f'{NS}:infernal_rod', f'{NS}:profane_rod', f'{NS}:equivalent_rod']
+    # Botania rods exist only with Botania (gen_botania_data.py)
+    + [{'id': f'{NS}:{r}', 'required': False} for r in ('livingwood_rod', 'dreamwood_rod', 'dreamwood_staff_rod')])
 tag(f'data/{T}/tags/item/wand_caps.json', [f'{NS}:alchemical_cap'])
 tag(f'data/{T}/tags/item/taint_tools.json', [f'{NS}:taint_shovel', f'{NS}:taint_pickaxe'])
 w(f'data/{T}/data_maps/item/warp.json', {'values': {f'{NS}:wrath_cage': {'amount': 5}, f'{NS}:taint_sapling': {'amount': 1}}})

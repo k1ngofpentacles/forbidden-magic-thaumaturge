@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.cap_terrasteel.title",
+  "parents": [
+    "forbiddenmagic:cap_manasteel"
+  ],
+  "column": 3,
+  "row": 2,
+  "icons": [
+    "forbiddenmagic:terrasteel_cap"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.cap_terrasteel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.cap_terrasteel.stage_1"
+    }
+  ],
+  "complexity": 1,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ]
+}

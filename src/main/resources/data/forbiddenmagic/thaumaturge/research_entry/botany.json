@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.botany.title",
+  "parents": [],
+  "column": -3,
+  "row": 3,
+  "icons": [
+    "botania:lexicon"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.botany.stage_0"
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "round",
+    "autounlock"
+  ]
+}

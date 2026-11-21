@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.rod_livingwood.title",
+  "parents": [
+    "forbiddenmagic:botany",
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion"
+  ],
+  "column": -1,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:livingwood_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.rod_livingwood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.rod_livingwood.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/livingwood_inert_rod"
+      ],
+      "warp": 2
+    }
+  ],
+  "complexity": 2,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ]
+}

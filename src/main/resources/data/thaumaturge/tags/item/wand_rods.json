@@ -4,6 +4,18 @@
     "forbiddenmagic:tainted_rod",
     "forbiddenmagic:infernal_rod",
     "forbiddenmagic:profane_rod",
-    "forbiddenmagic:equivalent_rod"
+    "forbiddenmagic:equivalent_rod",
+    {
+      "id": "forbiddenmagic:livingwood_rod",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:dreamwood_rod",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:dreamwood_staff_rod",
+      "required": false
+    }
   ]
 }

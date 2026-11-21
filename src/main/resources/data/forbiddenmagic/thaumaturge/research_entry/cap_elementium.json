@@ -1,0 +1,60 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.cap_elementium.title",
+  "parents": [
+    "forbiddenmagic:rod_dreamwood"
+  ],
+  "column": 3,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:elementium_cap"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.cap_elementium.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.cap_elementium.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/elementium_inert_cap",
+        "forbiddenmagic:infusion/elementium_cap"
+      ]
+    }
+  ],
+  "complexity": 3,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 4
+    }
+  ]
+}

@@ -6,3 +6,4 @@ Required:
 
 Both are already in the moving castle pack's `mods` folder (and in `thaumic-concilium/libs`): copy them across.
 Thaumaturge Tinker and Thaumic Additions CE are optional at runtime and not needed to compile.
+- Botania Revived 2.0.4 (`Botania-Revived-1.21.1-2.0.4-NeoForge.jar`, optional: mana API for the livingwood and dreamwood rods)

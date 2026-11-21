@@ -53,6 +53,12 @@ public final class FmItems {
    public static final DeferredItem<Item> PROFANE_ROD;
    @Nullable
    public static final DeferredItem<Item> WITCHWOOD_STAFF_ROD;
+   /** Botania rods; null without Botania. */
+   public static final DeferredItem<Item> LIVINGWOOD_ROD;
+   public static final DeferredItem<Item> LIVINGWOOD_INERT_ROD;
+   public static final DeferredItem<Item> DREAMWOOD_ROD;
+   public static final DeferredItem<Item> DREAMWOOD_INERT_ROD;
+   public static final DeferredItem<Item> DREAMWOOD_STAFF_ROD;
    public static final DeferredItem<Item> TAINT_SHOVEL;
    public static final DeferredItem<Item> TAINT_PICKAXE;
    public static final DeferredItem<Item> CRYSTALWELL;
@@ -117,6 +123,20 @@ public final class FmItems {
       } else {
          WITCHWOOD_ROD = null;
          WITCHWOOD_STAFF_ROD = null;
+      }
+
+      if (ModList.get().isLoaded("botania")) {
+         LIVINGWOOD_ROD = ITEMS.registerItem("livingwood_rod", p -> HostAdapterRegistry.requireItemFactories().createWandPart("livingwood_rod", p));
+         LIVINGWOOD_INERT_ROD = ITEMS.registerSimpleItem("livingwood_inert_rod");
+         DREAMWOOD_ROD = ITEMS.registerItem("dreamwood_rod", p -> HostAdapterRegistry.requireItemFactories().createWandPart("dreamwood_rod", p));
+         DREAMWOOD_INERT_ROD = ITEMS.registerSimpleItem("dreamwood_inert_rod");
+         DREAMWOOD_STAFF_ROD = ITEMS.registerItem("dreamwood_staff_rod", p -> HostAdapterRegistry.requireItemFactories().createWandPart("dreamwood_staff_rod", p));
+      } else {
+         LIVINGWOOD_ROD = null;
+         LIVINGWOOD_INERT_ROD = null;
+         DREAMWOOD_ROD = null;
+         DREAMWOOD_INERT_ROD = null;
+         DREAMWOOD_STAFF_ROD = null;
       }
 
       PROFANE_ROD = ITEMS.registerItem("profane_rod", p -> HostAdapterRegistry.requireItemFactories().createWandPart("profane_rod", p));

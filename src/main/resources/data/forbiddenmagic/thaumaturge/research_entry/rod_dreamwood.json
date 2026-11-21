@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.rod_dreamwood.title",
+  "parents": [
+    "forbiddenmagic:rod_livingwood",
+    "thaumaturge:rod_silverwood"
+  ],
+  "column": 1,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:dreamwood_staff_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.rod_dreamwood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.rod_dreamwood.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/dreamwood_inert_rod",
+        "forbiddenmagic:arcane_workbench/dreamwood_staff_rod"
+      ]
+    }
+  ],
+  "complexity": 2,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    }
+  ]
+}

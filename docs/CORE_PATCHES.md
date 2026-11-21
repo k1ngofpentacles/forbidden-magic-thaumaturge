@@ -9,6 +9,7 @@ unchanged except:
 |---|---|---|
 | `ForbiddenMagic.java` | Installs `TtHostAdapter`; registers Thaumaturge wand parts, the Blink spell part, the Wrath Cage conduit capability, the enchantment infusion serializer and the infernum fallback pack | Composition root for the new host |
 | `FmItems.java` | Rod and cap items come from `HostItemFactoryServices.createWandPart` | Thaumaturge needs `ItemWandRod`/`ItemWandCap` items bound to its wand part registries |
+| `FmItems.java` (Botania) | Registers `livingwood_rod`, `livingwood_inert_rod`, `dreamwood_rod`, `dreamwood_inert_rod` and `dreamwood_staff_rod` when Botania is loaded | Forbidden Magic's original Botania rods; their wand parts are host-side (`TtWands.botaniaRod`, `integration/botania/BotaniaMana`) |
 | `integration/runtime/HostItemFactoryServices.java` | New default method `createWandPart(name, properties)` | As above; other hosts keep plain items |
 | `FmSpawnerMobs.java` | `thaumcraft:*` entity ids → Thaumaturge's (taint spider → mind spider, plus taint crawler, taintacle, brainy husk/drowned, cultist ranger) | Wrath Cage imprint list |
 | `FmEnchantmentEffects.java` | Corrupting checks for `thaumaturge` drops instead of `thaumcraft` | Infused stone drops |

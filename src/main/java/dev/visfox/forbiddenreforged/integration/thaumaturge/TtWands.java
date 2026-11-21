@@ -20,6 +20,8 @@ import dev.visfox.forbiddenreforged.core.wand.WandPartsAccess;
 import dev.visfox.forbiddenreforged.core.wand.WandRodKind;
 import dev.visfox.forbiddenreforged.core.wand.WandVisAccess;
 import dev.visfox.forbiddenreforged.integration.api.HostAdapterRegistry;
+import dev.visfox.forbiddenreforged.integration.botania.BotaniaMana;
+import net.neoforged.fml.ModList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,6 +67,14 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
                 ROD_ITEMS.put(rod.item().path(), name);
             }
         }
+        if (ModList.get().isLoaded("botania")) {
+            // Forbidden Magic's Botania rods (ForbiddenItems, 1.7.10): livingwood wand 100, dreamwood wand 100,
+            // dreamwood staff 250 with runes; all refill from mana (BotaniaMana). Not in the shared catalog because
+            // they only exist alongside Botania.
+            botaniaRod("livingwood", 100, 12, false, "livingwood_rod");
+            botaniaRod("dreamwood", 100, 12, false, "dreamwood_rod");
+            botaniaRod("dreamwood", 250, 25, true, "dreamwood_staff_rod");
+        }
         for (WandMaterialCatalog.CapDefinition cap : WandMaterialCatalog.caps()) {
             ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(cap.texture().namespace(), cap.texture().path());
             List<ResourceKey<IAspect>> special = cap.aspects().stream().map(TtAspects::key).toList();
@@ -77,6 +87,15 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
     }
 
     private TtWands() {
+    }
+
+    private static void botaniaRod(String tag, int capacity, int cost, boolean staff, String item) {
+        String name = staff ? tag + "_staff" : tag;
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "textures/model/wand_rod_" + tag + ".png");
+        ResourceLocation gate = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "rod_" + tag);
+        ROD_HOLDERS.put(name, RODS.register(name, () -> new WandRod(capacity, cost, texture,
+                (stack, player) -> BotaniaMana.refillOnHotbar(stack, player), false, staff, staff, gate)));
+        ROD_ITEMS.put(item, name);
     }
 
     public static void register(IEventBus modBus) {
@@ -168,6 +187,22 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
             if (wand != null) {
                 stacks.add(wand);
             }
+        }
+        // Botania showpieces, assembled and full, so the Botania wands are findable (Thaumaturge's own tab lists only
+        // five example wands; every other combination is made at the Arcane Workbench).
+        botaniaShowpiece(stacks, "manasteel", "livingwood");
+        botaniaShowpiece(stacks, "elementium", "dreamwood");
+        botaniaShowpiece(stacks, "elementium", "dreamwood_staff");
+        botaniaShowpiece(stacks, "terrasteel", "dreamwood_staff");
+    }
+
+    private static void botaniaShowpiece(List<ItemStack> stacks, String capTag, String rodName) {
+        DeferredHolder<WandRod, WandRod> rod = ROD_HOLDERS.get(rodName);
+        DeferredHolder<WandCap, WandCap> cap = CAP_HOLDERS.get(capTag);
+        if (rod != null && cap != null) {
+            ItemStack wand = ItemWand.create(TTItems.WAND.get(), cap.get(), rod.get(), false);
+            WandVisHelper.fill(wand);
+            stacks.add(wand);
         }
     }
 

@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 36
+    }
+  ],
+  "catalyst": {
+    "item": "forbiddenmagic:elementium_inert_cap"
+  },
+  "components": [
+    {
+      "item": "botania:life_essence"
+    },
+    {
+      "item": "botania:rune_water"
+    },
+    {
+      "item": "botania:rune_fire"
+    },
+    {
+      "item": "botania:rune_earth"
+    },
+    {
+      "item": "botania:rune_air"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forbiddenmagic:cap_elementium"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:elementium_cap"
+  }
+}
