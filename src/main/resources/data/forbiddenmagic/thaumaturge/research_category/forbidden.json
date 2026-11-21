@@ -1,0 +1,41 @@
+{
+  "background": "forbiddenmagic:textures/misc/runecircle.png",
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "icon": "forbiddenmagic:textures/misc/forbidden.png",
+  "index": 30,
+  "required_research": "thaumaturge:unlock_infusion",
+  "formula": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 20
+    },
+    {
+      "aspect": "forbiddenmagic:ira",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 5
+    },
+    {
+      "aspect": "forbiddenmagic:superbia",
+      "amount": 5
+    },
+    {
+      "aspect": "forbiddenmagic:gula",
+      "amount": 5
+    },
+    {
+      "aspect": "forbiddenmagic:desidia",
+      "amount": 5
+    },
+    {
+      "aspect": "forbiddenmagic:luxuria",
+      "amount": 5
+    }
+  ]
+}

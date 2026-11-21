@@ -1,0 +1,50 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.wrathcage.title",
+  "parents": [
+    "forbiddenmagic:fork",
+    "~thaumaturge:infusion",
+    "~thaumaturge:metallurgy",
+    "~thaumaturge:essentia_smelter"
+  ],
+  "column": -6,
+  "row": -9,
+  "icons": [
+    "forbiddenmagic:wrath_cage"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.wrathcage.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.wrathcage.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/wrathcage",
+        "forbiddenmagic:crucible/mobcrystal"
+      ],
+      "warp": 3
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forbiddenmagic:ira",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

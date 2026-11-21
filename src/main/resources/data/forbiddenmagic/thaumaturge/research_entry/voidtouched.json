@@ -1,0 +1,51 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.voidtouched.title",
+  "parents": [
+    "forbiddenmagic:morphtools",
+    "thaumaturge:base_eldritch"
+  ],
+  "column": -8,
+  "row": -1,
+  "icons": [
+    "forbiddenmagic:textures/misc/voidtouched.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.voidtouched.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.voidtouched.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/voidtouched"
+      ],
+      "warp": 3
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 4
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 6
+    }
+  ],
+  "complexity": 3
+}

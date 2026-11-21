@@ -1,0 +1,20 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.nethershards.title",
+  "parents": [],
+  "column": -8,
+  "row": -5,
+  "icons": [
+    "forbiddenmagic:wrath_shard"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.nethershards.stage_0"
+    }
+  ],
+  "meta": [
+    "round",
+    "autounlock"
+  ],
+  "complexity": 1
+}

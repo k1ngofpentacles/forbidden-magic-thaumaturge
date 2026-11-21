@@ -1,0 +1,35 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:impact",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 65
+    }
+  ],
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "thaumaturge:elemental_shovel"
+    }
+  ],
+  "display_catalyst": {
+    "item": "forbiddenmagic:morph_shovel"
+  },
+  "instability": 4,
+  "research": {
+    "entry": "forbiddenmagic:impact"
+  }
+}

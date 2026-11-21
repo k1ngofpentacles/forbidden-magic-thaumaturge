@@ -1,0 +1,42 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:wrath",
+  "aspects": [
+    {
+      "aspect": "forbiddenmagic:ira",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 30
+    }
+  ],
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:diamond_sword"
+    },
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    },
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    },
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:diamond_sword"
+  },
+  "instability": 8,
+  "research": {
+    "entry": "forbiddenmagic:wrath"
+  }
+}

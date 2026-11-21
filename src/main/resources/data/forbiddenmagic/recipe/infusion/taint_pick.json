@@ -1,0 +1,54 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 25
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_pickaxe"
+  },
+  "components": [
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:perditio"
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:perditio"
+        }
+      }
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "thaumaturge:greatwood_logs"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forbiddenmagic:taintpick"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:taint_pickaxe"
+  }
+}

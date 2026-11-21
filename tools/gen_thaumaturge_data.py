@@ -1,0 +1,386 @@
+"""Generates Forbidden Magic's Thaumaturge datapack content from the shared core catalogs.
+
+The core describes aspects, research and recipes in host-neutral terms (tools/catalog.json, dumped by
+tools/CatalogDump.java). Thaumaturge registers all of these from datapack JSON, so this script lowers the catalog
+into that JSON once, at build time, instead of a runtime adapter doing it. Run from the repo root:
+
+    python3 tools/gen_thaumaturge_data.py
+
+Scaling (TC4 -> Thaumaturge, which uses TC6-sized numbers):
+  * infusion essentia x2, infusion-enchantment essentia x4, crucible essentia x3
+  * object/entity aspects x2.5 (Forbidden's additions only; Thaumaturge's own values for an item are kept)
+  * arcane: vis = sum of the TC4 costs (min 5), crystals = ceil(cost / 10) per aspect
+  * research note aspects ceil(n / 2), clamped to 2..6; complexity clamped to 1..3
+"""
+import json, math, os
+from collections import OrderedDict
+
+ROOT = 'src/main/resources'
+NS = 'forbiddenmagic'
+FALLBACK = 'packs/infernum_fallback'   # under ROOT; must match TtFallbackPacks.INFERNUM_PACK
+T = 'thaumaturge'
+CAT = json.load(open('tools/catalog.json'))
+# Thaumaturge's own data maps, needed to merge object/entity aspects. The workspace's tools/decompile.ps1 unpacks
+# the Thaumaturge jar to reference/unpacked/thaumaturge; TT_DATA overrides the location.
+TT_JAR_DATA = os.environ.get('TT_DATA') or next(
+    (p for p in ('../../reference/unpacked/thaumaturge/data/thaumaturge', '/tmp/ttjar/data/thaumaturge') if os.path.isdir(p)),
+    '../../reference/unpacked/thaumaturge/data/thaumaturge')
+
+written = []
+def w(path, obj):
+    p = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    written.append(path)
+
+# ------------------------------------------------------------------ aspect ids (mirrors TtAspects.CONCEPTS)
+CONCEPTS = {
+    'air': 'aer', 'earth': 'terra', 'fire': 'ignis', 'water': 'aqua', 'order': 'ordo', 'entropy': 'perditio',
+    'aura': 'auram', 'beast': 'bestia', 'craft': 'fabrico', 'crystal': 'vitreus', 'darkness': 'tenebrae',
+    'eldritch': 'alienis', 'energy': 'potentia', 'exchange': 'permutatio', 'flesh': 'victus', 'flight': 'volatus',
+    'greed': 'desiderium', 'heal': 'victus', 'hunger': 'desiderium', 'life': 'victus', 'magic': 'praecantatio',
+    'mechanism': 'machina', 'metal': 'metallum', 'mind': 'cognitio', 'mine': 'instrumentum', 'plant': 'herba',
+    'poison': 'mortuus', 'senses': 'sensus', 'soul': 'spiritus', 'taint': 'vitium', 'tool': 'instrumentum',
+    'trap': 'vinculum', 'travel': 'motus', 'tree': 'herba', 'void': 'vacuos', 'weapon': 'aversio', 'cloth': 'fabrico',
+    'slime': 'aqua', 'light': 'lux', 'cold': 'gelum', 'death': 'mortuus', 'undead': 'exanimis', 'man': 'humanus',
+    'armor': 'praemunio', 'motion': 'motus', 'glass': 'vitreus', 'weather': 'aer',
+}
+TC4_TAGS = {'corpus': 'victus', 'pannus': 'fabrico', 'limus': 'aqua', 'lucrum': 'desiderium', 'venenum': 'mortuus',
+            'fames': 'desiderium', 'telum': 'aversio', 'sano': 'victus', 'tutamen': 'praemunio', 'iter': 'motus',
+            'messis': 'herba', 'perfodio': 'instrumentum', 'arbor': 'herba', 'meto': 'herba'}
+INFERNUM = 'thaumadditions:infernum'
+
+def aspect(cid):
+    ns, path = cid.split(':', 1)
+    if cid == f'{NS}:infernus':
+        return INFERNUM
+    if ns == NS and path.startswith('concept/'):
+        return f'{T}:' + CONCEPTS[path[len('concept/'):]]
+    if ns == 'thaumcraft':
+        return f'{T}:' + TC4_TAGS.get(path, CONCEPTS.get(path, path))
+    return cid
+
+def amounts(lst, scale=1.0, rnd=round):
+    out = OrderedDict()
+    for a in lst:
+        k = aspect(a['aspect'])
+        out[k] = out.get(k, 0) + a['amount']
+    return [{'aspect': k, 'amount': max(1, int(rnd(v * scale)))} for k, v in out.items()]
+
+def nice(v):
+    """Round essentia to tidy numbers the way Thaumaturge's own recipes are written."""
+    return v if v < 10 else int(5 * round(v / 5))
+
+# ------------------------------------------------------------------ items
+HOST = {
+    'elemental_pickaxe': {'item': f'{T}:elemental_pickaxe'}, 'elemental_shovel': {'item': f'{T}:elemental_shovel'},
+    'enchanted_fabric': {'item': f'{T}:fabric'}, 'greatwood_log': {'tag': f'{T}:greatwood_logs'},
+    'silverwood_log': {'tag': f'{T}:silverwood_logs'}, 'mixed_crystal_cluster': {'tag': f'{T}:placeable_crystals'},
+    'mundane_belt': {'item': f'{T}:girdle_mundane'}, 'mundane_ring': {'item': f'{T}:ring_mundane'},
+    'primordial_pearl': {'item': f'{T}:primordial_pearl'}, 'salis_mundus': {'item': f'{T}:salis_mundus'},
+    'scribing_tools': {'item': f'{T}:scribing_tools'}, 'tainted_goo': {'item': f'{T}:tainted_goo'},
+    'thaumium_axe': {'item': f'{T}:thaumium_axe'}, 'thaumium_pickaxe': {'item': f'{T}:thaumium_pickaxe'},
+    'thaumium_shovel': {'item': f'{T}:thaumium_shovel'}, 'thaumium_sword': {'item': f'{T}:thaumium_sword'},
+    'thaumium_block': {'item': f'{T}:metal_thaumium'}, 'vis_amulet': {'item': f'{T}:amulet_vis'},
+    'void_seed': {'item': f'{T}:void_seed'}, 'warded_jar': {'item': f'{T}:jar_normal'}, 'zombie_brain': {'item': f'{T}:brain'},
+    # TC4's balanced shard is a plain primal shard; any essentia crystal stands in for it.
+    'balanced_shard': {'item': f'{T}:essentia_crystal'},
+    'entropy_shard': {'type': 'neoforge:components', 'items': f'{T}:essentia_crystal',
+                      'components': {f'{T}:crystal_aspect': {'aspect': f'{T}:perditio'}}},
+}
+
+def ingredient(i):
+    ns, path = i['id'].split(':', 1)
+    if ns == 'host':
+        return dict(HOST[path.split('/', 1)[1]])
+    return {'tag': i['id']} if i['kind'] == 'TAG' else {'item': i['id']}
+
+BLINK_SPELL = {'style': 'instant', 'root': {'part': f'{T}:origin', 'children': [{'part': f'{NS}:blink_focus'}]}}
+
+def result(o):
+    r = {'count': o['count'], 'id': o['item']}
+    if o['item'] == f'{NS}:blink_focus':
+        r['components'] = {f'{T}:spell': BLINK_SPELL}
+    return r
+
+# ------------------------------------------------------------------ research keys
+def rkey(cid):
+    return cid.split('/', 1)[1]
+
+PARENTS = {  # TC4 research -> Thaumaturge research
+    'thaumium': f'{T}:metallurgy', 'infusion': f'{T}:infusion', 'infusionenchantment': f'{T}:infusion_enchantment',
+    'elementalpick': f'{T}:elemental_tools', 'elementalshovel': f'{T}:elemental_tools', 'voidmetal': f'{T}:base_eldritch',
+    'etherealbloom': f'{T}:ethereal_bloom', 'distilessentia': f'{T}:essentia_smelter', 'rod_silverwood': f'{T}:rod_silverwood',
+    'visamulet': f'{T}:vis_amulet', 'transgold': f'{T}:metal_purification', 'research': f'{T}:research',
+    'primpearl': f'{T}:primordial_pearl',
+}
+OURS = {rkey(r['id']) for r in CAT['research']}
+
+def parent(cid):
+    k = rkey(cid)
+    return f'{NS}:{k}' if k in OURS else PARENTS[k]
+
+# ------------------------------------------------------------------ aspects
+BLEND = {'ADDITIVE': 1, 'NORMAL': 771}
+for a in CAT['aspects']:
+    comps = [aspect(c) for c in a['components']]
+    obj = {'tag': None, 'color': a['color'], 'components': comps, 'blend': BLEND.get(a['blendMode'], 771), 'texture': a['texture']}
+    if a['id'] == f'{NS}:infernus':
+        # Fallback for Thaumic Additions CE's infernum. It must not sit at TA CE's own path in our jar: datapacks
+        # override by path, so a conditioned copy there would shadow TA CE's file and leave infernum undefined.
+        # It lives in a built-in pack that TtFallbackPacks registers only when thaumadditions is absent.
+        obj['tag'] = 'infernum'
+        w(f'{FALLBACK}/pack.mcmeta',
+          {'pack': {'pack_format': 48, 'description': 'Forbidden Magic: infernum aspect without Thaumic Additions'}})
+        w(f'{FALLBACK}/data/thaumadditions/thaumaturge/aspect/infernum.json', obj)
+    else:
+        obj['tag'] = a['id'].split(':')[1]
+        w(f'data/{NS}/thaumaturge/aspect/{obj["tag"]}.json', obj)
+
+# ------------------------------------------------------------------ recipes
+recipe_ids = {}   # catalog recipe id -> thaumaturge recipe id
+def gate(r):
+    return {'entry': f'{NS}:{rkey(r["research"])}'}
+
+DISPLAY = {  # display catalysts for the enchantment infusions
+    'wrath': 'minecraft:diamond_sword', 'greedy': 'minecraft:golden_sword', 'consuming': 'minecraft:iron_pickaxe',
+    'educational': 'minecraft:iron_sword', 'corrupting': 'minecraft:iron_pickaxe',
+    # Fiery Core and Impact only go on the Chameleon (morphic) tools, as in the original; the book shows that tool.
+    'cluster': f'{NS}:morph_pickaxe', 'impact': f'{NS}:morph_shovel', 'voidtouched': f'{NS}:morph_pickaxe',
+}
+for r in CAT['recipes']:
+    name = r['id'].split('/', 1)[1]
+    kind = r['$type']
+    if kind == 'Infusion':
+        rid = f'infusion/{name}'
+        asp = [{'aspect': x['aspect'], 'amount': nice(x['amount'])} for x in amounts(r['aspects'], 2)]
+        w(f'data/{NS}/recipe/{rid}.json', {
+            'type': f'{T}:infusion', 'aspects': asp, 'catalyst': ingredient(r['central']),
+            'components': [ingredient(c) for c in r['components']], 'instability': max(1, min(10, r['instability'])),
+            'research': gate(r), 'result': result(r['result'])})
+    elif kind == 'InfusionEnchantment':
+        rid = f'infusion_enchantment/{name}'
+        ench = r['enchantment'].split(':')[1]
+        asp = [{'aspect': x['aspect'], 'amount': nice(x['amount'])} for x in amounts(r['aspects'], 4)]
+        w(f'data/{NS}/recipe/{rid}.json', {
+            'type': f'{NS}:infusion_enchantment', 'enchantment': r['enchantment'], 'aspects': asp,
+            'components': [ingredient(c) for c in r['components']], 'display_catalyst': {'item': DISPLAY[ench]},
+            'instability': max(1, min(10, r['instability'])), 'research': gate(r)})
+    elif kind == 'Crucible':
+        rid = f'crucible/{name}'
+        w(f'data/{NS}/recipe/{rid}.json', {
+            'type': f'{T}:crucible', 'aspects': amounts(r['aspects'], 3), 'catalyst': ingredient(r['catalyst']),
+            'research': gate(r), 'result': result(r['result'])})
+    elif kind in ('ArcaneShaped', 'ArcaneShapeless'):
+        rid = f'arcane_workbench/{name}'
+        costs = amounts(r['aspects'])
+        base = {'vis': max(5, sum(c['amount'] for c in costs)),
+                'crystals': [{'aspect': c['aspect'], 'amount': math.ceil(c['amount'] / 10)} for c in costs],
+                'research': gate(r), 'result': result(r['result'])}
+        if kind == 'ArcaneShapeless':
+            obj = {'type': f'{T}:arcane_workbench_shapeless', 'ingredients': [ingredient(i) for i in r['ingredients']]} | base
+        else:
+            keys, pattern, letters = {}, [], iter('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+            for y in range(r['height']):
+                row = ''
+                for x in range(r['width']):
+                    ing = r['pattern'][y * r['width'] + x]
+                    if ing is None:
+                        row += ' '
+                        continue
+                    js = json.dumps(ingredient(ing), sort_keys=True)
+                    if js not in keys:
+                        keys[js] = next(letters)
+                    row += keys[js]
+                pattern.append(row)
+            obj = {'type': f'{T}:arcane_workbench_shaped', 'pattern': pattern,
+                   'key': {v: json.loads(k) for k, v in keys.items()}} | base
+        w(f'data/{NS}/recipe/{rid}.json', obj)
+    elif kind == 'CraftingReference':
+        rid = r['recipe'].split(':')[1]   # an ordinary crafting recipe already in data/forbiddenmagic/recipe
+    else:
+        raise SystemExit(f'unknown recipe kind {kind}')
+    recipe_ids[r['id']] = f'{NS}:{rid}'
+
+# ------------------------------------------------------------------ research
+en = json.load(open(f'{ROOT}/assets/{NS}/lang/en_us.json', encoding='utf-8'))
+ru = json.load(open(f'{ROOT}/assets/{NS}/lang/ru_ru.json', encoding='utf-8'))
+lang = {'en_us': OrderedDict(), 'ru_ru': OrderedDict()}
+def tr(code, key):
+    src = en if code == 'en_us' else ru
+    return src.get(key, en.get(key, key))
+
+CATEGORY = f'{NS}:forbidden'
+w(f'data/{NS}/thaumaturge/research_category/forbidden.json', {
+    'background': CAT['category']['background'], 'overlay_background': f'{T}:textures/gui/gui_research_back_over.png',
+    'icon': CAT['category']['icon'], 'index': 30, 'required_research': f'{T}:unlock_infusion',
+    'formula': [{'aspect': INFERNUM, 'amount': 20}, {'aspect': f'{NS}:ira', 'amount': 10},
+                {'aspect': f'{T}:praecantatio', 'amount': 10}, {'aspect': f'{NS}:invidia', 'amount': 5},
+                {'aspect': f'{NS}:superbia', 'amount': 5}, {'aspect': f'{NS}:gula', 'amount': 5},
+                {'aspect': f'{NS}:desidia', 'amount': 5}, {'aspect': f'{NS}:luxuria', 'amount': 5}]})
+for code in lang:
+    lang[code][f'research_category.{NS}.forbidden'] = tr(code, 'tc.research_category.FORBIDDEN')
+
+META = {'ROUND_ICON': 'round', 'AUTO_UNLOCK': 'autounlock', 'HIDDEN': 'hidden'}
+for r in CAT['research']:
+    key = rkey(r['id'])
+    pages = [p for st in r['stages'] for p in st['pages']]
+    texts = [p['reference'] for p in pages if p['pageKind'] == 'TEXT']
+    recipes = [recipe_ids[p['reference']] for p in pages if p['pageKind'] != 'TEXT']
+    # Recipes gated on this entry that its pages leave out (Reforged's catalog drops the Infernal Wand Core's
+    # infusion page; the 1.7.10 original showed it), so every gated recipe is visible in the book.
+    recipes += [recipe_ids[x['id']] for x in CAT['recipes']
+                if x.get('research') == r['id'] and recipe_ids[x['id']] not in recipes]
+    lkey = texts[0].split('.')[2] if texts else key.upper()
+    name = f'research.{NS}.{key}.title'
+    for code in lang:
+        lang[code][name] = tr(code, f'tc.research_name.{lkey}')
+    stub = 'STUB' in r['flags'] or 'AUTO_UNLOCK' in r['flags']
+    warp = sum(st['warp'] for st in r['stages'])
+    complexity = max(1, min(3, r['complexity']))
+    if stub:
+        chunks = [texts]
+    else:
+        chunks = [texts[:1], texts[1:] or texts[:1]]
+    stages = []
+    for i, chunk in enumerate(chunks):
+        tkey = f'research.{NS}.{key}.stage_{i}'
+        for code in lang:
+            lang[code][tkey] = '<BR><BR>'.join(tr(code, t) for t in chunk)
+        stages.append({'text': tkey})
+    if not stub:
+        stages[0]['required_knowledge'] = [{'type': 'theory', 'category': CATEGORY, 'amount': 1 if complexity < 3 else 2}]
+    if recipes:
+        stages[-1]['recipes'] = recipes
+    if warp:
+        stages[-1]['warp'] = warp
+    parents = [parent(p) for p in r['parents']] + ['~' + parent(p) for p in r['hiddenParents']]
+    parents = list(OrderedDict.fromkeys(parents))
+    icon = r['icon']['value']
+    obj = {'category': CATEGORY, 'name': name, 'parents': parents, 'column': r['column'], 'row': r['row'],
+           'icons': [icon], 'stages': stages}
+    if r['siblings']:
+        obj['siblings'] = [f'{NS}:{rkey(s)}' for s in r['siblings']]
+    meta = [META[f] for f in r['flags'] if f in META]
+    if meta:
+        obj['meta'] = meta
+    if r['noteCost']:
+        obj['note_aspects'] = [{'aspect': x['aspect'], 'amount': min(6, max(2, math.ceil(x['amount'] / 2)))} for x in amounts(r['noteCost'])]
+    obj['complexity'] = complexity
+    w(f'data/{NS}/thaumaturge/research_entry/{key}.json', obj)
+
+# ------------------------------------------------------------------ aspect lang
+for a in CAT['aspects']:
+    tag = a['id'].split(':')[1]
+    ns, t = ('thaumadditions', 'infernum') if tag == 'infernus' else (NS, tag)
+    for code in lang:
+        desc = tr(code, f'tc.aspect.{tag}')
+        lang[code][f'aspect.{ns}.{t}'] = t.capitalize()
+        lang[code][f'aspect.{ns}.{t}.desc'] = desc.split(',')[0].strip()
+        lang[code][f'aspect.{ns}.{t}.help'] = desc
+
+# ------------------------------------------------------------------ the Blink Focus spell part and focus tier
+w(f'data/{NS}/thaumaturge/spell_part/blink_focus.json', {
+    'aspect': f'{T}:perditio', 'behavior': {'type': f'{NS}:blink_focus'}, 'color': CAT['blinkPresentation']['color'],
+    'complexity': 6, 'icon': f'{NS}:textures/item/blink_focus.png', 'research': {'entry': f'{NS}:focusblink'},
+    'vis': 3.0, 'max_per_spell': 1,
+    'settings': [
+        {'key': 'upgrade', 'min': 0, 'max': 2, 'default': 0, 'name': f'spell.{NS}.setting.upgrade', 'complexity': 4.0, 'vis': 1.0,
+         'labels': [f'spell.{NS}.value.blink_focus.upgrade.{v}' for v in ('none', 'hellfire', 'pandemonium')]},
+        {'key': 'potency', 'min': 0, 'max': 3, 'default': 0, 'name': f'spell.{NS}.setting.potency', 'complexity': 2.0, 'vis': 0.5},
+        {'key': 'enlarge', 'min': 0, 'max': 3, 'default': 0, 'name': f'spell.{NS}.setting.enlarge', 'complexity': 2.0, 'vis': 0.5},
+    ]})
+for code, vals in (('en_us', ('Forbidden Blink', 'Upgrade', 'Potency', 'Enlarge', 'None', 'Hellfire', 'Pandemonium',
+                             'Teleports you up to 128 blocks to the block you look at. Hellfire burns what waits there; Pandemonium drags the hostile creatures there to where you stood.')),
+                   ('ru_ru', ('Запретный скачок', 'Улучшение', 'Сила', 'Охват', 'Нет', 'Адское пламя', 'Пандемониум',
+                             'Переносит вас на блок, на который вы смотрите, до 128 блоков. Адское пламя сжигает тех, кто там ждёт; Пандемониум переносит враждебных существ туда, где вы стояли.'))):
+    lang[code][f'spell.{NS}.blink_focus.name'] = vals[0]
+    lang[code][f'spell.{NS}.blink_focus.desc'] = vals[7]
+    lang[code][f'spell.{NS}.setting.upgrade'] = vals[1]
+    lang[code][f'spell.{NS}.setting.potency'] = vals[2]
+    lang[code][f'spell.{NS}.setting.enlarge'] = vals[3]
+    for v, label in zip(('none', 'hellfire', 'pandemonium'), vals[4:]):
+        lang[code][f'spell.{NS}.value.blink_focus.upgrade.{v}'] = label
+w(f'data/{T}/data_maps/item/spell_focus.json', {'values': {f'{NS}:blink_focus': {'complexity': 20, 'depth': 6, 'repeats': 1}}})
+
+# ------------------------------------------------------------------ object and entity aspects
+# (target, [(semantic aspect, TC4 amount)], merge-with-Thaumaturge?) -- from the TC4 adapter's aspect table.
+I, G, S, V, D, L, IR = (f'{NS}:infernus', f'{NS}:gula', f'{NS}:superbia', f'{NS}:invidia', f'{NS}:desidia',
+                        f'{NS}:luxuria', f'{NS}:ira')
+def c(x): return f'{NS}:concept/{x}'
+ITEMS = [
+    ('minecraft:netherrack', [(I, 1)]), ('minecraft:nether_star', [(I, 8), (S, 8)]), ('minecraft:nether_wart', [(I, 1)]),
+    ('minecraft:nether_brick', [(I, 1)]), ('minecraft:nether_bricks', [(I, 2)]), ('minecraft:ghast_tear', [(IR, 4)]),
+    ('minecraft:wither_skeleton_skull', [(I, 4)]), ('minecraft:creeper_head', [(IR, 2)]), ('minecraft:tnt', [(IR, 2)]),
+    ('minecraft:golden_helmet', [(S, 2)]), ('minecraft:golden_chestplate', [(S, 1)]), ('minecraft:golden_leggings', [(S, 1)]),
+    ('minecraft:golden_boots', [(S, 1)]), ('minecraft:golden_sword', [(S, 2)]),
+    ('#minecraft:beds', [(c('craft'), 3), (c('cloth'), 6), (D, 4)]),
+    ('minecraft:ender_eye', [(c('senses'), 4), (c('eldritch'), 4), (c('magic'), 3), (V, 4)]),
+    ('minecraft:cake', [(G, 7)]), ('minecraft:cookie', [(G, 1)]), ('minecraft:fire_charge', [(IR, 1)]),
+    ('minecraft:comparator', [(c('mechanism'), 2), (c('order'), 2), (V, 2)]), ('minecraft:saddle', [(L, 2)]),
+    ('minecraft:lead', [(c('beast'), 2), (c('cloth'), 2), (c('slime'), 1), (L, 2)]),
+    ('#c:ores/quartz', [(c('crystal'), 3), (I, 2)]),
+    ('#forbiddenmagic:item_bacon', [(c('flesh'), 6), (c('life'), 6), (c('energy'), 6), (c('beast'), 4), (G, 6)]),
+    (f'{NS}:emerald_fragment', [(c('crystal'), 1)]), (f'{NS}:black_dye', [(c('darkness'), 1)]),
+    (f'{NS}:umbral_rose', [(c('plant'), 1), (c('life'), 1), (c('senses'), 1), (c('darkness'), 1)]),
+    (f'{NS}:umbral_rose_bush', [(c('plant'), 1), (c('life'), 1), (c('senses'), 1), (c('darkness'), 1)]),
+    (f'{NS}:riding_crop', [(c('tree'), 2), (c('cloth'), 2), (c('beast'), 1), (L, 1), (c('weapon'), 1)]),
+    (f'{NS}:taint_fruit', [(c('taint'), 2), (c('poison'), 1)]), (f'{NS}:taint_coal', [(c('taint'), 2), (c('entropy'), 2)]),
+    (f'{NS}:taint_leaves', [(c('taint'), 1), (c('plant'), 1)]), (f'{NS}:taint_log', [(c('taint'), 1), (c('tree'), 3)]),
+    (f'{NS}:taint_planks', [(c('tree'), 1)]), (f'{NS}:taint_stone_brick', [(c('earth'), 1)]),
+    (f'{NS}:gluttony_shard', [(I, 1), (G, 2), (c('crystal'), 1)]),
+    (f'{NS}:wrath_shard', [(I, 1), (IR, 2), (c('crystal'), 1)]), (f'{NS}:envy_shard', [(I, 1), (V, 2), (c('crystal'), 1)]),
+    (f'{NS}:taint_shard', [(c('taint'), 3), (c('crystal'), 1)]), (f'{NS}:pride_shard', [(I, 1), (S, 2), (c('crystal'), 1)]),
+    (f'{NS}:lust_shard', [(I, 1), (L, 2), (c('crystal'), 1)]), (f'{NS}:sloth_shard', [(I, 1), (D, 2), (c('crystal'), 1)]),
+    (f'{NS}:greed_shard', [(I, 1), (c('greed'), 2), (c('crystal'), 1)]),
+]
+ENTITIES = [
+    ('thaumaturge:brainy_zombie', [(IR, 3)]), ('thaumaturge:giant_brainy_zombie', [(IR, 4)]),
+    ('thaumaturge:firebat', [(IR, 1), (I, 2)]), ('minecraft:wither_skeleton', [(I, 3)]), ('minecraft:creeper', [(IR, 2)]),
+    ('minecraft:wither', [(I, 7), (IR, 7)]), ('minecraft:ocelot', [(D, 3)]), ('minecraft:enderman', [(S, 4), (V, 4)]),
+    ('minecraft:ghast', [(I, 3), (IR, 3)]), ('minecraft:zombified_piglin', [(IR, 6)]), ('minecraft:ender_dragon', [(S, 10)]),
+    ('thaumaturge:taintacle', [(L, 3)]), ('minecraft:pig', [(G, 3)]), ('minecraft:magma_cube', [(I, 1)]),
+]
+
+def lower(table, existing):
+    out = OrderedDict()
+    for target, adds in table:
+        base = existing.get(target)
+        merged = OrderedDict((e['aspect'], e['amount']) for e in base) if base else OrderedDict()
+        for sem, n in adds:
+            # With a Thaumaturge entry present, add only Forbidden's own aspects; otherwise the full TC4 list.
+            if base and not (sem.startswith(f'{NS}:') and not sem.startswith(f'{NS}:concept/')):
+                continue
+            k = aspect(sem)
+            merged[k] = merged.get(k, 0) + max(1, round(n * 2.5))
+        out[target] = [{'aspect': k, 'amount': v} for k, v in merged.items()]
+    return out
+
+tt_items = json.load(open(f'{TT_JAR_DATA}/data_maps/item/base_aspects.json'))['values']
+tt_entities = json.load(open(f'{TT_JAR_DATA}/data_maps/entity_type/entity_aspects.json'))['values']
+w(f'data/{T}/data_maps/item/base_aspects.json', {'values': lower(ITEMS, tt_items)})
+w(f'data/{T}/data_maps/entity_type/entity_aspects.json', {'values': lower(ENTITIES, tt_entities)})
+
+# ------------------------------------------------------------------ tags
+def tag(path, values):
+    w(path, {'replace': False, 'values': values})
+tag('data/curios/tags/item/ring.json', [f'{NS}:ring_nutrition'])
+tag('data/curios/tags/item/necklace.json', [f'{NS}:sub_collar'])
+tag(f'data/{T}/tags/item/scribing_tools.json', [f'{NS}:crystalwell', f'{NS}:primewell'])
+tag(f'data/{T}/tags/item/wand_rods.json', [f'{NS}:tainted_rod', f'{NS}:infernal_rod', f'{NS}:profane_rod', f'{NS}:equivalent_rod'])
+tag(f'data/{T}/tags/item/wand_caps.json', [f'{NS}:alchemical_cap'])
+tag(f'data/{T}/tags/item/taint_tools.json', [f'{NS}:taint_shovel', f'{NS}:taint_pickaxe'])
+w(f'data/{T}/data_maps/item/warp.json', {'values': {f'{NS}:wrath_cage': {'amount': 5}, f'{NS}:taint_sapling': {'amount': 1}}})
+
+# ------------------------------------------------------------------ lang
+for code, entries in lang.items():
+    p = f'{ROOT}/assets/{NS}/lang/{code}.json'
+    cur = json.load(open(p, encoding='utf-8'))
+    cur.update(entries)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(cur, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+
+print(f'generated {len(written)} files, {len(lang["en_us"])} lang keys')

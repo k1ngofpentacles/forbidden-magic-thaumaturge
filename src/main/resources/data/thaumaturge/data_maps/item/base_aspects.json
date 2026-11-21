@@ -1,0 +1,542 @@
+{
+  "values": {
+    "minecraft:netherrack": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      }
+    ],
+    "minecraft:nether_star": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 20
+      },
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 20
+      }
+    ],
+    "minecraft:nether_wart": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      }
+    ],
+    "minecraft:nether_brick": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      }
+    ],
+    "minecraft:nether_bricks": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 5
+      }
+    ],
+    "minecraft:ghast_tear": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 10
+      }
+    ],
+    "minecraft:wither_skeleton_skull": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 10
+      }
+    ],
+    "minecraft:creeper_head": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 5
+      }
+    ],
+    "minecraft:tnt": [
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 5
+      }
+    ],
+    "minecraft:golden_helmet": [
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 5
+      }
+    ],
+    "minecraft:golden_chestplate": [
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "minecraft:golden_leggings": [
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "minecraft:golden_boots": [
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 2
+      }
+    ],
+    "minecraft:golden_sword": [
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 5
+      }
+    ],
+    "#minecraft:beds": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 23
+      },
+      {
+        "aspect": "forbiddenmagic:desidia",
+        "amount": 10
+      }
+    ],
+    "minecraft:ender_eye": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:invidia",
+        "amount": 10
+      }
+    ],
+    "minecraft:cake": [
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:gula",
+        "amount": 18
+      }
+    ],
+    "minecraft:cookie": [
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      },
+      {
+        "aspect": "forbiddenmagic:gula",
+        "amount": 2
+      }
+    ],
+    "minecraft:fire_charge": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 2
+      }
+    ],
+    "minecraft:comparator": [
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:invidia",
+        "amount": 5
+      }
+    ],
+    "minecraft:saddle": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:luxuria",
+        "amount": 5
+      }
+    ],
+    "minecraft:lead": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:luxuria",
+        "amount": 5
+      }
+    ],
+    "#c:ores/quartz": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 5
+      }
+    ],
+    "#forbiddenmagic:item_bacon": [
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:gula",
+        "amount": 15
+      }
+    ],
+    "forbiddenmagic:emerald_fragment": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:black_dye": [
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:umbral_rose": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:umbral_rose_bush": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:riding_crop": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:luxuria",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:taint_fruit": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:taint_coal": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 5
+      }
+    ],
+    "forbiddenmagic:taint_leaves": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:taint_log": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 8
+      }
+    ],
+    "forbiddenmagic:taint_planks": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:taint_stone_brick": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:gluttony_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:gula",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:wrath_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:envy_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:invidia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:taint_shard": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:pride_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:lust_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:luxuria",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:sloth_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "forbiddenmagic:desidia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "forbiddenmagic:greed_shard": [
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ]
+  }
+}

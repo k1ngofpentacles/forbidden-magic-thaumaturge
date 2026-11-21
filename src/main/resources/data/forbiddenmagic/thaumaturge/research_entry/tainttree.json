@@ -1,0 +1,48 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.tainttree.title",
+  "parents": [
+    "thaumaturge:metallurgy",
+    "thaumaturge:infusion",
+    "thaumaturge:ethereal_bloom"
+  ],
+  "column": -11,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:taint_sapling"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.tainttree.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.tainttree.stage_1",
+      "recipes": [
+        "forbiddenmagic:crucible/tainttree"
+      ],
+      "warp": 1
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

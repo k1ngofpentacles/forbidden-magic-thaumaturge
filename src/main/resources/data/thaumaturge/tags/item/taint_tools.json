@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "forbiddenmagic:taint_shovel",
+    "forbiddenmagic:taint_pickaxe"
+  ]
+}

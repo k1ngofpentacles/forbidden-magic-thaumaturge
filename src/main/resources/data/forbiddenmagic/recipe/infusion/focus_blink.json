@@ -1,0 +1,65 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 20
+    },
+    {
+      "aspect": "forbiddenmagic:desidia",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 50
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:ender_pearl"
+  },
+  "components": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "forbiddenmagic:sloth_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "forbiddenmagic:sloth_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "forbiddenmagic:sloth_shard"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forbiddenmagic:focusblink"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:blink_focus",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "instant",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "forbiddenmagic:blink_focus"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "ira",
+  "color": 8848388,
+  "components": [
+    "thaumaturge:aversio",
+    "thaumaturge:ignis"
+  ],
+  "blend": 771,
+  "texture": "forbiddenmagic:textures/aspects/ira.png"
+}

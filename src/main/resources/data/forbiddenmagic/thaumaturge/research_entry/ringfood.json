@@ -1,0 +1,45 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.ringfood.title",
+  "parents": [
+    "forbiddenmagic:nethershards"
+  ],
+  "column": -11,
+  "row": -6,
+  "icons": [
+    "forbiddenmagic:ring_nutrition"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.ringfood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.ringfood.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/ring_food"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forbiddenmagic:gula",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

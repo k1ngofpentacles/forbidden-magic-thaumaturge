@@ -1,0 +1,42 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:greedy",
+  "aspects": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 65
+    }
+  ],
+  "components": [
+    {
+      "item": "minecraft:golden_sword"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "forbiddenmagic:greed_shard"
+    },
+    {
+      "item": "forbiddenmagic:greed_shard"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:golden_sword"
+  },
+  "instability": 4,
+  "research": {
+    "entry": "forbiddenmagic:greedy"
+  }
+}

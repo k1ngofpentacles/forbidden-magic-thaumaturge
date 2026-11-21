@@ -1,0 +1,47 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.wrath.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -6,
+  "row": -3,
+  "icons": [
+    "forbiddenmagic:textures/misc/wrath.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.wrath.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.wrath.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/wrath"
+      ],
+      "warp": 3
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forbiddenmagic:ira",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    }
+  ],
+  "complexity": 3
+}

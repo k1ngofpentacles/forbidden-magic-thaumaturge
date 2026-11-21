@@ -1,0 +1,45 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.transemerald.title",
+  "parents": [
+    "thaumaturge:metal_purification"
+  ],
+  "column": 0,
+  "row": -6,
+  "icons": [
+    "forbiddenmagic:emerald_fragment"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.transemerald.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.transemerald.stage_1",
+      "recipes": [
+        "forbiddenmagic:crucible/emerald_transmutation"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

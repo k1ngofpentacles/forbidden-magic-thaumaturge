@@ -1,0 +1,9 @@
+{
+  "values": {
+    "forbiddenmagic:blink_focus": {
+      "complexity": 20,
+      "depth": 6,
+      "repeats": 1
+    }
+  }
+}

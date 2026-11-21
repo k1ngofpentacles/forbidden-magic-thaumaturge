@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "forbiddenmagic:taint_log"
+    }
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "forbiddenmagic:taint_planks",
+    "count": 4
+  }
+}

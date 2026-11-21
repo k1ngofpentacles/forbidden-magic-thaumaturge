@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.greedy.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -6,
+  "row": -5,
+  "icons": [
+    "forbiddenmagic:textures/misc/greedy.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.greedy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.greedy.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/greedy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

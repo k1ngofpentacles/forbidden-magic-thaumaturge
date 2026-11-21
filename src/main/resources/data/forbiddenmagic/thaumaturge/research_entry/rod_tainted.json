@@ -1,0 +1,48 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.rod_tainted.title",
+  "parents": [
+    "thaumaturge:rod_silverwood",
+    "forbiddenmagic:taintshovel",
+    "thaumaturge:infusion"
+  ],
+  "column": -8,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:tainted_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.rod_tainted.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.rod_tainted.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/rod_tainted"
+      ],
+      "warp": 2
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

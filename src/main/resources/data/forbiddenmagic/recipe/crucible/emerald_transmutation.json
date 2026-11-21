@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 6
+    }
+  ],
+  "catalyst": {
+    "tag": "c:nuggets/emerald"
+  },
+  "research": {
+    "entry": "forbiddenmagic:transemerald"
+  },
+  "result": {
+    "count": 4,
+    "id": "forbiddenmagic:emerald_fragment"
+  }
+}

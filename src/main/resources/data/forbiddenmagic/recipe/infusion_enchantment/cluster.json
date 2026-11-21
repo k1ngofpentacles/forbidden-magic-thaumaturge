@@ -1,0 +1,33 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:cluster",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 15
+    }
+  ],
+  "components": [
+    {
+      "item": "thaumaturge:elemental_pickaxe"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "display_catalyst": {
+    "item": "forbiddenmagic:morph_pickaxe"
+  },
+  "instability": 3,
+  "research": {
+    "entry": "forbiddenmagic:cluster"
+  }
+}

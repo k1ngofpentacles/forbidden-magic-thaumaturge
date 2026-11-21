@@ -1,0 +1,58 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.subcollar.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "thaumaturge:vis_amulet",
+    "thaumaturge:infusion"
+  ],
+  "column": -11,
+  "row": -5,
+  "icons": [
+    "forbiddenmagic:sub_collar"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.subcollar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.subcollar.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/sub_collar"
+      ]
+    }
+  ],
+  "meta": [
+    "hidden"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "forbiddenmagic:luxuria",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

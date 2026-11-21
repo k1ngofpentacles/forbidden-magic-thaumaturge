@@ -1,0 +1,51 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.morphtools.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "~thaumaturge:metallurgy",
+    "~thaumaturge:infusion_enchantment"
+  ],
+  "column": -9,
+  "row": -3,
+  "icons": [
+    "forbiddenmagic:morph_pickaxe"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.morphtools.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.morphtools.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/morphpick",
+        "forbiddenmagic:infusion/morphsword",
+        "forbiddenmagic:infusion/morphshovel",
+        "forbiddenmagic:infusion/morphaxe"
+      ],
+      "warp": 4
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

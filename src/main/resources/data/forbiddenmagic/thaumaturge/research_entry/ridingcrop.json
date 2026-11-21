@@ -1,0 +1,23 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.ridingcrop.title",
+  "parents": [],
+  "column": 0,
+  "row": -8,
+  "icons": [
+    "forbiddenmagic:riding_crop"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.ridingcrop.stage_0",
+      "recipes": [
+        "forbiddenmagic:riding_crop"
+      ]
+    }
+  ],
+  "meta": [
+    "round",
+    "autounlock"
+  ],
+  "complexity": 1
+}

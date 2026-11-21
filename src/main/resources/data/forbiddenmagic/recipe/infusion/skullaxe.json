@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forbiddenmagic:ira",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 15
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_axe"
+  },
+  "components": [
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    },
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "forbiddenmagic:skullaxe"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:skull_axe"
+  }
+}

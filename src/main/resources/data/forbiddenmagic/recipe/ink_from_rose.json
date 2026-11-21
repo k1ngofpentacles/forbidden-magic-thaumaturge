@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "forbiddenmagic:umbral_rose"
+    }
+  ],
+  "result": {
+    "id": "forbiddenmagic:black_dye",
+    "count": 2
+  }
+}

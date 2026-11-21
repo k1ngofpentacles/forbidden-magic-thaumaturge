@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.arcanecake.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "thaumaturge:infusion"
+  ],
+  "column": -12,
+  "row": -6,
+  "icons": [
+    "forbiddenmagic:arcane_cake"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.arcanecake.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.arcanecake.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/arcanecake"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "forbiddenmagic:gula",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

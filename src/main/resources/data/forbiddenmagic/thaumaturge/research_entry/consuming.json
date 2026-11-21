@@ -1,0 +1,45 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.consuming.title",
+  "parents": [
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -4,
+  "row": -8,
+  "icons": [
+    "forbiddenmagic:textures/misc/consuming.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.consuming.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.consuming.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/consuming"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,33 @@
+Forbidden Magic (Reforged Port)
+Unofficial port of Forbidden Magic 0.574 to Thaumcraft 4: Reforged.
+
+Port code and original additions
+Copyright (c) 2026 Tanjiro (MxxFoxx2).
+Licensed under the MIT License; see LICENSE.
+The MIT license applies to the port's original code; the original Forbidden Magic remains
+WTFPL and the host remains All Rights Reserved.
+
+Maintenance
+The author may occasionally return to this project and make fixes or updates.
+This is not a promise, a schedule, or a support obligation; a license grants rights, not guarantees.
+
+Forbidden Magic 0.574
+Copyright SpitefulFox. Licensed under the WTFPL.
+The original code, assets and research texts remain under their original license.
+This project is not endorsed by the original author.
+
+Thaumcraft 4: Reforged
+Copyright its author (notlikethiss). All Rights Reserved.
+No host code or host assets are included in this project's artifact; the host is a runtime dependency.
+
+Thaumcraft 4.2.3.5
+Copyright Azanor. All Rights Reserved.
+No Thaumcraft code or assets are redistributed by this project.
+
+AI assistance
+Parts of the port were developed with AI assistance; the port author remains responsible for the content.
+
+Thaumaturge adapter (this build)
+The integration/thaumaturge package, the tools/ data generator and the changes listed in docs/CORE_PATCHES.md
+were written for the moving castle pack and are also licensed under the MIT License. The integration/tc4 package
+of the Reforged port is not included. Thaumaturge is All Rights Reserved and is referenced, not redistributed.

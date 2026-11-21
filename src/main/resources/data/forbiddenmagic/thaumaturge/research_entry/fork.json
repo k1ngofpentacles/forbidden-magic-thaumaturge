@@ -1,0 +1,47 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.fork.title",
+  "parents": [
+    "thaumaturge:infusion",
+    "forbiddenmagic:nethershards",
+    "thaumaturge:metallurgy"
+  ],
+  "column": -6,
+  "row": -7,
+  "icons": [
+    "forbiddenmagic:diabolist_fork"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.fork.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.fork.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/fork"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

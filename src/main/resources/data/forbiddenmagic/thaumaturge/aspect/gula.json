@@ -1,0 +1,10 @@
+{
+  "tag": "gula",
+  "color": 13999174,
+  "components": [
+    "thaumaturge:desiderium",
+    "thaumaturge:vacuos"
+  ],
+  "blend": 1,
+  "texture": "forbiddenmagic:textures/aspects/gula.png"
+}

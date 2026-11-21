@@ -1,0 +1,48 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.taintstone.title",
+  "parents": [
+    "thaumaturge:metallurgy",
+    "thaumaturge:infusion",
+    "thaumaturge:ethereal_bloom"
+  ],
+  "column": -10,
+  "row": 3,
+  "icons": [
+    "forbiddenmagic:taint_stone_brick"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.taintstone.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.taintstone.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/taint_stone",
+        "forbiddenmagic:taint_stone_brick"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

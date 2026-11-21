@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.cluster.title",
+  "parents": [
+    "forbiddenmagic:morphtools",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": -10,
+  "row": -1,
+  "icons": [
+    "forbiddenmagic:textures/misc/lucrative.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.cluster.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.cluster.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/cluster"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "forbiddenmagic:gula",
+      "amount": 25
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 50
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:cake"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "forbiddenmagic:gluttony_shard"
+    },
+    {
+      "item": "forbiddenmagic:gluttony_shard"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forbiddenmagic:arcanecake"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:arcane_cake"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 65
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 30
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_sword"
+  },
+  "components": [
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "tag": "thaumaturge:silverwood_logs"
+    }
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "forbiddenmagic:morphtools"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:morph_sword"
+  }
+}

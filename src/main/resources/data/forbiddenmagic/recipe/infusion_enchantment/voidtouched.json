@@ -1,0 +1,52 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:voidtouched",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 65
+    },
+    {
+      "aspect": "forbiddenmagic:invidia",
+      "amount": 95
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 65
+    }
+  ],
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    },
+    {
+      "item": "forbiddenmagic:envy_shard"
+    }
+  ],
+  "display_catalyst": {
+    "item": "forbiddenmagic:morph_pickaxe"
+  },
+  "instability": 8,
+  "research": {
+    "entry": "forbiddenmagic:voidtouched"
+  }
+}

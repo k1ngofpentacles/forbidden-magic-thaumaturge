@@ -1,0 +1,22 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.rod_profane.title",
+  "parents": [
+    "forbiddenmagic:nethershards"
+  ],
+  "column": -9,
+  "row": -8,
+  "icons": [
+    "forbiddenmagic:profane_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.rod_profane.stage_0"
+    }
+  ],
+  "meta": [
+    "round",
+    "hidden"
+  ],
+  "complexity": 1
+}

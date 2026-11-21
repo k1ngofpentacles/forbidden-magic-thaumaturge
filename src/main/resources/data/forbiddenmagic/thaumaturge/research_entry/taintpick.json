@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.taintpick.title",
+  "parents": [
+    "thaumaturge:metallurgy",
+    "thaumaturge:infusion"
+  ],
+  "column": -10,
+  "row": 1,
+  "icons": [
+    "forbiddenmagic:taint_pickaxe"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.taintpick.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.taintpick.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/taint_pick"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

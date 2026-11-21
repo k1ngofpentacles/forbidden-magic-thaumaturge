@@ -1,0 +1,48 @@
+{
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "forbiddenmagic:blink_focus"
+  },
+  "color": 9474192,
+  "complexity": 6,
+  "icon": "forbiddenmagic:textures/item/blink_focus.png",
+  "research": {
+    "entry": "forbiddenmagic:focusblink"
+  },
+  "vis": 3.0,
+  "max_per_spell": 1,
+  "settings": [
+    {
+      "key": "upgrade",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "name": "spell.forbiddenmagic.setting.upgrade",
+      "complexity": 4.0,
+      "vis": 1.0,
+      "labels": [
+        "spell.forbiddenmagic.value.blink_focus.upgrade.none",
+        "spell.forbiddenmagic.value.blink_focus.upgrade.hellfire",
+        "spell.forbiddenmagic.value.blink_focus.upgrade.pandemonium"
+      ]
+    },
+    {
+      "key": "potency",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "name": "spell.forbiddenmagic.setting.potency",
+      "complexity": 2.0,
+      "vis": 0.5
+    },
+    {
+      "key": "enlarge",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "name": "spell.forbiddenmagic.setting.enlarge",
+      "complexity": 2.0,
+      "vis": 0.5
+    }
+  ]
+}

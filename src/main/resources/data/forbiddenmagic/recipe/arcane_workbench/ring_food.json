@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    " A ",
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "forbiddenmagic:gluttony_shard"
+    },
+    "C": {
+      "item": "thaumaturge:ring_mundane"
+    }
+  },
+  "vis": 50,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "research": {
+    "entry": "forbiddenmagic:ringfood"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:ring_nutrition"
+  }
+}

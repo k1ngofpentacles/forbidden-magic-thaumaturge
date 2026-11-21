@@ -1,0 +1,48 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.rod_infernal.title",
+  "parents": [
+    "thaumaturge:rod_silverwood",
+    "thaumaturge:infusion",
+    "forbiddenmagic:nethershards"
+  ],
+  "column": -11,
+  "row": -4,
+  "icons": [
+    "forbiddenmagic:infernal_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.rod_infernal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.rod_infernal.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/rod_infernal"
+      ],
+      "warp": 2
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

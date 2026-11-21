@@ -1,0 +1,45 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.educational.title",
+  "parents": [
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -4,
+  "row": -7,
+  "icons": [
+    "forbiddenmagic:textures/misc/educational.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.educational.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.educational.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/educational"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,44 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.blackflower.title",
+  "parents": [],
+  "column": -2,
+  "row": -6,
+  "icons": [
+    "forbiddenmagic:umbral_rose"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.blackflower.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.blackflower.stage_1",
+      "recipes": [
+        "forbiddenmagic:crucible/blackflower",
+        "forbiddenmagic:ink_from_rose"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 15
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:rose_bush"
+  },
+  "research": {
+    "entry": "forbiddenmagic:blackflower"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:umbral_rose_bush"
+  }
+}

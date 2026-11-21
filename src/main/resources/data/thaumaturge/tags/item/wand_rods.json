@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "forbiddenmagic:tainted_rod",
+    "forbiddenmagic:infernal_rod",
+    "forbiddenmagic:profane_rod",
+    "forbiddenmagic:equivalent_rod"
+  ]
+}

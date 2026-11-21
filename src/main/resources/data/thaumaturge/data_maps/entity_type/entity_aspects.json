@@ -1,0 +1,268 @@
+{
+  "values": {
+    "thaumaturge:brainy_zombie": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 8
+      }
+    ],
+    "thaumaturge:giant_brainy_zombie": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 25
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 10
+      }
+    ],
+    "thaumaturge:firebat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 5
+      }
+    ],
+    "minecraft:wither_skeleton": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 25
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 8
+      }
+    ],
+    "minecraft:creeper": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 15
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 5
+      }
+    ],
+    "minecraft:wither": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 50
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 25
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 25
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 18
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 18
+      }
+    ],
+    "minecraft:ocelot": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:desidia",
+        "amount": 8
+      }
+    ],
+    "minecraft:enderman": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:invidia",
+        "amount": 10
+      }
+    ],
+    "minecraft:ghast": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 8
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 8
+      }
+    ],
+    "minecraft:zombified_piglin": [
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:ira",
+        "amount": 15
+      }
+    ],
+    "minecraft:ender_dragon": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 50
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 50
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:superbia",
+        "amount": 25
+      }
+    ],
+    "thaumaturge:taintacle": [
+      {
+        "aspect": "thaumaturge:vitium",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:luxuria",
+        "amount": 8
+      }
+    ],
+    "minecraft:pig": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:gula",
+        "amount": 8
+      }
+    ],
+    "minecraft:magma_cube": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumadditions:infernum",
+        "amount": 2
+      }
+    ]
+  }
+}

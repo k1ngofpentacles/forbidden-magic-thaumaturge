@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "forbiddenmagic:star_block"
+    }
+  ],
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 9
+  }
+}

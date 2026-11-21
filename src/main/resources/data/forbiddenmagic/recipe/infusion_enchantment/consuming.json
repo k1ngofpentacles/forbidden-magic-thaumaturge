@@ -1,0 +1,36 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:consuming",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 30
+    }
+  ],
+  "components": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_pickaxe"
+  },
+  "instability": 3,
+  "research": {
+    "entry": "forbiddenmagic:consuming"
+  }
+}

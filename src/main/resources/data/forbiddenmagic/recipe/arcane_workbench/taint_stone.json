@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:stone"
+    },
+    "B": {
+      "tag": "forbiddenmagic:taint_ingredients"
+    }
+  },
+  "vis": 5,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "forbiddenmagic:taintstone"
+  },
+  "result": {
+    "count": 9,
+    "id": "forbiddenmagic:taint_stone_smooth"
+  }
+}

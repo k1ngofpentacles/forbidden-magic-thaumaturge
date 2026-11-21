@@ -1,0 +1,36 @@
+{
+  "type": "forbiddenmagic:infusion_enchantment",
+  "enchantment": "forbiddenmagic:corrupting",
+  "aspects": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 30
+    }
+  ],
+  "components": [
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_pickaxe"
+  },
+  "instability": 4,
+  "research": {
+    "entry": "forbiddenmagic:corrupting"
+  }
+}

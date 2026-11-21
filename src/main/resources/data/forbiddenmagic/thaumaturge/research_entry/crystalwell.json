@@ -1,0 +1,45 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.crystalwell.title",
+  "parents": [
+    "thaumaturge:research"
+  ],
+  "column": -2,
+  "row": -8,
+  "icons": [
+    "forbiddenmagic:crystalwell"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.crystalwell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.crystalwell.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/crystalwell"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

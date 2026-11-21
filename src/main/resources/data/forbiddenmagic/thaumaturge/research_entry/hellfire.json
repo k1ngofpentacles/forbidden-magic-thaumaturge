@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.hellfire.title",
+  "parents": [
+    "forbiddenmagic:nethershards"
+  ],
+  "column": -8,
+  "row": -8,
+  "icons": [
+    "minecraft:flint_and_steel"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.hellfire.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.hellfire.stage_1"
+    }
+  ],
+  "meta": [
+    "round",
+    "hidden"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

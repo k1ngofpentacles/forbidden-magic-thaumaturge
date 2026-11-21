@@ -1,0 +1,55 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT (port code); original Forbidden Magic content WTFPL"
+
+[[mods]]
+modId="forbiddenmagic"
+version="${file.jarVersion}"
+displayName="Forbidden Magic (Thaumaturge)"
+authors="SpitefulFox (original); MxxFoxx2 (Reforged port); Thaumaturge adapter for the moving castle pack"
+credits="Forbidden Magic by SpitefulFox (WTFPL); Forbidden Magic: Reforged by MxxFoxx2 (MIT); built on Thaumaturge by Leclowndu93150"
+description='''
+Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic core, running on Thaumaturge instead of a Thaumcraft 4 port.
+'''
+
+[[dependencies.forbiddenmagic]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.forbiddenmagic]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.forbiddenmagic]]
+    modId="thaumaturge"
+    type="required"
+    versionRange="[1.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.forbiddenmagic]]
+    modId="curios"
+    type="required"
+    versionRange="[9.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.forbiddenmagic]]
+    modId="thaumaturgetinker"
+    type="optional"
+    versionRange="[1.1.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.forbiddenmagic]]
+    modId="thaumadditions"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

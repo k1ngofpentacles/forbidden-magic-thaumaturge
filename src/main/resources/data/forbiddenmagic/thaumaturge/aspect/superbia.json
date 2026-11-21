@@ -1,0 +1,10 @@
+{
+  "tag": "superbia",
+  "color": 9845247,
+  "components": [
+    "thaumaturge:volatus",
+    "thaumaturge:vacuos"
+  ],
+  "blend": 1,
+  "texture": "forbiddenmagic:textures/aspects/superbia.png"
+}

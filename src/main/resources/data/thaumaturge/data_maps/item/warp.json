@@ -1,0 +1,10 @@
+{
+  "values": {
+    "forbiddenmagic:wrath_cage": {
+      "amount": 5
+    },
+    "forbiddenmagic:taint_sapling": {
+      "amount": 1
+    }
+  }
+}

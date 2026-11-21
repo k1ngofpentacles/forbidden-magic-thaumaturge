@@ -1,0 +1,46 @@
+{
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.corrupting.title",
+  "parents": [
+    "forbiddenmagic:nethershards",
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -6,
+  "row": -4,
+  "icons": [
+    "forbiddenmagic:textures/misc/corrupting.png"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.corrupting.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.corrupting.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion_enchantment/corrupting"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadditions:infernum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}
