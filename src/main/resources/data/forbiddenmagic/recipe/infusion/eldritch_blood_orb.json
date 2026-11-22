@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 128
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 96
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 128
+    }
+  ],
+  "catalyst": {
+    "item": "neovitae:blood_orb_transcendent"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:eldritch_eye"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forbiddenmagic:eldritchorb"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:eldritch_blood_orb"
+  }
+}

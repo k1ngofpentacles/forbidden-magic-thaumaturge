@@ -75,6 +75,11 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
             botaniaRod("dreamwood", 100, 12, false, "dreamwood_rod");
             botaniaRod("dreamwood", 250, 25, true, "dreamwood_staff_rod");
         }
+        if (ModList.get().isLoaded("neovitae")) {
+            // Blood rod (100 vis, cost 12) and blood staff core (50 vis, cost 24): refill from the owner's soul network
+            bloodRod("blood", 100, 12, false, "blood_rod");
+            bloodRod("blood", 50, 24, true, "blood_staff_rod");
+        }
         for (WandMaterialCatalog.CapDefinition cap : WandMaterialCatalog.caps()) {
             ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(cap.texture().namespace(), cap.texture().path());
             List<ResourceKey<IAspect>> special = cap.aspects().stream().map(TtAspects::key).toList();
@@ -95,6 +100,17 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
         ResourceLocation gate = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "rod_" + tag);
         ROD_HOLDERS.put(name, RODS.register(name, () -> new WandRod(capacity, cost, texture,
                 (stack, player) -> BotaniaMana.refillOnHotbar(stack, player), false, staff, staff, gate)));
+        ROD_ITEMS.put(item, name);
+    }
+
+    private static void bloodRod(String tag, int capacity, int cost, boolean staff, String item) {
+        String name = staff ? tag + "_staff" : tag;
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "textures/model/wand_rod_" + tag + ".png");
+        ResourceLocation gate = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", staff ? "rod_blood_staff" : "rod_blood");
+        ROD_HOLDERS.put(name, RODS.register(name, () -> new WandRod(capacity, cost, texture,
+                staff ? dev.visfox.forbiddenreforged.integration.neovitae.BloodRods::staffUpdate
+                        : dev.visfox.forbiddenreforged.integration.neovitae.BloodRods::wandUpdate,
+                false, staff, staff, gate)));
         ROD_ITEMS.put(item, name);
     }
 

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "forbiddenmagic:vinteum_cap",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:witchwood_rod",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:witchwood_staff_rod",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:equivalent_rod",
+      "required": false
+    }
+  ]
+}

@@ -207,10 +207,58 @@ for r in CAT['recipes']:
 # ------------------------------------------------------------------ research
 en = json.load(open(f'{ROOT}/assets/{NS}/lang/en_us.json', encoding='utf-8'))
 ru = json.load(open(f'{ROOT}/assets/{NS}/lang/ru_ru.json', encoding='utf-8'))
+
+def parse_lang(path):
+    """A 1.7.10 .lang file (UTF-8, maybe with BOM and CRLF) as a dict."""
+    d = OrderedDict()
+    for line in open(path, encoding='utf-8-sig'):
+        line = line.rstrip('\r\n')
+        if line.strip() and not line.startswith('#') and '=' in line:
+            k, v = line.split('=', 1)
+            d[k.strip()] = v
+    return d
+
+# Translations that come straight from the original mod's .lang files (WTFPL, copied to tools/original/).
+# Port key -> original key for research and aspect text; every other port key is matched by its English value
+# (original en_US text), which is how item, block and enchantment names are found. Port keys the original never
+# had stay untranslated and fall back to English in game.
+ORIG_LANGS = {'fr_fr': 'fr_FR', 'ja_jp': 'ja_JP', 'ko_kr': 'ko_KR', 'zh_cn': 'zh_CN'}
+orig_en = parse_lang('tools/original/en_US.lang')
+orig_by_val = {}
+for _k, _v in orig_en.items():
+    orig_by_val.setdefault(_v, []).append(_k)
+
+def orig_key(key):
+    for a, b in (('tc.research_name.', 'forbidden.research_name.'), ('tc.research_text.', 'forbidden.research_text.'),
+                 (f'{NS}.research_page.', 'forbidden.research_page.')):
+        if key.startswith(a):
+            return b + key[len(a):]
+    return key
+
+src_by_code = {'en_us': en, 'ru_ru': ru}
 lang = {'en_us': OrderedDict(), 'ru_ru': OrderedDict()}
+direct = {}   # code -> port keys translated by English-value matching (items, blocks, ...)
+for code, name in ORIG_LANGS.items():
+    o = parse_lang(f'tools/original/{name}.lang')
+    s, d = {}, OrderedDict()
+    for k, v in en.items():
+        ok = orig_key(k)
+        if ok != k or k.startswith('tc.'):
+            if ok in o:
+                s[k] = o[ok]
+            continue
+        if k.startswith(('research.', f'{NS}.research_')):
+            continue
+        for cand in orig_by_val.get(v, ()):
+            if cand in o and o[cand].strip():
+                d[k] = o[cand]
+                break
+    src_by_code[code] = s
+    direct[code] = d
+    lang[code] = OrderedDict(d)
+
 def tr(code, key):
-    src = en if code == 'en_us' else ru
-    return src.get(key, en.get(key, key))
+    return src_by_code[code].get(key, en.get(key, key))
 
 CATEGORY = f'{NS}:forbidden'
 w(f'data/{NS}/thaumaturge/research_category/forbidden.json', {
@@ -368,18 +416,27 @@ def tag(path, values):
     w(path, {'replace': False, 'values': values})
 tag('data/curios/tags/item/ring.json', [f'{NS}:ring_nutrition'])
 tag('data/curios/tags/item/necklace.json', [f'{NS}:sub_collar'])
-tag(f'data/{T}/tags/item/scribing_tools.json', [f'{NS}:crystalwell', f'{NS}:primewell'])
+tag(f'data/{T}/tags/item/scribing_tools.json', [f'{NS}:crystalwell', f'{NS}:primewell']
+    # Bloody and Bound Scribing Tools exist only with Neo Vitae (gen_neovitae_data.py)
+    + [{'id': f'{NS}:{r}', 'required': False} for r in ('bloodwell', 'boundwell')])
 tag(f'data/{T}/tags/item/wand_rods.json', [f'{NS}:tainted_rod', f'{NS}:infernal_rod', f'{NS}:profane_rod', f'{NS}:equivalent_rod']
-    # Botania rods exist only with Botania (gen_botania_data.py)
-    + [{'id': f'{NS}:{r}', 'required': False} for r in ('livingwood_rod', 'dreamwood_rod', 'dreamwood_staff_rod')])
+    # Botania rods exist only with Botania (gen_botania_data.py), the blood rods only with Neo Vitae (gen_neovitae_data.py)
+    + [{'id': f'{NS}:{r}', 'required': False} for r in ('livingwood_rod', 'dreamwood_rod', 'dreamwood_staff_rod', 'blood_rod', 'blood_staff_rod')])
 tag(f'data/{T}/tags/item/wand_caps.json', [f'{NS}:alchemical_cap'])
+# Unobtainable until their source mods (Ars Magica 2, Equivalent Exchange) exist for 1.21.1; registered for id
+# stability. FmCreativeTab.HIDDEN keeps the same list out of the creative tab. The alchemical cap is not listed: with
+# Neo Vitae it has a recipe (gen_neovitae_data.py), and FmCreativeTab hides it only when Neo Vitae is absent.
+tag('data/c/tags/item/hidden_from_recipe_viewers.json',
+    [{'id': f'{NS}:{i}', 'required': False} for i in ('vinteum_cap', 'witchwood_rod', 'witchwood_staff_rod', 'equivalent_rod')])
 tag(f'data/{T}/tags/item/taint_tools.json', [f'{NS}:taint_shovel', f'{NS}:taint_pickaxe'])
 w(f'data/{T}/data_maps/item/warp.json', {'values': {f'{NS}:wrath_cage': {'amount': 5}, f'{NS}:taint_sapling': {'amount': 1}}})
 
 # ------------------------------------------------------------------ lang
 for code, entries in lang.items():
     p = f'{ROOT}/assets/{NS}/lang/{code}.json'
-    cur = json.load(open(p, encoding='utf-8'))
+    if code in ORIG_LANGS:   # a value equal to the English one is an untranslated line: leave it to the fallback
+        entries = OrderedDict((k, v) for k, v in entries.items() if v != lang['en_us'].get(k, en.get(k)))
+    cur = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
     cur.update(entries)
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(cur, f, indent=2, ensure_ascii=False)

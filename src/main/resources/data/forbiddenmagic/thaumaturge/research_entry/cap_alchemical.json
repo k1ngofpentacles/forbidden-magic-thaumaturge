@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.cap_alchemical.title",
+  "parents": [
+    "forbiddenmagic:rod_blood",
+    "thaumaturge:cap_gold"
+  ],
+  "column": -3,
+  "row": -3,
+  "icons": [
+    "forbiddenmagic:alchemical_cap"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.cap_alchemical.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.cap_alchemical.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/alchemical_cap"
+      ]
+    }
+  ],
+  "complexity": 2,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    }
+  ]
+}

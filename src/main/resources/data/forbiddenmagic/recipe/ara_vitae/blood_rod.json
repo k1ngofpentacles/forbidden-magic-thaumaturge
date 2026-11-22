@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "neovitae:ara_vitae_recipe",
+  "bloodNeeded": 20000,
+  "craftSpeed": 15,
+  "drainSpeed": 20,
+  "input": {
+    "item": "forbiddenmagic:blood_inert_rod"
+  },
+  "minTier": 3,
+  "output": {
+    "count": 1,
+    "id": "forbiddenmagic:blood_rod"
+  }
+}

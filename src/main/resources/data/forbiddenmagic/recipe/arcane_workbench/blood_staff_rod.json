@@ -1,0 +1,56 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "  D",
+    " B ",
+    "B  "
+  ],
+  "key": {
+    "B": {
+      "item": "forbiddenmagic:blood_rod"
+    },
+    "D": {
+      "item": "neovitae:weak_blood_shard"
+    }
+  },
+  "vis": 156,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "research": {
+    "entry": "forbiddenmagic:rod_blood_staff"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:blood_staff_rod"
+  }
+}

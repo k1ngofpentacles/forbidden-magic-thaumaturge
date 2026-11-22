@@ -16,6 +16,14 @@
     {
       "id": "forbiddenmagic:dreamwood_staff_rod",
       "required": false
+    },
+    {
+      "id": "forbiddenmagic:blood_rod",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:blood_staff_rod",
+      "required": false
     }
   ]
 }

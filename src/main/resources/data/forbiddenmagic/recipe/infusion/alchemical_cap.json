@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_cap_gold"
+  },
+  "components": [
+    {
+      "item": "neovitae:arcane_scribe_tool"
+    },
+    {
+      "item": "neovitae:arcane_scribe_tool"
+    },
+    {
+      "item": "neovitae:arcane_scribe_tool"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "forbiddenmagic:cap_alchemical"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:alchemical_cap"
+  }
+}

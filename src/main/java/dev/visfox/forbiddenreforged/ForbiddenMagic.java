@@ -9,9 +9,14 @@ import dev.visfox.forbiddenreforged.integration.thaumaturge.TtEnchantInfusion;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtFallbackPacks;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtHostAdapter;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtWands;
+import dev.visfox.forbiddenreforged.integration.botania.BotaniaFlowers;
+import dev.visfox.forbiddenreforged.integration.botania.BotaniaFlowersClient;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -36,6 +41,24 @@ public final class ForbiddenMagic {
       FmItems.ITEMS.register(modEventBus);
       FmBlockEntities.register(modEventBus);
       FmCreativeTab.register(modEventBus);
+      if (ModList.get().isLoaded("botania")) {
+         // Euclidaisy, Whisperweed, Tainthistle: classes that touch Botania load only here
+         BotaniaFlowers.register(modEventBus);
+         if (FMLEnvironment.dist == Dist.CLIENT) {
+            BotaniaFlowersClient.init(modEventBus);
+         }
+      }
+
+      if (ModList.get().isLoaded("botania") && ModList.get().isLoaded("neovitae")) {
+         // The Bloodthorn: its recipe is an Ara Vitae recipe, so it needs both
+         dev.visfox.forbiddenreforged.integration.botania.BloodthornFlower.register(modEventBus);
+      }
+
+      if (ModList.get().isLoaded("neovitae")) {
+         // The Blood Magic family: classes that touch Neo Vitae load only here
+         dev.visfox.forbiddenreforged.integration.neovitae.NeoVitaeContent.register(modEventBus);
+      }
+
       FmVillagers.register(modEventBus);
       FmDrops.register();
       FmEnchantmentEffects.register();

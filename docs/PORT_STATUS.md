@@ -22,15 +22,14 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 | Object and entity aspects | ✅ | Added to Thaumaturge's values (x2.5 scale) |
 | Villager trades | ✅ | Profane wand; a fire bolt focus replaces TC4's fire focus |
 | Thaumic Tinkerer enchanter costs | ⬜ | Thaumaturge Tinker's cost table is immutable; the enchantments come from infusion instead |
-| Ars Magica / Botania / Equivalent Exchange content | ⬜ | No 1.21.1 versions: the witchwood rod, vinteum/mana caps and the equivalent rod have no recipe |
+| Ars Magica / Botania / Equivalent Exchange content | ⬜ | No 1.21.1 versions: the witchwood rod and staff core (only registered with Ars Magica 2), vinteum cap, equivalent rod have no recipe. As the original did when the mod was absent, they are out of the creative tab (`FmCreativeTab.HIDDEN`) and tagged `c:hidden_from_recipe_viewers`; the ids stay registered |
+| Botania flowers | ✅ | Euclidaisy, Whisperweed and Tainthistle (with floating and potted variants, research in the Apocrypha tab, recipes), only with Botania; the Bloodthorn only with Botania and Neo Vitae (Ara Vitae recipe; no research, as the original). Code in `integration/botania`; data from `tools/gen_botania_data.py` and `tools/gen_neovitae_data.py`. Euclidaisy drops essentia crystals in place of Wisp Essence. Untested in game |
+| Blood Magic family (on Neo Vitae) | ✅ | Only with Neo Vitae (`integration/neovitae`, data `tools/gen_neovitae_data.py`): blood rod and staff core (vis refilled from the owner's LP), alchemical cap (recipe restored), Eldritch Blood Orb (tier 6, a `neovitae:blood_orb_stats` data map), Rapier of the Strix, Bloodwell and Boundwell, Blood Seal, Ritual of Sanity, 7 research entries. Dragonslayer and Dragonwrack are creative-only (never registered in the original). Blood Seal polls the LP cap (Neo Vitae posts no pre-add event). Untested in game |
+| Translations | 🟡 | en, ru, plus fr, ja, ko, zh_CN generated from the original's `.lang` files (`tools/original/`). fr and ja were only partly translated upstream; untranslated and port-only keys fall back to English |
 
 ## Needs in-game testing
 
-- The Apocrypha tab opens, entries unlock in order, and recipes show on their pages.
-- Infusion enchanting with a Forbidden enchantment on a valid tool, including the cost increase per extra enchantment.
-- Wand assembly with the Forbidden rods; the infernal rod recharging in the Nether, the tainted rod in taint.
-- The Wrath Cage with Thaumaturge tubes and jars.
-- Blink Focus casting (128-block range) and both upgrades.
+Every manual check is a QA quest: the FTB Quests chapter **Forbidden Magic (Thaumaturge)** (`qa_forbidden_magic`, spec `tools/qa-quests/specs/forbidden_magic.json`).
 
 ## Install notes
 

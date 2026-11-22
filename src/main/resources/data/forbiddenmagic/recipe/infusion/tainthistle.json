@@ -1,0 +1,55 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:taint_tendril"
+  },
+  "components": [
+    {
+      "item": "botania:purple_petal"
+    },
+    {
+      "item": "botania:purple_petal"
+    },
+    {
+      "item": "botania:purple_petal"
+    },
+    {
+      "item": "botania:rune_gluttony"
+    },
+    {
+      "item": "botania:rune_mana"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "forbiddenmagic:tainthistle"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:tainthistle"
+  }
+}

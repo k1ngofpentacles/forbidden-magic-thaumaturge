@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.euclidaisy.title",
+  "parents": [
+    "forbiddenmagic:botany",
+    "thaumaturge:infusion"
+  ],
+  "column": -3,
+  "row": 5,
+  "icons": [
+    "forbiddenmagic:euclidaisy"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.euclidaisy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.euclidaisy.stage_1",
+      "recipes": [
+        "forbiddenmagic:infusion/euclidaisy"
+      ]
+    }
+  ],
+  "complexity": 2,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    }
+  ]
+}

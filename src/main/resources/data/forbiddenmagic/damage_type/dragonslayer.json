@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "message_id": "dragonslayer",
+  "scaling": "never",
+  "exhaustion": 0.0
+}

@@ -132,6 +132,82 @@ entry('cap_terrasteel', 'CAP_terrasteel', 3, 2, f'{NS}:terrasteel_cap', [f'{NS}:
       [('potentia', 1), ('metallum', 1)], [], complexity=1,
       extra="It is made at an ordinary crafting table, from terrasteel nuggets in the shape of a cap.")
 
+# ---------------------------------------------------------------- the flowers (ForbiddenBotany.java:244-303)
+# Euclidaisy, Whisperweed, Tainthistle; code in integration/botania/BotaniaFlowers. The Bloodthorn is not ported: its
+# original recipe is a Blood Magic altar recipe (LP network) and the Blood Magic family is undecided.
+FLOWERS = ('euclidaisy', 'whisperweed', 'tainthistle')
+FLOWER_KIND = {'euclidaisy': 'functional', 'whisperweed': 'functional', 'tainthistle': 'generating'}
+
+# EUCLIDAISY: infusion (instability 8; aura 8, eldritch 10, magic 8) around a pink mystical flower with Salis Mundus,
+# a mana pearl, redstone root, two pink petals and the sloth and greed runes.
+r_euclid = infusion('euclidaisy', 'euclidaisy', [('auram', 8), ('alienis', 10), ('praecantatio', 8)],
+                    bot('pink_mystical_flower'),
+                    [it(f'{T}:salis_mundus'), bot('mana_pearl'), bot('redstone_root'), bot('pink_petal'), bot('pink_petal'),
+                     bot('rune_sloth'), bot('rune_greed')], 8, 'euclidaisy')
+# TAINTHISTLE: infusion (instability 4; taint 8, hunger 4, air 4, water 4) around a taint tendril with three purple
+# petals and the gluttony and mana runes.
+r_thistle = infusion('tainthistle', 'tainthistle', [('vitium', 8), ('desiderium', 4), ('aer', 4), ('aqua', 4)],
+                     it(f'{T}:taint_tendril'),
+                     [bot('purple_petal')] * 3 + [bot('rune_gluttony'), bot('rune_mana')], 4, 'tainthistle')
+# WHISPERWEED: shapeless arcane crafting, 10 of each primal. The knowledge fragment is Thaumaturge's Illuminating Curiosity.
+w(f'data/{NS}/recipe/arcane_workbench/whisperweed.json', {
+    'neoforge:conditions': COND, 'type': f'{T}:arcane_workbench_shapeless',
+    'ingredients': [it('minecraft:short_grass'), bot('mana_diamond'), bot('redstone_root'), it(f'{T}:curio_knowledge'),
+                    bot('gray_petal'), bot('purple_petal'), bot('rune_envy'), it(f'{T}:amber')],
+    'vis': 60, 'crystals': [{'aspect': f'{T}:{a}', 'amount': 1} for a in PRIMALS],
+    'research': gate('whisperweed'), 'result': {'count': 1, 'id': f'{NS}:whisperweed'}})
+r_whisper = f'{NS}:arcane_workbench/whisperweed'
+# A floating flower is made the way every Botania flower is: any floating flower plus the flower.
+for f in FLOWERS:
+    w(f'data/{NS}/recipe/floating_{f}.json', {
+        'neoforge:conditions': COND, 'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{B}:floating_flower',
+        'ingredients': [{'tag': f'{B}:floating_flowers'}, it(f'{NS}:{f}')], 'result': {'count': 1, 'id': f'{NS}:floating_{f}'}})
+
+# ---------------------------------------------------------------- the flowers: blocks, models, loot, tags
+for f in FLOWERS:
+    for prefix in ('', 'floating_', 'potted_'):
+        w(f'assets/{NS}/blockstates/{prefix}{f}.json', {'variants': {'': {'model': f'{NS}:block/{prefix}{f}'}}})
+        w(f'data/{NS}/loot_table/blocks/{prefix}{f}.json', {
+            'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/{prefix}{f}',
+            'pools': [{'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+                       'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{prefix}{f}'}]}
+                      ] if prefix != 'potted_' else [
+                {'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+                 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flower_pot'}]},
+                {'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+                 'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{f}'}]}]})
+    w(f'assets/{NS}/models/block/{f}.json', {'parent': f'{B}:block/shapes/cross', 'textures': {'cross': f'{NS}:block/{f}'}})
+    floating_model = {'parent': 'minecraft:block/block', 'flower': {'parent': f'{NS}:block/{f}'}, 'loader': f'{B}:floating_flower'}
+    w(f'assets/{NS}/models/block/floating_{f}.json', floating_model)
+    w(f'assets/{NS}/models/block/potted_{f}.json', {'parent': 'minecraft:block/flower_pot_cross', 'textures': {'plant': f'{NS}:block/{f}'}})
+    w(f'assets/{NS}/models/item/{f}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:block/{f}'}})
+    w(f'assets/{NS}/models/item/floating_{f}.json', floating_model)
+    if os.path.isdir(ART):
+        os.makedirs(f'{ROOT}/assets/{NS}/textures/block', exist_ok=True)
+        shutil.copyfile(f'{ART}/blocks/{f}.png', f'{ROOT}/assets/{NS}/textures/block/{f}.png')
+
+def opt(ids): return {'replace': False, 'values': [{'id': i, 'required': False} for i in ids]}
+for kind in ('functional', 'generating'):
+    fl = [f for f in FLOWERS if FLOWER_KIND[f] == kind] + (['bloodthorn'] if kind == 'functional' else [])   # Bloodthorn: gen_neovitae_data.py, optional entries
+    for domain in ('block', 'item'):
+        w(f'data/{B}/tags/{domain}/{kind}_special_flowers.json', opt([f'{NS}:{f}' for f in fl]))
+        w(f'data/{B}/tags/{domain}/{kind}_floating_flowers.json', opt([f'{NS}:floating_{f}' for f in fl]))
+w('data/minecraft/tags/block/flower_pots.json', opt([f'{NS}:potted_{f}' for f in FLOWERS + ('bloodthorn',)]))
+
+# ---------------------------------------------------------------- research (original positions and parents)
+entry('euclidaisy', 'EUCLIDAISY', -3, 5, f'{NS}:euclidaisy', [f'{NS}:botany', f'{T}:infusion'],
+      [('herba', 8), ('praecantatio', 4), ('auram', 12)], [r_euclid],
+      extra="It fills from a mana pool within ten blocks and needs 9,000 mana. Every twenty seconds a full flower spends it "
+            "and drops two essentia crystals: Auram four times in ten, otherwise any aspect at all.")
+entry('whisperweed', 'WHISPERWEED', -4, 5, f'{NS}:whisperweed', [f'{NS}:botany'],
+      [('herba', 8), ('cognitio', 10), ('sensus', 4)], [r_whisper], complexity=1,
+      extra="It needs 6,000 mana and a player within three blocks. Every fifteen seconds it gives one to three points of "
+            "aspect to one of them, mostly primal, and one time in five a few more and some temporary warp.")
+entry('tainthistle', 'TAINTHISTLE', -2, 5, f'{NS}:tainthistle', [f'{NS}:botany', f'{T}:infusion'],
+      [('herba', 8), ('vitium', 10), ('praecantatio', 4)], [r_thistle],
+      extra="Every four seconds it drinks all flux goo and gas within four blocks and burns them for mana, three mana "
+            "every second tick, up to 200 seconds of fuel.")
+
 # ---------------------------------------------------------------- items: models, art, names
 ITEMS = {  # item -> original icon
     'livingwood_rod': 'wand_rod_livingwood', 'livingwood_inert_rod': 'wand_rod_livingwood_inert',
@@ -152,6 +228,11 @@ L.update({
     f'item.{NS}.dreamwood_inert_rod': old['item.WandCores.dreamwood_inert.name'],
     f'item.{NS}.dreamwood_staff_rod': old['item.WandCores.dreamwood_staff.name'],
 })
+for f in FLOWERS:
+    name = old[f'tile.botania:flower.{f}.name']
+    L[f'block.{NS}.{f}'] = name
+    L[f'block.{NS}.floating_{f}'] = f'Floating {name}'
+    L[f'block.{NS}.potted_{f}'] = f'Potted {name}'
 # Assembled wands are named "<cap> <rod> Wand" from these keys (ItemWand.getName). Original part names where they exist.
 RODS = {'tainted': 'Tainted', 'infernal': 'Infernal', 'profane': 'Profane', 'profaned': 'Profaned',
         'equivalent': 'Equivalent', 'neutronium': 'Neutronium', 'witchwood': 'Witchwood', 'blood': 'Blood',

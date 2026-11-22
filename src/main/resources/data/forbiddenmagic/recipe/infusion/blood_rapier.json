@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:void_sword"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:taint_tendril"
+    },
+    {
+      "item": "forbiddenmagic:wrath_shard"
+    },
+    {
+      "item": "forbiddenmagic:gluttony_shard"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:amber"
+    }
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "forbiddenmagic:bloodrapier"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:blood_rapier"
+  }
+}

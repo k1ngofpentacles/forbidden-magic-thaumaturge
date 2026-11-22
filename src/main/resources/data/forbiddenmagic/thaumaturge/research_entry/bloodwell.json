@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.bloodwell.title",
+  "parents": [
+    "forbiddenmagic:bloodmagic"
+  ],
+  "column": 1,
+  "row": -1,
+  "icons": [
+    "forbiddenmagic:bloodwell"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.bloodwell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.bloodwell.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/bloodwell"
+      ]
+    }
+  ],
+  "complexity": 1,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ]
+}

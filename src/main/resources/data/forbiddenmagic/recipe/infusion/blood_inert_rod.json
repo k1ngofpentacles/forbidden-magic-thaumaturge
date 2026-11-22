@@ -1,0 +1,63 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "neovitae:blood_orb_master"
+  },
+  "components": [
+    {
+      "item": "neovitae:arcane_scribe_tool"
+    },
+    {
+      "item": "neovitae:tabula_animata"
+    },
+    {
+      "item": "neovitae:tabula_animata"
+    },
+    {
+      "item": "neovitae:tenebrae_scribe_tool"
+    },
+    {
+      "item": "neovitae:deus_scribe_tool"
+    },
+    {
+      "item": "neovitae:water_scribe_tool"
+    },
+    {
+      "item": "neovitae:fire_scribe_tool"
+    },
+    {
+      "item": "neovitae:earth_scribe_tool"
+    },
+    {
+      "item": "neovitae:air_scribe_tool"
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "forbiddenmagic:rod_blood"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:blood_inert_rod"
+  }
+}

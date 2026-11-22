@@ -25,6 +25,14 @@ public final class FmCreativeTab {
             .build()
    );
 
+   /**
+    * Registered for id stability but unobtainable: their source mods (Ars Magica 2, Equivalent Exchange, Blood Magic)
+    * have no recipe path here. The original hid each when its mod was absent; so do we (the same ids are tagged
+    * c:hidden_from_recipe_viewers by tools/gen_thaumaturge_data.py).
+    */
+   private static final java.util.Set<String> HIDDEN = java.util.Set.of(
+      "vinteum_cap", "witchwood_rod", "witchwood_staff_rod", "equivalent_rod");
+
    private FmCreativeTab() {
    }
 
@@ -47,12 +55,24 @@ public final class FmCreativeTab {
       List<ItemStack> stacks = new ArrayList<>();
 
       for (DeferredHolder<Item, ? extends Item> holder : FmItems.ITEMS.getEntries()) {
-         if (holder.get() != FmItems.MOB_CRYSTAL.get()) {
+         String path = holder.getId().getPath();
+         // The alchemical cap is made from Neo Vitae items; without Neo Vitae it can't be obtained, so it stays hidden.
+         boolean noBlood = "alchemical_cap".equals(path) && !net.neoforged.fml.ModList.get().isLoaded("neovitae");
+         if (holder.get() != FmItems.MOB_CRYSTAL.get() && !HIDDEN.contains(path) && !noBlood) {
             stacks.add(new ItemStack((ItemLike)holder.get()));
          }
       }
 
       HostAdapterRegistry.requireCreativeContent().addCreativeContent(stacks);
+      if (net.neoforged.fml.ModList.get().isLoaded("botania")) {
+         dev.visfox.forbiddenreforged.integration.botania.BotaniaFlowers.addCreativeContent(stacks);
+      }
+      if (net.neoforged.fml.ModList.get().isLoaded("botania") && net.neoforged.fml.ModList.get().isLoaded("neovitae")) {
+         dev.visfox.forbiddenreforged.integration.botania.BloodthornFlower.addCreativeContent(stacks);
+      }
+      if (net.neoforged.fml.ModList.get().isLoaded("neovitae")) {
+         dev.visfox.forbiddenreforged.integration.neovitae.NeoVitaeContent.addCreativeContent(stacks);
+      }
       return stacks;
    }
 

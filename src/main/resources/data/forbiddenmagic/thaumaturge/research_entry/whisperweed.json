@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "category": "forbiddenmagic:forbidden",
+  "name": "research.forbiddenmagic.whisperweed.title",
+  "parents": [
+    "forbiddenmagic:botany"
+  ],
+  "column": -4,
+  "row": 5,
+  "icons": [
+    "forbiddenmagic:whisperweed"
+  ],
+  "stages": [
+    {
+      "text": "research.forbiddenmagic.whisperweed.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "forbiddenmagic:forbidden",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.forbiddenmagic.whisperweed.stage_1",
+      "recipes": [
+        "forbiddenmagic:arcane_workbench/whisperweed"
+      ]
+    }
+  ],
+  "complexity": 1,
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    }
+  ]
+}

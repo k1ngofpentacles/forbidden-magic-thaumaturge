@@ -1,0 +1,10 @@
+{
+  "values": {
+    "forbiddenmagic:eldritch_blood_orb": {
+      "tier": 6,
+      "fluidCapacity": 28000,
+      "animaCapacity": 80000000,
+      "fillRate": 25
+    }
+  }
+}

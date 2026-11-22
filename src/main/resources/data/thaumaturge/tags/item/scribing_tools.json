@@ -2,6 +2,14 @@
   "replace": false,
   "values": [
     "forbiddenmagic:crystalwell",
-    "forbiddenmagic:primewell"
+    "forbiddenmagic:primewell",
+    {
+      "id": "forbiddenmagic:bloodwell",
+      "required": false
+    },
+    {
+      "id": "forbiddenmagic:boundwell",
+      "required": false
+    }
   ]
 }

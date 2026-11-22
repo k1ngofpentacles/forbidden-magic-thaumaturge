@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neovitae"
+    }
+  ],
+  "type": "neovitae:array",
+  "addedinput": {
+    "item": "forbiddenmagic:crystalwell"
+  },
+  "baseinput": {
+    "item": "neovitae:reagent_binding"
+  },
+  "output": {
+    "count": 1,
+    "id": "forbiddenmagic:boundwell"
+  },
+  "texture": "neovitae:textures/models/alchemyarrays/bindingarray.png"
+}
