@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "thaumichorizons"
+      }
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 25
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:thaumium_shovel"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "thaumaturge:essentia_crystal"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "tag": "thaumaturge:silverwood_logs"
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "forbiddenmagic:taintshovel"
+  },
+  "result": {
+    "count": 1,
+    "id": "forbiddenmagic:taint_shovel"
+  }
+}

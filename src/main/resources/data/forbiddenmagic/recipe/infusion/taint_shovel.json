@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumichorizons"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "aspects": [
     {
@@ -19,10 +25,10 @@
   },
   "components": [
     {
-      "item": "thaumaturge:essentia_crystal"
+      "tag": "c:balanced_shards"
     },
     {
-      "item": "thaumaturge:essentia_crystal"
+      "tag": "c:balanced_shards"
     },
     {
       "item": "minecraft:diamond"

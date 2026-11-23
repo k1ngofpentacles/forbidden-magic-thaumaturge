@@ -23,7 +23,8 @@
     {
       "text": "research.forbiddenmagic.crystalwell.stage_1",
       "recipes": [
-        "forbiddenmagic:arcane_workbench/crystalwell"
+        "forbiddenmagic:arcane_workbench/crystalwell",
+        "forbiddenmagic:arcane_workbench/crystalwell_no_horizons"
       ]
     }
   ],

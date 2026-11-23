@@ -91,9 +91,21 @@ HOST = {
                       'components': {f'{T}:crystal_aspect': {'aspect': f'{T}:perditio'}}},
 }
 
+# With Thaumic Horizons loaded, its Balanced Shard (item tag c:balanced_shards) replaces the any-crystal stand-in.
+# Recipes that use it are written twice: under the original id with a mod_loaded condition, and as <id>_no_horizons
+# with the opposite condition (see the recipe loop). SHARD_MODE is 'horizons' or 'fallback' while one is written.
+SHARD_TAG = {'tag': 'c:balanced_shards'}
+HORIZONS = 'thaumichorizons'
+SHARD_MODE = 'fallback'
+
+def uses_shard(node):
+    return 'host:item/balanced_shard' in json.dumps(node)
+
 def ingredient(i):
     ns, path = i['id'].split(':', 1)
     if ns == 'host':
+        if path.split('/', 1)[1] == 'balanced_shard' and SHARD_MODE == 'horizons':
+            return dict(SHARD_TAG)
         return dict(HOST[path.split('/', 1)[1]])
     return {'tag': i['id']} if i['kind'] == 'TAG' else {'item': i['id']}
 
@@ -141,6 +153,7 @@ for a in CAT['aspects']:
 
 # ------------------------------------------------------------------ recipes
 recipe_ids = {}   # catalog recipe id -> thaumaturge recipe id
+recipe_alts = {}  # recipe id -> its no-Horizons variant id (research pages list both; the unloaded one shows nothing)
 def gate(r):
     return {'entry': f'{NS}:{rkey(r["research"])}'}
 
@@ -150,7 +163,24 @@ DISPLAY = {  # display catalysts for the enchantment infusions
     # Fiery Core and Impact only go on the Chameleon (morphic) tools, as in the original; the book shows that tool.
     'cluster': f'{NS}:morph_pickaxe', 'impact': f'{NS}:morph_shovel', 'voidtouched': f'{NS}:morph_pickaxe',
 }
-for r in CAT['recipes']:
+_w = w
+def variants(r):
+    if not uses_shard(r):
+        return [(None, None)]
+    loaded = {'type': 'neoforge:mod_loaded', 'modid': HORIZONS}
+    return [('horizons', [loaded]), ('fallback', [{'type': 'neoforge:not', 'value': loaded}])]
+
+def writer(mode, cond):
+    suffix = '_no_horizons' if mode == 'fallback' else ''
+    def wv(path, obj):
+        if cond:
+            obj = {'neoforge:conditions': cond} | obj
+        _w(path[:-5] + suffix + '.json' if suffix else path, obj)
+    return wv
+
+for r, (mode, cond) in [(r, v) for r in CAT['recipes'] for v in variants(r)]:
+    SHARD_MODE = mode or 'fallback'
+    w = writer(mode, cond)
     name = r['id'].split('/', 1)[1]
     kind = r['$type']
     if kind == 'Infusion':
@@ -202,7 +232,11 @@ for r in CAT['recipes']:
         rid = r['recipe'].split(':')[1]   # an ordinary crafting recipe already in data/forbiddenmagic/recipe
     else:
         raise SystemExit(f'unknown recipe kind {kind}')
-    recipe_ids[r['id']] = f'{NS}:{rid}'
+    if mode == 'fallback':
+        recipe_alts[f'{NS}:{rid}'] = f'{NS}:{rid}_no_horizons'
+    else:
+        recipe_ids[r['id']] = f'{NS}:{rid}'
+w = _w
 
 # ------------------------------------------------------------------ research
 en = json.load(open(f'{ROOT}/assets/{NS}/lang/en_us.json', encoding='utf-8'))
@@ -281,6 +315,12 @@ for r in CAT['research']:
     # infusion page; the 1.7.10 original showed it), so every gated recipe is visible in the book.
     recipes += [recipe_ids[x['id']] for x in CAT['recipes']
                 if x.get('research') == r['id'] and recipe_ids[x['id']] not in recipes]
+    shown = []
+    for rid in recipes:
+        shown.append(rid)
+        if rid in recipe_alts:
+            shown.append(recipe_alts[rid])
+    recipes = shown
     lkey = texts[0].split('.')[2] if texts else key.upper()
     name = f'research.{NS}.{key}.title'
     for code in lang:

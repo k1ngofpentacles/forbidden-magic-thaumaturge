@@ -17,6 +17,7 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 | Blink Focus | ✅ | A Thaumaturge focus inscribed with the `forbiddenmagic:blink_focus` part. Hellfire/Pandemonium are the part's `upgrade` setting; Potency and Enlarge are settings too |
 | Morphic tools, skull axe, fork, taint tools | ✅ | Elemental/thaumium tiers. Impact breaks 3x3; Voidtouched mends and carries 1 warp |
 | Ring of Nutrition, Collar of Pain | ✅ | Curios ring and necklace. Thaumaturge's vis amulet holds no vis, so the collar banks its doses and pours them into a hotbar wand |
+| Balanced Shard (0.1.7) | ✅ | The Taint Shovel infusion and Crystalwell arcane recipe use item tag `c:balanced_shards` when Thaumic Horizons is loaded (`neoforge:mod_loaded`), else any essentia crystal. Generated as two variants (`<id>` and `<id>_no_horizons`); research pages list both ids, the unloaded one is an empty bookmark gap. FM does not depend on Horizons. Untested in game |
 | Crystalwell, Primewell | ✅ | In `thaumaturge:scribing_tools`; the spent crystalwell grants 4–7 of each primal |
 | Wrath Cage | ✅ | Thaumaturge essentia conduit (tubes push in) and pulls from neighbours itself; same three-channel storage |
 | Object and entity aspects | ✅ | Added to Thaumaturge's values (x2.5 scale) |

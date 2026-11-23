@@ -25,7 +25,8 @@
     {
       "text": "research.forbiddenmagic.taintshovel.stage_1",
       "recipes": [
-        "forbiddenmagic:infusion/taint_shovel"
+        "forbiddenmagic:infusion/taint_shovel",
+        "forbiddenmagic:infusion/taint_shovel_no_horizons"
       ]
     }
   ],
