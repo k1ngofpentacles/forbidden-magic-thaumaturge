@@ -39,3 +39,7 @@ and any Thaumcraft 4 port from the pack before adding it.
 
 | Corpus aspect (0.2.0) | ✅ | `forbiddenmagic:corpus` = TC4's FLESH (mortuus + bestia, colour 15615885, original icon `tools/gen_corpus_icon.py`). `flesh`/`corpus`/`thaumcraft:corpus` map to it (not victus; LIFE/HEAL/sano stay victus): Luxuria is now corpus + desiderium, the Sub Collar and its research use it, bacon carries it. Vanilla items TC4 gave FLESH (rotten flesh, bone, zombie head, raw/cooked fish, chicken, pork, beef, Thaumaturge's brain) carry it in `base_aspects`; where TC4's item had no LIFE the host's victus is replaced. Amounts are TC4's, unscaled (`CORPUS_SCALE` in the generator). Untested in game |
 | Wisp essence (0.1.8) | ✅ | Euclidaisy drops Thaumic Horizons wisp essence of the aspect when Horizons is loaded (`integration/thaumaturge/WispEssenceDrop`, registry lookup, no compile dependency), else the 2 essentia crystals. Untested in game |
+
+## Release prep (0.2.1)
+
+Dependency minimums set to the tested set (NeoForge 21.1.265, Thaumaturge [1.1.0,1.2), Curios 9.5.1), so a mismatch shows NeoForge's missing-dependency screen instead of a crash. No content change. First public beta release.

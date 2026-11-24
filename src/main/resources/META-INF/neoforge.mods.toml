@@ -15,7 +15,7 @@ Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic co
 [[dependencies.forbiddenmagic]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1,)"
+    versionRange="[21.1.265,)"
     ordering="NONE"
     side="BOTH"
 
@@ -29,14 +29,14 @@ Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic co
 [[dependencies.forbiddenmagic]]
     modId="thaumaturge"
     type="required"
-    versionRange="[1.1,)"
+    versionRange="[1.1.0,1.2)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.forbiddenmagic]]
     modId="curios"
     type="required"
-    versionRange="[9.5,)"
+    versionRange="[9.5.1,)"
     ordering="AFTER"
     side="BOTH"
 
