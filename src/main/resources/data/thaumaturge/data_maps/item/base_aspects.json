@@ -292,8 +292,12 @@
     ],
     "#forbiddenmagic:item_bacon": [
       {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 15
+      },
+      {
         "aspect": "thaumaturge:victus",
-        "amount": 30
+        "amount": 15
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -536,6 +540,262 @@
       {
         "aspect": "thaumaturge:vitreus",
         "amount": 2
+      }
+    ],
+    "minecraft:rotten_flesh": [
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 5
+      }
+    ],
+    "minecraft:bone": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 3
+      }
+    ],
+    "minecraft:zombie_head": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
+      }
+    ],
+    "thaumaturge:brain": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 10
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 5
+      }
+    ],
+    "minecraft:cod": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:salmon": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:tropical_fish": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:pufferfish": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:cooked_cod": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
+      }
+    ],
+    "minecraft:cooked_salmon": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
+      }
+    ],
+    "minecraft:chicken": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:cooked_chicken": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
+      }
+    ],
+    "minecraft:porkchop": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:cooked_porkchop": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 8
+      }
+    ],
+    "minecraft:beef": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
+      }
+    ],
+    "minecraft:cooked_beef": [
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 10
       }
     ]
   }

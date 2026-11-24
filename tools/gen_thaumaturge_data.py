@@ -39,7 +39,7 @@ def w(path, obj):
 CONCEPTS = {
     'air': 'aer', 'earth': 'terra', 'fire': 'ignis', 'water': 'aqua', 'order': 'ordo', 'entropy': 'perditio',
     'aura': 'auram', 'beast': 'bestia', 'craft': 'fabrico', 'crystal': 'vitreus', 'darkness': 'tenebrae',
-    'eldritch': 'alienis', 'energy': 'potentia', 'exchange': 'permutatio', 'flesh': 'victus', 'flight': 'volatus',
+    'eldritch': 'alienis', 'energy': 'potentia', 'exchange': 'permutatio', 'flesh': 'forbiddenmagic:corpus', 'flight': 'volatus',
     'greed': 'desiderium', 'heal': 'victus', 'hunger': 'desiderium', 'life': 'victus', 'magic': 'praecantatio',
     'mechanism': 'machina', 'metal': 'metallum', 'mind': 'cognitio', 'mine': 'instrumentum', 'plant': 'herba',
     'poison': 'mortuus', 'senses': 'sensus', 'soul': 'spiritus', 'taint': 'vitium', 'tool': 'instrumentum',
@@ -47,19 +47,23 @@ CONCEPTS = {
     'slime': 'aqua', 'light': 'lux', 'cold': 'gelum', 'death': 'mortuus', 'undead': 'exanimis', 'man': 'humanus',
     'armor': 'praemunio', 'motion': 'motus', 'glass': 'vitreus', 'weather': 'aer',
 }
-TC4_TAGS = {'corpus': 'victus', 'pannus': 'fabrico', 'limus': 'aqua', 'lucrum': 'desiderium', 'venenum': 'mortuus',
+TC4_TAGS = {'corpus': 'forbiddenmagic:corpus', 'pannus': 'fabrico', 'limus': 'aqua', 'lucrum': 'desiderium', 'venenum': 'mortuus',
             'fames': 'desiderium', 'telum': 'aversio', 'sano': 'victus', 'tutamen': 'praemunio', 'iter': 'motus',
             'messis': 'herba', 'perfodio': 'instrumentum', 'arbor': 'herba', 'meto': 'herba'}
 INFERNUM = 'thaumadditions:infernum'
+
+def full(x):
+    """A mapping value is a Thaumaturge path, or a full id for an aspect of ours (corpus)."""
+    return x if ':' in x else f'{T}:{x}'
 
 def aspect(cid):
     ns, path = cid.split(':', 1)
     if cid == f'{NS}:infernus':
         return INFERNUM
     if ns == NS and path.startswith('concept/'):
-        return f'{T}:' + CONCEPTS[path[len('concept/'):]]
+        return full(CONCEPTS[path[len('concept/'):]])
     if ns == 'thaumcraft':
-        return f'{T}:' + TC4_TAGS.get(path, CONCEPTS.get(path, path))
+        return full(TC4_TAGS.get(path, CONCEPTS.get(path, path)))
     return cid
 
 def amounts(lst, scale=1.0, rnd=round):
@@ -150,6 +154,13 @@ for a in CAT['aspects']:
     else:
         obj['tag'] = a['id'].split(':')[1]
         w(f'data/{NS}/thaumaturge/aspect/{obj["tag"]}.json', obj)
+
+# Corpus (TC4's FLESH: death + beast) is Forbidden Magic's own aspect, not a catalog one; the icon is original art
+# (tools/gen_corpus_icon.py). TC4 flesh uses (sub collar, luxuria, bacon) map to it through CONCEPTS above.
+CORPUS = f'{NS}:corpus'
+w(f'data/{NS}/thaumaturge/aspect/corpus.json', {
+    'tag': 'corpus', 'color': 15615885, 'components': [f'{T}:mortuus', f'{T}:bestia'], 'blend': 771,
+    'texture': f'{NS}:textures/aspects/corpus.png'})
 
 # ------------------------------------------------------------------ recipes
 recipe_ids = {}   # catalog recipe id -> thaumaturge recipe id
@@ -369,6 +380,16 @@ for a in CAT['aspects']:
         lang[code][f'aspect.{ns}.{t}.desc'] = desc.split(',')[0].strip()
         lang[code][f'aspect.{ns}.{t}.help'] = desc
 
+CORPUS_LANG = {  # (name, desc, help); the original had no text for it (TC4 supplied it)
+    'en_us': ('Corpus', 'Flesh', 'Flesh, Body'), 'ru_ru': ('Corpus', 'Плоть', 'Плоть, Тело'),
+    'fr_fr': ('Corpus', 'Chair', 'Chair, Corps'), 'ja_jp': ('Corpus', '肉体', '肉体、身体'),
+    'ko_kr': ('Corpus', '육체', '육체, 몸'), 'zh_cn': ('Corpus', '肉体', '肉体,身躯'),
+}
+for code, (n, d, h) in CORPUS_LANG.items():
+    lang[code][f'aspect.{NS}.corpus'] = n
+    lang[code][f'aspect.{NS}.corpus.desc'] = d
+    lang[code][f'aspect.{NS}.corpus.help'] = h
+
 # ------------------------------------------------------------------ the Blink Focus spell part and focus tier
 w(f'data/{NS}/thaumaturge/spell_part/blink_focus.json', {
     'aspect': f'{T}:perditio', 'behavior': {'type': f'{NS}:blink_focus'}, 'color': CAT['blinkPresentation']['color'],
@@ -448,7 +469,32 @@ def lower(table, existing):
 
 tt_items = json.load(open(f'{TT_JAR_DATA}/data_maps/item/base_aspects.json'))['values']
 tt_entities = json.load(open(f'{TT_JAR_DATA}/data_maps/entity_type/entity_aspects.json'))['values']
-w(f'data/{T}/data_maps/item/base_aspects.json', {'values': lower(ITEMS, tt_items)})
+item_values = lower(ITEMS, tt_items)
+
+# Vanilla items TC4 itself gave FLESH (ConfigAspects.java 329-381, 619), at TC4's amount (CORPUS_SCALE 2.5, rounded half up).
+# (item, TC4 amount, replace) -- replace: TC4's item had no LIFE/HEAL, so the host's victus stood in for the flesh.
+# A data map entry replaces the whole entry, so the host's list is rewritten in full with corpus added.
+CORPUS_SCALE = 2.5
+CORPUS_ITEMS = [
+    ('minecraft:rotten_flesh', 2, True), ('minecraft:bone', 1, True), ('minecraft:zombie_head', 4, False),
+    ('thaumaturge:brain', 2, True),
+    ('minecraft:cod', 3, False), ('minecraft:salmon', 3, False), ('minecraft:tropical_fish', 3, False),
+    ('minecraft:pufferfish', 3, False),
+    ('minecraft:cooked_cod', 4, True), ('minecraft:cooked_salmon', 4, True),
+    ('minecraft:chicken', 3, False), ('minecraft:cooked_chicken', 4, True),
+    ('minecraft:porkchop', 3, False), ('minecraft:cooked_porkchop', 3, True),
+    ('minecraft:beef', 4, False), ('minecraft:cooked_beef', 4, True),
+]
+for target, n, replace in CORPUS_ITEMS:
+    base = tt_items.get(target) or (tt_items.get('#c:bones') if target == 'minecraft:bone' else None)
+    merged = OrderedDict((e['aspect'], e['amount']) for e in (base or []))
+    for e in item_values.get(target, []):
+        merged[e['aspect']] = e['amount']
+    if replace:
+        merged.pop(f'{T}:victus', None)
+    merged[CORPUS] = merged.get(CORPUS, 0) + int(n * CORPUS_SCALE + 0.5)
+    item_values[target] = [{'aspect': k, 'amount': v} for k, v in merged.items()]
+w(f'data/{T}/data_maps/item/base_aspects.json', {'values': item_values})
 w(f'data/{T}/data_maps/entity_type/entity_aspects.json', {'values': lower(ENTITIES, tt_entities)})
 
 # ------------------------------------------------------------------ tags

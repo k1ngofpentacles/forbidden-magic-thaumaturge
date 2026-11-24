@@ -51,5 +51,7 @@
   "item.forbiddenmagic.bloodwell": "Outils du scribe sanglant",
   "item.forbiddenmagic.boundwell": "Outils d'écriture attachés",
   "item.forbiddenmagic.eldritch_blood_orb": "orbe sanglante d'Eldritch",
-  "item.forbiddenmagic.blood_rapier": "Rapière du Strix"
+  "item.forbiddenmagic.blood_rapier": "Rapière du Strix",
+  "aspect.forbiddenmagic.corpus.desc": "Chair",
+  "aspect.forbiddenmagic.corpus.help": "Chair, Corps"
 }

@@ -93,5 +93,8 @@
   "item.forbiddenmagic.blood_rapier": "ストリックスのレイピア",
   "item.forbiddenmagic.blood_rod": "血の染み込んだ杖身",
   "item.forbiddenmagic.blood_inert_rod": "不活性な血の染み込んだ杖身",
-  "item.forbiddenmagic.blood_staff_rod": "血の染み込んだ上級杖身"
+  "item.forbiddenmagic.blood_staff_rod": "血の染み込んだ上級杖身",
+  "block.forbiddenmagic.bloodthorn": "血の茨",
+  "aspect.forbiddenmagic.corpus.desc": "肉体",
+  "aspect.forbiddenmagic.corpus.help": "肉体、身体"
 }

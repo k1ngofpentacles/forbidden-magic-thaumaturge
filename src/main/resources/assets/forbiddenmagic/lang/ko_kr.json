@@ -196,5 +196,7 @@
   "item.forbiddenmagic.blood_staff_rod": "블러드 스태프 코어",
   "death.attack.blooderp": "%1$s 은(는) 피가말라 죽었습니다.",
   "death.attack.dragonslayer": "%1$s 은(는) %2$s 에 의해 죽었습니다.",
-  "death.attack.dragonwrack": "%1$s 은(는) 치명적인 부상에 굴복하였습니다."
+  "death.attack.dragonwrack": "%1$s 은(는) 치명적인 부상에 굴복하였습니다.",
+  "aspect.forbiddenmagic.corpus.desc": "육체",
+  "aspect.forbiddenmagic.corpus.help": "육체, 몸"
 }

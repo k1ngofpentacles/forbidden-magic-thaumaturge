@@ -5,6 +5,8 @@ Forbidden Magic: Reforged's host-agnostic core (MIT, by Tanjiro / MxxFoxx2) with
 Thaumaturge host adapter, and carries SpitefulFox's original content (WTFPL): the sin aspects, nether shards, morphic
 tools, the Wrath Cage, the Blink Focus and the rest of the Apocrypha.
 
+It adds the Corpus (flesh) aspect, TC4's FLESH, next to the sins.
+
 Made for the moving castle pack; Thaumic Concilium's port requires it.
 
 - Requires: NeoForge 21.1, Thaumaturge 1.1+, Curios 9.5+

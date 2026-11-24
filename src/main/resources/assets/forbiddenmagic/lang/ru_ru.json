@@ -349,5 +349,8 @@
   "spell.forbiddenmagic.value.blink_focus.upgrade.hellfire": "Адское пламя",
   "spell.forbiddenmagic.value.blink_focus.upgrade.pandemonium": "Пандемониум",
   "spell.forbiddenmagic.blink_focus.name": "Запретный скачок",
-  "spell.forbiddenmagic.blink_focus.desc": "Переносит вас на блок, на который вы смотрите, до 128 блоков. Адское пламя сжигает тех, кто там ждёт; Пандемониум переносит враждебных существ туда, где вы стояли."
+  "spell.forbiddenmagic.blink_focus.desc": "Переносит вас на блок, на который вы смотрите, до 128 блоков. Адское пламя сжигает тех, кто там ждёт; Пандемониум переносит враждебных существ туда, где вы стояли.",
+  "aspect.forbiddenmagic.corpus": "Corpus",
+  "aspect.forbiddenmagic.corpus.desc": "Плоть",
+  "aspect.forbiddenmagic.corpus.help": "Плоть, Тело"
 }

@@ -447,5 +447,8 @@
   "ritual.forbiddenmagic.sanity.sanityRange.info": "The area whose players are warded.",
   "block.forbiddenmagic.bloodthorn": "Bloodthorn",
   "block.forbiddenmagic.floating_bloodthorn": "Floating Bloodthorn",
-  "block.forbiddenmagic.potted_bloodthorn": "Potted Bloodthorn"
+  "block.forbiddenmagic.potted_bloodthorn": "Potted Bloodthorn",
+  "aspect.forbiddenmagic.corpus": "Corpus",
+  "aspect.forbiddenmagic.corpus.desc": "Flesh",
+  "aspect.forbiddenmagic.corpus.help": "Flesh, Body"
 }

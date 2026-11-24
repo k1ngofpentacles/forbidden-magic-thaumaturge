@@ -197,5 +197,8 @@
   "item.forbiddenmagic.blood_inert_rod": "惰性血腥杖柄",
   "item.forbiddenmagic.blood_staff_rod": "血腥杖芯",
   "effect.forbiddenmagic.blood_seal": "血之印记",
-  "tooltip.forbiddenmagic.divineorb": "存储的原生生命源质:"
+  "tooltip.forbiddenmagic.divineorb": "存储的原生生命源质:",
+  "block.forbiddenmagic.bloodthorn": "血荆棘",
+  "aspect.forbiddenmagic.corpus.desc": "肉体",
+  "aspect.forbiddenmagic.corpus.help": "肉体,身躯"
 }

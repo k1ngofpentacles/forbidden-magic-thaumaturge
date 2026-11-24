@@ -30,7 +30,7 @@ public final class TtAspects {
             Map.entry("order", "ordo"), Map.entry("entropy", "perditio"),
             Map.entry("aura", "auram"), Map.entry("beast", "bestia"), Map.entry("craft", "fabrico"), Map.entry("crystal", "vitreus"),
             Map.entry("darkness", "tenebrae"), Map.entry("eldritch", "alienis"), Map.entry("energy", "potentia"),
-            Map.entry("exchange", "permutatio"), Map.entry("flesh", "victus"), Map.entry("flight", "volatus"),
+            Map.entry("exchange", "permutatio"), Map.entry("flesh", "forbiddenmagic:corpus"), Map.entry("flight", "volatus"),
             Map.entry("greed", "desiderium"), Map.entry("heal", "victus"), Map.entry("hunger", "desiderium"),
             Map.entry("life", "victus"), Map.entry("magic", "praecantatio"), Map.entry("mechanism", "machina"),
             Map.entry("metal", "metallum"), Map.entry("mind", "cognitio"), Map.entry("mine", "instrumentum"),
@@ -43,7 +43,7 @@ public final class TtAspects {
             Map.entry("motion", "motus"), Map.entry("glass", "vitreus"), Map.entry("weather", "aer"),
             // TC4 Latin tags that the core uses directly
             Map.entry("aer", "aer"), Map.entry("terra", "terra"), Map.entry("ignis", "ignis"), Map.entry("aqua", "aqua"),
-            Map.entry("ordo", "ordo"), Map.entry("perditio", "perditio"), Map.entry("corpus", "victus"),
+            Map.entry("ordo", "ordo"), Map.entry("perditio", "perditio"), Map.entry("corpus", "forbiddenmagic:corpus"),
             Map.entry("mortuus", "mortuus"), Map.entry("bestia", "bestia"), Map.entry("pannus", "fabrico"),
             Map.entry("herba", "herba"), Map.entry("volatus", "volatus"), Map.entry("sensus", "sensus"),
             Map.entry("limus", "aqua"), Map.entry("lucrum", "desiderium"), Map.entry("alienis", "alienis"),
@@ -82,7 +82,7 @@ public final class TtAspects {
         if (mapped == null) {
             throw new IllegalArgumentException("No Thaumaturge aspect for TC4 concept '" + name + "'");
         }
-        return ResourceLocation.fromNamespaceAndPath(T, mapped);
+        return mapped.indexOf(':') >= 0 ? ResourceLocation.parse(mapped) : ResourceLocation.fromNamespaceAndPath(T, mapped);
     }
 
     public static ResourceKey<IAspect> key(ContentId id) {
