@@ -1,14 +1,10 @@
 package dev.visfox.forbiddenreforged.integration.botania;
 
-import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
-import com.leclowndu93150.thaumaturge.registry.TTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import velrondevs.botania.api.block_entity.FunctionalFlowerBlockEntity;
@@ -19,8 +15,8 @@ import velrondevs.botania.api.block_entity.RadiusDescriptor;
  * rift and drops a wisp of essence, then loses the 9000 mana. A redstone signal stops it. 40% of the time the aspect is
  * Auram, otherwise any aspect at random.
  * <p>
- * The original dropped a Thaumcraft Wisp Essence with 2 of the aspect. Thaumaturge has no such item, so the drop is two
- * essentia crystals of the aspect, the nearest aspect-carrying item (crystals hold one point each).
+ * The original dropped a Thaumcraft Wisp Essence with 2 of the aspect. Thaumaturge has no such item: with Thaumic Horizons
+ * loaded the drop is its wisp essence of the aspect; without it, two essentia crystals of the aspect (one point each).
  */
 public class EuclidaisyBlockEntity extends FunctionalFlowerBlockEntity {
     public static final int COST = 9000;
@@ -42,9 +38,7 @@ public class EuclidaisyBlockEntity extends FunctionalFlowerBlockEntity {
         level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.05);
 
         Holder<IAspect> aspect = level.random.nextInt(10) < 4 ? FlowerAspects.auram(level) : FlowerAspects.any(level, level.random);
-        ItemStack crystals = new ItemStack(TTItems.ESSENTIA_CRYSTAL.get(), 2);
-        crystals.set(TTDataComponents.CRYSTAL_ASPECT.get(), new AspectInstance(aspect, 1));
-        Block.popResource(level, pos, crystals);
+        Block.popResource(level, pos, dev.visfox.forbiddenreforged.integration.thaumaturge.WispEssenceDrop.of(aspect));
         addMana(-COST);
         sync();
     }

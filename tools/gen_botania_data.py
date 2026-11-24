@@ -198,7 +198,7 @@ w('data/minecraft/tags/block/flower_pots.json', opt([f'{NS}:potted_{f}' for f in
 entry('euclidaisy', 'EUCLIDAISY', -3, 5, f'{NS}:euclidaisy', [f'{NS}:botany', f'{T}:infusion'],
       [('herba', 8), ('praecantatio', 4), ('auram', 12)], [r_euclid],
       extra="It fills from a mana pool within ten blocks and needs 9,000 mana. Every twenty seconds a full flower spends it "
-            "and drops two essentia crystals: Auram four times in ten, otherwise any aspect at all.")
+            "and drops a wisp essence, or two essentia crystals of the aspect without Thaumic Horizons: Auram four times in ten, otherwise any aspect at all.")
 entry('whisperweed', 'WHISPERWEED', -4, 5, f'{NS}:whisperweed', [f'{NS}:botany'],
       [('herba', 8), ('cognitio', 10), ('sensus', 4)], [r_whisper], complexity=1,
       extra="It needs 6,000 mana and a player within three blocks. Every fifteen seconds it gives one to three points of "

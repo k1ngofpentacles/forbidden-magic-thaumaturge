@@ -36,3 +36,5 @@ Every manual check is a QA quest: the FTB Quests chapter **Forbidden Magic (Thau
 
 This mod uses the mod id `forbiddenmagic`, like Forbidden Magic: Reforged: remove `forbidden-magic-2.0.3-1.21.1.jar`
 and any Thaumcraft 4 port from the pack before adding it.
+
+| Wisp essence (0.1.8) | ✅ | Euclidaisy drops Thaumic Horizons wisp essence of the aspect when Horizons is loaded (`integration/thaumaturge/WispEssenceDrop`, registry lookup, no compile dependency), else the 2 essentia crystals. Untested in game |
