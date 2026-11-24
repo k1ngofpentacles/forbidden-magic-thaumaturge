@@ -15,7 +15,9 @@ elemental reagents aether, terrae, aquasalus, incendium, sanctus (dawn), tennebr
 earth, water, fire, deus, tenebrae and arcane inscription (scribe) tools; the demon blood shard is the weak blood shard;
 the bucket of life is the bucket of Essentia Vitae; the binding registry is a Neo Vitae binding array.
 """
-import json, math, os, shutil, subprocess
+import json, math, os, shutil, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_art import REDRAWN
 ROOT = 'src/main/resources'
 NS = 'forbiddenmagic'
 T = 'thaumaturge'
@@ -163,7 +165,7 @@ os.makedirs(f'{ROOT}/assets/{NS}/textures/mob_effect', exist_ok=True)
 for item, (icon, parent) in ITEMS.items():
     w(f'assets/{NS}/models/item/{item}.json', {'parent': f'minecraft:item/{parent}', 'textures': {'layer0': f'{NS}:item/{item}'}})
     if os.path.isdir(ART):
-        shutil.copyfile(f'{ART}/items/{icon}.png', f'{ROOT}/assets/{NS}/textures/item/{item}.png')
+        if f"item/{item}" not in REDRAWN: shutil.copyfile(f"{ART}/items/{icon}.png", f"{ROOT}/assets/{NS}/textures/item/{item}.png")
         if os.path.exists(f'{ART}/items/{icon}.png.mcmeta'):
             shutil.copyfile(f'{ART}/items/{icon}.png.mcmeta', f'{ROOT}/assets/{NS}/textures/item/{item}.png.mcmeta')
 if os.path.isdir(ART):

@@ -13,7 +13,9 @@ pages only list Thaumaturge recipes, so the text tells you about the pool.
 Also writes the wand naming keys (wand.thaumaturge.rod/cap.*) for every Forbidden Magic rod and cap, which Thaumaturge
 uses to name assembled wands.
 """
-import json, math, os, shutil
+import json, math, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gen_art import REDRAWN
 ROOT = 'src/main/resources'
 NS = 'forbiddenmagic'
 T = 'thaumaturge'
@@ -217,10 +219,10 @@ ITEMS = {  # item -> original icon
 for item, icon in ITEMS.items():
     w(f'assets/{NS}/models/item/{item}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/{item}'}})
     if os.path.isdir(ART):
-        shutil.copyfile(f'{ART}/items/{icon}.png', f'{ROOT}/assets/{NS}/textures/item/{item}.png')
+        if f"item/{item}" not in REDRAWN: shutil.copyfile(f"{ART}/items/{icon}.png", f"{ROOT}/assets/{NS}/textures/item/{item}.png")
 if os.path.isdir(ART):
     for rod in ('livingwood', 'dreamwood'):
-        shutil.copyfile(f'{ART}/models/wand_rod_{rod}.png', f'{ROOT}/assets/{NS}/textures/model/wand_rod_{rod}.png')
+        if f'model/wand_rod_{rod}' not in REDRAWN: shutil.copyfile(f'{ART}/models/wand_rod_{rod}.png', f'{ROOT}/assets/{NS}/textures/model/wand_rod_{rod}.png')
 L.update({
     f'item.{NS}.livingwood_rod': old['item.WandCores.livingwood.name'],
     f'item.{NS}.livingwood_inert_rod': old['item.WandCores.livingwood_inert.name'],

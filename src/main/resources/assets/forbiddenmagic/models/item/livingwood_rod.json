@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "forbiddenmagic:item/livingwood_rod"
+    "layer0": "thaumaturge:item/wand_rod_bone",
+    "layer1": "forbiddenmagic:item/overlay/rod_livingwood"
   }
 }

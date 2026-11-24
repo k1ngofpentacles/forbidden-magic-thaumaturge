@@ -56,7 +56,7 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
     static {
         for (WandMaterialCatalog.RodDefinition rod : WandMaterialCatalog.rods(false)) {
             String name = rod.staff() ? rod.tag() + "_staff" : rod.tag();
-            ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(rod.texture().namespace(), rod.texture().path());
+            ResourceLocation texture = hostRodTexture(ResourceLocation.fromNamespaceAndPath(rod.texture().namespace(), rod.texture().path()));
             ResourceLocation gate = rod.creative() || "minecraft".equals(rod.item().namespace())
                     ? null : ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "rod_" + rod.tag());
             WandMaterialCatalog.RodUpdateKind update = rod.update();
@@ -94,9 +94,18 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
     private TtWands() {
     }
 
+    /** Held-wand textures of rods without art of their own: the host's rod of the same kind (referenced, never copied). */
+    private static ResourceLocation hostRodTexture(ResourceLocation own) {
+        return switch (own.getPath()) {
+            case "textures/model/wand_rod_infernal.png" -> ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_rod_blaze.png");
+            case "textures/model/wand_rod_dreamwood.png" -> ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/models/wand_rod_silverwood.png");
+            default -> own;
+        };
+    }
+
     private static void botaniaRod(String tag, int capacity, int cost, boolean staff, String item) {
         String name = staff ? tag + "_staff" : tag;
-        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "textures/model/wand_rod_" + tag + ".png");
+        ResourceLocation texture = hostRodTexture(ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "textures/model/wand_rod_" + tag + ".png"));
         ResourceLocation gate = ResourceLocation.fromNamespaceAndPath("forbiddenmagic", "rod_" + tag);
         ROD_HOLDERS.put(name, RODS.register(name, () -> new WandRod(capacity, cost, texture,
                 (stack, player) -> BotaniaMana.refillOnHotbar(stack, player), false, staff, staff, gate)));

@@ -31,3 +31,12 @@ Thaumaturge adapter (this build)
 The integration/thaumaturge package, the tools/ data generator and the changes listed in docs/CORE_PATCHES.md
 were written for the moving castle pack and are also licensed under the MIT License. The integration/tc4 package
 of the Reforged port is not included. Thaumaturge is All Rights Reserved and is referenced, not redistributed.
+
+Art replaced in 0.1.9 (tools/gen_art.py)
+The original Forbidden Magic art for wand rods, staff rods, caps, sin shards, inkwells, crystals, the Blink Focus and the
+arcane cake side descended from Thaumcraft 4 art (All Rights Reserved) and was replaced.
+- Rods, staff rods, caps, inkwells, the Mob Crystal and the held dreamwood/infernal rod textures reference Thaumaturge's
+  own textures by resource location (nothing is copied into this jar); the tints and overlays are drawn for this port (MIT).
+- Primal Magick, Copyright Verdus, MIT licence (art included): the despair, sloth, greed and gluttony shard icons (essence
+  shards). Altered: halved to 16x16 and recoloured.
+- Drawn from scratch for this port (MIT): the Blink Focus and the arcane cake side.
