@@ -23,3 +23,7 @@ Copy the jars listed in `libs/README.md` into `libs/`, then `./gradlew build`.
 
 Port and adapter code: MIT (see `LICENSE` and `NOTICE`, which keep Forbidden Magic: Reforged's notice). Original
 Forbidden Magic content: WTFPL.
+
+## In-game testing
+
+The manual checks for this mod are the FTB Quests chapter **QA: Forbidden Magic** (`qa_forbidden_magic`, spec `tools/qa-quests/specs/forbidden_magic.json` in the workspace); nothing is listed here.

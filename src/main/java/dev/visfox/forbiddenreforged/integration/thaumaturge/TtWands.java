@@ -250,7 +250,8 @@ public final class TtWands implements WandVisAccess, WandPartsAccess {
 
     @Override
     public void addVis(ItemStack wand, ContentId aspect, int amount, boolean apply) {
-        WandVisHelper.addVis(wand, TtAspects.key(aspect), amount, apply);
+        // Whole vis in centivis: since Thaumaturge 1.1.1 the host's addVis would leave the last partial vis empty.
+        WandVisHelper.addRealVis(wand, TtAspects.key(aspect), amount * 100, apply);
     }
 
     @Override

@@ -8,6 +8,7 @@ import com.leclowndu93150.thaumaturge.api.spell.part.SpellPart;
 import com.leclowndu93150.thaumaturge.content.equipment.TTMaterials;
 import com.leclowndu93150.thaumaturge.content.equipment.bauble.AmuletVisItem;
 import com.leclowndu93150.thaumaturge.content.spell.item.FocusItem;
+import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandCap;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWandRod;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
@@ -305,7 +306,7 @@ public final class TtItems {
             for (String key : List.copyOf(bank.getAllKeys())) {
                 int amount = bank.getInt(key);
                 ResourceKey<IAspect> aspect = ResourceKey.create(IAspect.REGISTRY_KEY, ResourceLocation.parse(key));
-                ItemStack wand = WandVisHelper.findWandInHotbarWithRoom(wearer, aspect, 1);
+                ItemStack wand = wandWithRoom(wearer, aspect);
                 if (amount <= 0 || wand.isEmpty()) {
                     continue;
                 }
@@ -326,6 +327,17 @@ public final class TtItems {
                     }
                 });
             }
+        }
+
+        /** The first hotbar wand with any room for the aspect (the host's finder asks for room for a whole vis). */
+        private static ItemStack wandWithRoom(Player wearer, ResourceKey<IAspect> aspect) {
+            for (int slot = 0; slot < 9; slot++) {
+                ItemStack stack = wearer.getInventory().getItem(slot);
+                if (stack.getItem() instanceof ItemWand && WandVisHelper.getVis(stack, aspect) < WandVisHelper.getMaxVis(stack)) {
+                    return stack;
+                }
+            }
+            return ItemStack.EMPTY;
         }
 
         @Override

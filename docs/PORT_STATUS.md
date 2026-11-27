@@ -30,7 +30,7 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 
 ## Needs in-game testing
 
-Every manual check is a QA quest: the FTB Quests chapter **Forbidden Magic (Thaumaturge)** (`qa_forbidden_magic`, spec `tools/qa-quests/specs/forbidden_magic.json`).
+Every manual check is a QA quest: the FTB Quests chapter **QA: Forbidden Magic** (`qa_forbidden_magic`, spec `tools/qa-quests/specs/forbidden_magic.json`).
 
 ## Install notes
 
@@ -43,3 +43,12 @@ and any Thaumcraft 4 port from the pack before adding it.
 ## Release prep (0.2.1)
 
 Dependency minimums set to the tested set (NeoForge 21.1.265, Thaumaturge [1.1.0,1.2), Curios 9.5.1), so a mismatch shows NeoForge's missing-dependency screen instead of a crash. No content change. First public beta release.
+
+## Thaumaturge 1.1.1: partial vis top-ups (0.2.2)
+
+Since 1.1.1 the host's `WandVisHelper.addVis` takes whole vis only, so a wand's last partial vis stayed empty.
+`TtWands.addVis` (rods, the vis enchantment, creative wands) now adds centivis through `addRealVis`, and the Collar of
+Pain finds any hotbar wand with room instead of asking the host for room for a whole vis. Host adapter only, no core
+change. Test: `FmHost111Tests` (batch `fm_host111`; failed on 0.2.1 at 4950 of 5000). Full pack test 2026-11-27: 620
+of 620 pass. Deployed to the pack 2026-11-27 (0.2.1 archived). Needs in-game testing: the Collar of Pain filling a nearly
+full wand.
