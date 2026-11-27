@@ -393,7 +393,7 @@ for code, (n, d, h) in CORPUS_LANG.items():
 # ------------------------------------------------------------------ the Blink Focus spell part and focus tier
 w(f'data/{NS}/thaumaturge/spell_part/blink_focus.json', {
     'aspect': f'{T}:perditio', 'behavior': {'type': f'{NS}:blink_focus'}, 'color': CAT['blinkPresentation']['color'],
-    'complexity': 6, 'icon': f'{NS}:textures/item/blink_focus.png', 'research': {'entry': f'{NS}:focusblink'},
+    'complexity': 6, 'icon': f'{NS}:textures/foci/blink_focus.png', 'research': {'entry': f'{NS}:focusblink'},
     'vis': 3.0, 'max_per_spell': 1,
     'settings': [
         {'key': 'upgrade', 'min': 0, 'max': 2, 'default': 0, 'name': f'spell.{NS}.setting.upgrade', 'complexity': 4.0, 'vis': 1.0,

@@ -28,7 +28,8 @@ public final class FmItemTints {
       Map.entry("blood_rod", 0x6A2A30), Map.entry("blood_inert_rod", 0x6F6C70), Map.entry("blood_staff_rod", 0x6A2A30),
       Map.entry("infernal_rod", 0xE0552A), Map.entry("profane_rod", 0xA86A48), Map.entry("tainted_rod", 0x8348D8),
       Map.entry("alchemical_cap", 0xFF5A66), Map.entry("vinteum_cap", 0x6FA0FF), Map.entry("elementium_cap", 0xFF88D2),
-      Map.entry("elementium_inert_cap", 0xA08C9E), Map.entry("terrasteel_cap", 0x6FD65A)
+      Map.entry("elementium_inert_cap", 0xA08C9E), Map.entry("terrasteel_cap", 0x6FD65A),
+      Map.entry("blink_focus", 0x909090)
    );
    private static final int MOB_EMPTY = 0xB03040;
    private static final int MOB_FILLED = 0xFF9A30;

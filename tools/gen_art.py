@@ -11,7 +11,9 @@ How each group is solved (nothing of the host's or vanilla's art is copied; mode
   * Inkwells: thaumaturge:item/scribing_tools + our own ink overlay.  Mob crystal: thaumaturge:item/essentia_crystal, tinted.
   * Held-wand rod textures (dreamwood, infernal): TtWands points at the host's silverwood / blaze rod textures.
   * Sin shards (no host equivalent): Primal Magick (MIT) essence shards, halved to 16x16 and recoloured; credited in NOTICE.
-  * Blink Focus and the arcane cake side: drawn from scratch here.
+  * Blink Focus: thaumaturge:item/focus_1 tinted with the catalog's blink colour (0x909090, the original's grey orb)
+    + the inherited Forbidden Magic ornament (WTFPL). Its spell-part icon is a 32x32 glyph drawn here (blink_glyph).
+  * Arcane cake side: drawn from scratch here.
 """
 import json, os, struct, zlib
 
@@ -31,7 +33,7 @@ REDRAWN = [
     'item/infernal_rod', 'item/profane_rod', 'item/tainted_rod',
     'item/witchwood_rod', 'item/witchwood_staff_rod',
     'item/bloodwell', 'item/boundwell', 'item/crystalwell', 'item/primewell',
-    'item/emptycrystal', 'item/mobcrystal',
+    'item/emptycrystal', 'item/mobcrystal', 'item/blink_focus',
     'model/wand_rod_dreamwood', 'model/wand_rod_infernal',
 ]
 
@@ -190,19 +192,35 @@ def shards():
     save('item/gluttony_shard', 16, 16, [flesh_px[i] if ((i % 16) + (i // 16)) // 2 % 2 == 0 else ivory_px[i] for i in range(256)])
 
 
-# ---------------------------------------------------------------- own: blink focus, arcane cake
-def blink_focus():
-    c = blank(); cx = cy = 7.5; r = 7.2
-    facets = {(-1, -1): (214, 206, 248), (1, -1): (150, 138, 214), (-1, 1): (110, 98, 178), (1, 1): (68, 56, 128)}
-    for y in range(16):
-        for x in range(16):
-            dx, dy = x - cx, y - cy; m = abs(dx) + abs(dy)
-            if m > r: continue
-            if m > r - 1.1: c[y * 16 + x] = rgb((24, 18, 52)); continue
-            col = facets[(-1 if dx < 0 else 1, -1 if dy < 0 else 1)]
-            c[y * 16 + x] = rgb(mix(col, (255, 255, 255), max(0.0, 0.5 - m / 9.0)))
-    for (x, y) in ((7, 7), (8, 7), (7, 8), (8, 8)): c[y * 16 + x] = rgb((255, 255, 255))
-    save('item/blink_focus', 16, 16, c)
+# ---------------------------------------------------------------- own: blink spell glyph, arcane cake
+def blink_glyph():
+    """32 x 32 spell-part icon, white on clear: a faint hollow ring bottom left (where the caster stood), two dashes
+    thickening along the diagonal (the jump), and a sharp four-point star top right (the landing). Ours, drawn here."""
+    SS = 6; cx, cy, r, p = 21.5, 10.5, 10.2, 0.62
+    def dash(x0, y0, x1, y1, thick):
+        dx, dy = x1 - x0, y1 - y0; ll = dx * dx + dy * dy
+        def inside(x, y):
+            t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / ll))
+            return (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2 <= (thick / 2.0) ** 2
+        return inside
+    d1, d2 = dash(10.6, 21.4, 12.2, 19.8, 2.2), dash(14.6, 17.4, 16.6, 15.4, 2.8)
+    def star(x, y):
+        dx, dy = abs(x - cx), abs(y - cy)
+        return dx ** p + dy ** p <= r ** p or dx * dx + dy * dy <= 2.9 * 2.9
+    def ring(x, y): return 2.0 ** 2 <= (x - 6.0) ** 2 + (y - 26.0) ** 2 <= 4.3 ** 2
+    px = []
+    for y in range(32):
+        for x in range(32):
+            hits = faint = 0
+            for j in range(SS):
+                for i in range(SS):
+                    sx, sy = x + (i + 0.5) / SS, y + (j + 0.5) / SS
+                    if star(sx, sy) or d1(sx, sy) or d2(sx, sy): hits += 1
+                    elif ring(sx, sy): faint += 1
+            al = (hits + faint) * 255 // (SS * SS)
+            v = 255 if hits >= faint else 204
+            px.append((v, v, v, al) if al else CLEAR)
+    write_png(os.path.join(ROOT, 'foci', 'blink_focus.png'), 32, 32, px)
 
 def cake_side():
     c = blank(); frost, frost2 = (240, 230, 255), (205, 184, 244)
@@ -241,6 +259,7 @@ def models():
     for it in INKS: model(it, ['thaumaturge:item/scribing_tools', 'forbiddenmagic:item/overlay/ink_' + it])
     model('mob_crystal_empty', ['thaumaturge:item/essentia_crystal'])
     model('mob_crystal_filled', ['thaumaturge:item/essentia_crystal'])
+    model('blink_focus', ['thaumaturge:item/focus_1', 'forbiddenmagic:item/blink_focus_ornament'])
 
 
 if __name__ == '__main__':
@@ -251,7 +270,7 @@ if __name__ == '__main__':
     for name, cols in INKS.items(): ok &= ink_overlay(name, cols)
     if not ok:
         print('reference/unpacked/thaumaturge missing (run tools/decompile.ps1): overlays not regenerated')
-    shards(); blink_focus(); cake_side(); models()
+    shards(); cake_side(); blink_glyph(); models()
     for name in REDRAWN:                       # old derived textures (and their animation files) no longer ship
         drop(name)
         meta = os.path.join(ROOT, name + '.png.mcmeta')

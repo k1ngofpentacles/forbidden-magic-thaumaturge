@@ -52,3 +52,10 @@ Pain finds any hotbar wand with room instead of asking the host for room for a w
 change. Test: `FmHost111Tests` (batch `fm_host111`; failed on 0.2.1 at 4950 of 5000). Full pack test 2026-11-27: 620
 of 620 pass. Deployed to the pack 2026-11-27 (0.2.1 archived). Needs in-game testing: the Collar of Pain filling a nearly
 full wand.
+
+## Blink Focus art (0.2.3)
+
+The Blink Focus no longer ships its flat purple gem (it failed the art-style lint). Its model is the host's
+`thaumaturge:item/focus_1` tinted with the catalog's blink colour (0x909090, the original's grey orb, `FmItemTints`)
+under the inherited Forbidden Magic ornament. The `blink_focus` spell part has its own 32x32 glyph
+(`textures/foci/blink_focus.png`, drawn in `tools/gen_art.py`), like the host's and Concilium's spell parts. Art only.

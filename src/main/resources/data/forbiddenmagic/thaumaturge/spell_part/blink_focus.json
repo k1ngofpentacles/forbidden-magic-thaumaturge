@@ -5,7 +5,7 @@
   },
   "color": 9474192,
   "complexity": 6,
-  "icon": "forbiddenmagic:textures/item/blink_focus.png",
+  "icon": "forbiddenmagic:textures/foci/blink_focus.png",
   "research": {
     "entry": "forbiddenmagic:focusblink"
   },
