@@ -451,7 +451,11 @@ ENTITIES = [
     ('minecraft:wither', [(I, 7), (IR, 7)]), ('minecraft:ocelot', [(D, 3)]), ('minecraft:enderman', [(S, 4), (V, 4)]),
     ('minecraft:ghast', [(I, 3), (IR, 3)]), ('minecraft:zombified_piglin', [(IR, 6)]), ('minecraft:ender_dragon', [(S, 10)]),
     ('thaumaturge:taintacle', [(L, 3)]), ('minecraft:pig', [(G, 3)]), ('minecraft:magma_cube', [(I, 1)]),
+    # Original DarkAspects.java:180 gave witchery.demon NETHER 8 (infernus; x2.5 = 20). Conditional: see OPTIONAL_ENTITIES.
+    ('witchery:demon', [(I, 8)]),
 ]
+# Entities of optional mods: the entry is wrapped with a mod_loaded condition (a bare unregistered key only logs an error).
+OPTIONAL_ENTITIES = {'witchery:demon': 'witchery'}
 
 def lower(table, existing):
     out = OrderedDict()
@@ -495,7 +499,11 @@ for target, n, replace in CORPUS_ITEMS:
     merged[CORPUS] = merged.get(CORPUS, 0) + int(n * CORPUS_SCALE + 0.5)
     item_values[target] = [{'aspect': k, 'amount': v} for k, v in merged.items()]
 w(f'data/{T}/data_maps/item/base_aspects.json', {'values': item_values})
-w(f'data/{T}/data_maps/entity_type/entity_aspects.json', {'values': lower(ENTITIES, tt_entities)})
+entity_values = lower(ENTITIES, tt_entities)
+for target, modid in OPTIONAL_ENTITIES.items():
+    entity_values[target] = {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': modid}],
+                             'value': entity_values[target]}
+w(f'data/{T}/data_maps/entity_type/entity_aspects.json', {'values': entity_values})
 
 # ------------------------------------------------------------------ tags
 def tag(path, values):

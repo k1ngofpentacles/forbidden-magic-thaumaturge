@@ -59,3 +59,11 @@ The Blink Focus no longer ships its flat purple gem (it failed the art-style lin
 `thaumaturge:item/focus_1` tinted with the catalog's blink colour (0x909090, the original's grey orb, `FmItemTints`)
 under the inherited Forbidden Magic ornament. The `blink_focus` spell part has its own 32x32 glyph
 (`textures/foci/blink_focus.png`, drawn in `tools/gen_art.py`), like the host's and Concilium's spell parts. Art only.
+
+## Witchery Remake: Demon aspect (0.2.4)
+
+The original gave the mob `witchery.demon` the NETHER aspect, amount 8 (`DarkAspects.java:180`), its one Witchery hook. The pack
+now has Just Another Witchery Remake (`witchery`), whose entity is `witchery:demon`, so `tools/gen_thaumaturge_data.py` adds
+`forbiddenmagic:infernus` 20 (8 x 2.5) for it to the entity aspect data map. The entry carries a `neoforge:mod_loaded`
+condition (`witchery`), so the file loads cleanly without the remake (a bare unregistered key would log an error). Data only.
+Test: `FmWitcheryTests` (batch `fm_witchery`); no in-game check needed beyond the pack test.

@@ -263,6 +263,20 @@
         "aspect": "thaumadditions:infernum",
         "amount": 2
       }
-    ]
+    ],
+    "witchery:demon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "witchery"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumadditions:infernum",
+          "amount": 20
+        }
+      ]
+    }
   }
 }
