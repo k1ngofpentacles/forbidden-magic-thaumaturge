@@ -46,6 +46,7 @@ On 2026-11-27 the author allowed projects that depend on Thaumaturge to use its 
 | `item/essentia_crystal` | the Mob Crystal (empty and filled) | tinted |
 | `item/focus_1` | the Blink Focus | tinted grey, with the original's ornament on top |
 | `textures/models/wand_rod_silverwood.png`, `wand_rod_blaze.png` | the held dreamwood and infernal rods (`TtWands`) | as the rod model texture |
+| sound event `thaumaturge:wandfail` (`TTSounds.WANDFAIL`) | morph tool form cycling and the Taint Shovel, as the original's `thaumcraft:wandfail` | played by reference; no sound file is shipped |
 
 Thaumaturge's code is All Rights Reserved and is not included; this mod compiles against it.
 

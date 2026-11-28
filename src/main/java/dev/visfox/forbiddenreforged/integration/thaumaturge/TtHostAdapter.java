@@ -281,7 +281,8 @@ public final class TtHostAdapter
 
     @Override
     public void playMorphCycleSound(Level level, BlockPos pos, RandomSource random) {
-        level.playSound(null, pos, TTSounds.WRITE.get(), SoundSource.PLAYERS, 0.5F, 0.8F + random.nextFloat() * 0.4F);
+        // Original (ItemMorph*.onItemRightClick): thaumcraft:wandfail at 0.2, pitch 0.2-0.4. Thaumaturge's own wandfail, by reference.
+        level.playSound(null, pos, TTSounds.WANDFAIL.get(), SoundSource.PLAYERS, 0.2F, 0.2F + random.nextFloat() * 0.2F);
     }
 
     @Override

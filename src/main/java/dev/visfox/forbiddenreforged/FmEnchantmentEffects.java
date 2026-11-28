@@ -11,6 +11,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -100,7 +102,13 @@ public final class FmEnchantmentEffects {
                float chance = clusterChance(cluster);
 
                for (ItemEntity drop : event.getDrops()) {
-                  drop.setItem(HostAdapterRegistry.requireEnchantmentEffects().specialMiningDrop(event.getState(), drop.getItem(), chance, random));
+                  ItemStack before = drop.getItem();
+                  ItemStack after = HostAdapterRegistry.requireEnchantmentEffects().specialMiningDrop(event.getState(), before, chance, random);
+                  drop.setItem(after);
+                  if (!ItemStack.isSameItem(before, after)) {
+                     // Original (FMEventHandler cluster branch): random.orb at 0.2, pitch 0.7-0.9, once per converted drop.
+                     event.getLevel().playSound(null, event.getPos(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.2F, 0.7F + random.nextFloat() * 0.2F);
+                  }
                }
             }
 

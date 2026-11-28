@@ -91,3 +91,11 @@ From the launch audit (workspace `docs/audits/launch-audit/forbidden-magic.md`, 
 asset and design; Thaumaturge textures by reference only), `PERMISSIONS.md`, `NOTICE`, `LICENSE` and toml credits aligned;
 CREDITS and PERMISSIONS ship in the jar. The Wrath Cage checks its nearby-entity cap before creating a mob (core patch);
 the Blood Seal LP map is cleared at logout and server stop. No gameplay change; no new in-game check.
+
+## Audio pass (0.2.7)
+
+From the workspace audio inventory (`docs/audits/audio-inventory.md`, decisions `docs/design/audio-pass-decisions.md`, A1 host first).
+Fiery Core (Cluster) plays the vanilla experience-orb chime, quiet and low, for each drop it turns into a cluster, as the
+original's `random.orb` did (core patch; Reforged had dropped it). Morph tool cycling plays Thaumaturge's `wandfail` at the
+original's volume and pitch, in place of the `write` stand-in. No new sound event, so no subtitle or lang key (both sounds
+carry their own). QA check `sounds`.
