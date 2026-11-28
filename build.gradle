@@ -49,6 +49,8 @@ tasks.withType(JavaCompile).configureEach {
 jar {
     from('LICENSE') { rename { "LICENSE_${mod_id}" } }
     from('NOTICE') { rename { "NOTICE_${mod_id}" } }
+    from('CREDITS.md') { rename { "CREDITS_${mod_id}.md" } }
+    from('PERMISSIONS.md') { rename { "PERMISSIONS_${mod_id}.md" } }
     manifest {
         attributes([
                 'Implementation-Title'  : 'Forbidden Magic (Thaumaturge port)',

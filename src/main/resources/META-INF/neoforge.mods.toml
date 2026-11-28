@@ -1,13 +1,15 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT (port code); original Forbidden Magic content WTFPL"
+issueTrackerURL="https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge/issues"
 
 [[mods]]
 modId="forbiddenmagic"
 version="${file.jarVersion}"
 displayName="Forbidden Magic (Thaumaturge)"
-authors="SpitefulFox (original); MxxFoxx2 (Reforged port); Thaumaturge adapter for the moving castle pack"
-credits="Forbidden Magic by SpitefulFox (WTFPL); Forbidden Magic: Reforged by MxxFoxx2 (MIT); built on Thaumaturge by Leclowndu93150"
+authors="SpitefulFox (original); MxxFoxx2 (Reforged port); k1ngofpentacles (Thaumaturge adapter, for the moving castle pack)"
+credits="Forbidden Magic by SpitefulFox (WTFPL); Forbidden Magic: Reforged by MxxFoxx2 (MIT); built on Thaumaturge by Leclowndu93150 (textures used by reference with permission); Botania by Vazkii, VelronDevs and the Botania team (Botania License); Blood Magic by WayofTime (CC BY 4.0) and Neo Vitae by WayofTime and Saereth (MIT); Primal Magick shard art by Verdus (MIT). See CREDITS.md"
+displayURL="https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge"
 description='''
 Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic core, running on Thaumaturge instead of a Thaumcraft 4 port.
 '''

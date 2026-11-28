@@ -84,3 +84,10 @@ headlessly. Full pack test 2026-11-28 (`mc-lanes/packtest-fm-full-025.log`): all
 `removal_spares_wards_and_the_field_stops_the_bursts`, FLAKY (passed alone); `fm_` + QA spec rerun 74 of 74, 218 quests load.
 Deployed to the pack 2026-11-28 (0.2.4 archived). Needs in-game testing: QA check `tainted_imprints`.
 
+
+## Launch audit fixes (0.2.6)
+
+From the launch audit (workspace `docs/audits/launch-audit/forbidden-magic.md`, 2026-11-28). New `CREDITS.md` (every borrowed
+asset and design; Thaumaturge textures by reference only), `PERMISSIONS.md`, `NOTICE`, `LICENSE` and toml credits aligned;
+CREDITS and PERMISSIONS ship in the jar. The Wrath Cage checks its nearby-entity cap before creating a mob (core patch);
+the Blood Seal LP map is cleared at logout and server stop. No gameplay change; no new in-game check.

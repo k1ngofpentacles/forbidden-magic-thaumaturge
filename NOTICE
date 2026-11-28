@@ -28,9 +28,13 @@ AI assistance
 Parts of the port were developed with AI assistance; the port author remains responsible for the content.
 
 Thaumaturge adapter (this build)
-The integration/thaumaturge package, the tools/ data generator and the changes listed in docs/CORE_PATCHES.md
-were written for the moving castle pack and are also licensed under the MIT License. The integration/tc4 package
-of the Reforged port is not included. Thaumaturge is All Rights Reserved and is referenced, not redistributed.
+Copyright (c) 2026 k1ngofpentacles.
+The integration/thaumaturge, integration/botania and integration/neovitae packages, the tools/ data generators and the
+changes listed in docs/CORE_PATCHES.md were written for the moving castle pack and are also licensed under the MIT
+License. The integration/tc4 package of the Reforged port is not included. Thaumaturge's code is All Rights Reserved and
+is referenced, not redistributed; its textures are used by reference with its author's permission (PERMISSIONS.md).
+The original Forbidden Magic lang files in tools/original/ are SpitefulFox's (WTFPL).
+Botania (Botania License), Blood Magic (CC BY 4.0), Neo Vitae (MIT) and Primal Magick (MIT) are credited in CREDITS.md.
 
 Art replaced in 0.1.9 (tools/gen_art.py)
 The original Forbidden Magic art for wand rods, staff rods, caps, sin shards, inkwells, crystals, the Blink Focus and the

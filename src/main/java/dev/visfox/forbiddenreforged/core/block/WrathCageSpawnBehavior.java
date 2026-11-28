@@ -51,13 +51,13 @@ public final class WrathCageSpawnBehavior {
                AABB nearby = nearbyBounds(pos);
 
                for (int attempt = 0; shouldAttemptSpawn(attempt, state.fuel(), cost); attempt++) {
-                  Entity entity = type.create(level, null, pos, MobSpawnType.SPAWNER, false, false);
-                  if (entity == null) {
+                  int nearbyEntities = level.getEntitiesOfClass(Entity.class, nearby, other -> other.getType() == type).size();
+                  if (hasReachedEntityLimit(nearbyEntities)) {
                      break;
                   }
 
-                  int nearbyEntities = level.getEntitiesOfClass(Entity.class, nearby, other -> other.getType() == type).size();
-                  if (hasReachedEntityLimit(nearbyEntities)) {
+                  Entity entity = type.create(level, null, pos, MobSpawnType.SPAWNER, false, false);
+                  if (entity == null) {
                      break;
                   }
 

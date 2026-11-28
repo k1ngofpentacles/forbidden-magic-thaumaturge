@@ -14,11 +14,16 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Event behaviour of the Blood Magic family: Blood Seal's LP cap, the blood wand tooltip and weakness, the Dragonslayer's guard. */
 public final class NeoVitaeEvents {
-    /** The network content a Blood Sealed player may not exceed (the original's {@code lastLP}). */
+    /**
+     * The network content a Blood Sealed player may not exceed (the original's {@code lastLP}). Dropped at logout and server
+     * stop, so a player still sealed at the next login starts from their LP then, not from a stale value.
+     */
     private static final Map<UUID, Integer> LAST_LP = new HashMap<>();
 
     private NeoVitaeEvents() {
@@ -30,6 +35,8 @@ public final class NeoVitaeEvents {
         NeoForge.EVENT_BUS.addListener(NeoVitaeEvents::onDamaged);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, NeoVitaeEvents::onGetHurt);
         NeoForge.EVENT_BUS.addListener(NeoVitaeEvents::onAttacked);
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> LAST_LP.remove(event.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> LAST_LP.clear());
     }
 
     /**

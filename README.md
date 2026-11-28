@@ -22,7 +22,8 @@ Copy the jars listed in `libs/README.md` into `libs/`, then `./gradlew build`.
 ## Licence
 
 Port and adapter code: MIT (see `LICENSE` and `NOTICE`, which keep Forbidden Magic: Reforged's notice). Original
-Forbidden Magic content: WTFPL.
+Forbidden Magic content: WTFPL. Every borrowed asset and design (Thaumaturge, Botania, Blood Magic and Neo Vitae,
+Primal Magick) is credited in `CREDITS.md`; Thaumaturge's asset permission is in `PERMISSIONS.md`.
 
 ## In-game testing
 
