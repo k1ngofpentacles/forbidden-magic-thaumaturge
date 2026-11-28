@@ -2,6 +2,7 @@ package dev.visfox.forbiddenreforged.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.visfox.forbiddenreforged.FmSpawnerMobs;
 import dev.visfox.forbiddenreforged.integration.api.HostAdapterRegistry;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -26,7 +27,7 @@ public final class WrathCageRenderer implements BlockEntityRenderer<BlockEntity>
       Level level = cage.getLevel();
       String mobId = HostAdapterRegistry.requireBlockEntities().wrathCageMobId(cage);
       if (level != null && mobId != null && !mobId.isBlank()) {
-         EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(mobId));
+         EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(FmSpawnerMobs.baseId(mobId)));
          Entity entity = type.create(level);
          if (entity != null) {
             entity.setNoGravity(true);

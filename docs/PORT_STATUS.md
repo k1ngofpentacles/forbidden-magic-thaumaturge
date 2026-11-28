@@ -27,6 +27,8 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 | Botania flowers | ✅ | Euclidaisy, Whisperweed and Tainthistle (with floating and potted variants, research in the Apocrypha tab, recipes), only with Botania; the Bloodthorn only with Botania and Neo Vitae (Ara Vitae recipe; no research, as the original). Code in `integration/botania`; data from `tools/gen_botania_data.py` and `tools/gen_neovitae_data.py`. Euclidaisy drops essentia crystals in place of Wisp Essence. Untested in game |
 | Blood Magic family (on Neo Vitae) | ✅ | Only with Neo Vitae (`integration/neovitae`, data `tools/gen_neovitae_data.py`): blood rod and staff core (vis refilled from the owner's LP), alchemical cap (recipe restored), Eldritch Blood Orb (tier 6, a `neovitae:blood_orb_stats` data map), Rapier of the Strix, Bloodwell and Boundwell, Blood Seal, Ritual of Sanity, 7 research entries. Dragonslayer and Dragonwrack are creative-only (never registered in the original). Blood Seal polls the LP cap (Neo Vitae posts no pre-add event). Untested in game |
 | Translations | 🟡 | en, ru, plus fr, ja, ko, zh_CN generated from the original's `.lang` files (`tools/original/`). fr and ja were only partly translated upstream; untranslated and port-only keys fall back to English |
+| Corpus aspect (0.2.0) | ✅ | `forbiddenmagic:corpus` = TC4's FLESH (mortuus + bestia, colour 15615885, original icon `tools/gen_corpus_icon.py`). `flesh`/`corpus`/`thaumcraft:corpus` map to it (not victus; LIFE/HEAL/sano stay victus): Luxuria is now corpus + desiderium, the Sub Collar and its research use it, bacon carries it. Vanilla items TC4 gave FLESH (rotten flesh, bone, zombie head, raw/cooked fish, chicken, pork, beef, Thaumaturge's brain) carry it in `base_aspects`; where TC4's item had no LIFE the host's victus is replaced. Amounts are TC4's, unscaled (`CORPUS_SCALE` in the generator). Untested in game |
+| Wisp essence (0.1.8) | ✅ | Euclidaisy drops Thaumic Horizons wisp essence of the aspect when Horizons is loaded (`integration/thaumaturge/WispEssenceDrop`, registry lookup, no compile dependency), else the 2 essentia crystals. Untested in game |
 
 ## Needs in-game testing
 
@@ -37,8 +39,6 @@ Every manual check is a QA quest: the FTB Quests chapter **QA: Forbidden Magic**
 This mod uses the mod id `forbiddenmagic`, like Forbidden Magic: Reforged: remove `forbidden-magic-2.0.3-1.21.1.jar`
 and any Thaumcraft 4 port from the pack before adding it.
 
-| Corpus aspect (0.2.0) | ✅ | `forbiddenmagic:corpus` = TC4's FLESH (mortuus + bestia, colour 15615885, original icon `tools/gen_corpus_icon.py`). `flesh`/`corpus`/`thaumcraft:corpus` map to it (not victus; LIFE/HEAL/sano stay victus): Luxuria is now corpus + desiderium, the Sub Collar and its research use it, bacon carries it. Vanilla items TC4 gave FLESH (rotten flesh, bone, zombie head, raw/cooked fish, chicken, pork, beef, Thaumaturge's brain) carry it in `base_aspects`; where TC4's item had no LIFE the host's victus is replaced. Amounts are TC4's, unscaled (`CORPUS_SCALE` in the generator). Untested in game |
-| Wisp essence (0.1.8) | ✅ | Euclidaisy drops Thaumic Horizons wisp essence of the aspect when Horizons is loaded (`integration/thaumaturge/WispEssenceDrop`, registry lookup, no compile dependency), else the 2 essentia crystals. Untested in game |
 
 ## Release prep (0.2.1)
 
@@ -67,3 +67,20 @@ now has Just Another Witchery Remake (`witchery`), whose entity is `witchery:dem
 `forbiddenmagic:infernus` 20 (8 x 2.5) for it to the entity aspect data map. The entry carries a `neoforge:mod_loaded`
 condition (`witchery`), so the file loads cleanly without the remake (a bare unregistered key would log an error). Data only.
 Test: `FmWitcheryTests` (batch `fm_witchery`); no in-game check needed beyond the pack test.
+
+## Number fixes (0.2.5)
+
+From the number checks (`docs/design/fm-number-checks-decisions.md` in the workspace, user answers Q1-Q3 a, 2026-11-28). Core patches
+listed in `CORE_PATCHES.md`.
+- **Wrath enchantment** is data: a vanilla `minecraft:damage` effect, +1.25 per level, so it scales with attack charge and
+  follows vanilla crit and sweep rules, like Sharpness; the incoming-damage handler is gone.
+- **Educational** adds 3 x the mob's base `xpReward` x level (original `FMEventHandler:306-336`), only without Looting: no
+  bonus on animals and other mobs whose base field is 0, none for worn gear. Access transformer `Mob.xpReward`.
+- **Tainted imprints:** a fork kill of a tainted pig, sheep, cow, chicken or villager imprints `forbiddenmagic:tainted_<mob>`
+  (vitium); the cage spawns the vanilla mob and taints it through Thaumaturge's `TaintInfection.tryInfect` (plain on
+  Peaceful or in the host's wuss mode).
+Tests: `FmNumberFixTests` (batch `fm_numbers`, 5). QA check `tainted_imprints`. Peaceful and wuss-mode refusal not tested
+headlessly. Full pack test 2026-11-28 (`mc-lanes/packtest-fm-full-025.log`): all pass except Gadomancy's
+`removal_spares_wards_and_the_field_stops_the_bursts`, FLAKY (passed alone); `fm_` + QA spec rerun 74 of 74, 218 quests load.
+Deployed to the pack 2026-11-28 (0.2.4 archived). Needs in-game testing: QA check `tainted_imprints`.
+

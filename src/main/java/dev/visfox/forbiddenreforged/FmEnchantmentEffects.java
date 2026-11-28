@@ -17,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.Villager;
@@ -74,12 +75,9 @@ public final class FmEnchantmentEffects {
       }
    }
 
-   public static int educationalExperience(int original, int level) {
-      return original + 3 * original * level;
-   }
-
-   public static float wrathDamage(int level) {
-      return 1.25F * (float)level;
+   /** Original (FMEventHandler:306-336): extra experience = 3 x the mob's base xpReward field x level, on top of the drop. */
+   public static int educationalExperience(int original, int baseReward, int level) {
+      return original + 3 * baseReward * level;
    }
 
    public static float clusterChance(int level) {
@@ -167,7 +165,7 @@ public final class FmEnchantmentEffects {
          }
 
          if (FmSpawnerMobs.canImprint(event.getEntity().getType())) {
-            String id = BuiltInRegistries.ENTITY_TYPE.getKey(event.getEntity().getType()).toString();
+            String id = FmSpawnerMobs.imprintId(event.getEntity());
 
             for (int slot = 0; slot < playerx.getInventory().getContainerSize(); slot++) {
                ItemStack candidate = playerx.getInventory().getItem(slot);
@@ -230,8 +228,9 @@ public final class FmEnchantmentEffects {
          ItemStack var4 = player.getMainHandItem();
          int level = FmEnchantments.level(player.level().registryAccess(), var4, FmEnchantments.EDUCATIONAL);
          if (level > 0) {
-            if (FmEnchantments.level(player.level().registryAccess(), var4, Enchantments.LOOTING) <= 0) {
-               event.setDroppedExperience(educationalExperience(event.getOriginalExperience(), level));
+            if (FmEnchantments.level(player.level().registryAccess(), var4, Enchantments.LOOTING) <= 0
+               && event.getEntity() instanceof Mob mob) {
+               event.setDroppedExperience(educationalExperience(event.getDroppedExperience(), mob.xpReward, level));
             }
          }
       }
@@ -255,18 +254,6 @@ public final class FmEnchantmentEffects {
                   HostAdapterRegistry.requireWandVis().addVis(held, aspect, 1, true);
                }
             }
-         }
-      }
-
-      if (FmEnchantments.enabled()) {
-         Entity attacker = event.getSource().getEntity();
-         if (attacker instanceof ServerPlayer player && !(attacker instanceof FakePlayer)) {
-            int level = FmEnchantments.level(player.level().registryAccess(), player.getMainHandItem(), FmEnchantments.WRATH);
-            if (level > 0) {
-               event.setAmount(event.getAmount() + wrathDamage(level));
-            }
-
-            return;
          }
       }
    }

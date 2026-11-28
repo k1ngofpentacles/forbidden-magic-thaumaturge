@@ -7,6 +7,7 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaAccess;
 import com.leclowndu93150.thaumaturge.api.essentia.IEssentiaConduit;
 import com.leclowndu93150.thaumaturge.api.spell.Spells;
 import com.leclowndu93150.thaumaturge.api.taint.TaintApi;
+import com.leclowndu93150.thaumaturge.content.taint.entity.TaintInfection;
 import com.leclowndu93150.thaumaturge.api.warp.WarpHelper;
 import com.leclowndu93150.thaumaturge.api.warp.WarpType;
 import com.leclowndu93150.thaumaturge.content.entity.boss.EntityThaumaturgeBoss;
@@ -673,6 +674,9 @@ public final class TtHostAdapter
         m.put(id.apply("minecraft:magma_cube"), aspect("ignis"));
         m.put(id.apply("minecraft:witch"), aspect("praecantatio"));
         m.put(id.apply("minecraft:villager"), aspect("lucrum"));
+        for (String tainted : new String[] {"pig", "sheep", "cow", "chicken", "villager"}) {
+            m.put(id.apply("forbiddenmagic:tainted_" + tainted), aspect("vitium"));
+        }
         m.put(id.apply("thaumaturge:firebat"), aspect("ignis"));
         m.put(id.apply("thaumaturge:wisp"), aspect("auram"));
         m.put(id.apply("thaumaturge:thaumic_slime"), aspect("vitium"));
@@ -716,6 +720,12 @@ public final class TtHostAdapter
     @Override
     public boolean isTaintedMob(LivingEntity entity) {
         return MobTraits.isTainted(entity);
+    }
+
+    @Override
+    public void taintMob(ServerLevel level, LivingEntity mob) {
+        // Host refuses on Peaceful and in its wuss mode: the mob then stays plain, as intended.
+        TaintInfection.tryInfect(level, mob);
     }
 
     @Override

@@ -1,11 +1,14 @@
 package dev.visfox.forbiddenreforged.core.block;
 
+import dev.visfox.forbiddenreforged.FmSpawnerMobs;
+import dev.visfox.forbiddenreforged.integration.api.HostAdapterRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.phys.AABB;
 
@@ -39,7 +42,7 @@ public final class WrathCageSpawnBehavior {
 
    public static void spawnRound(ServerLevel level, BlockPos pos, WrathCageState state, int cost) {
       if (level.getNearestPlayer((double)pos.getX() + 0.5, (double)pos.getY() + 0.5, (double)pos.getZ() + 0.5, 16.0, false) != null) {
-         ResourceLocation id = state.mobId() == null ? null : ResourceLocation.tryParse(state.mobId());
+         ResourceLocation id = state.mobId() == null ? null : ResourceLocation.tryParse(FmSpawnerMobs.baseId(state.mobId()));
          if (id != null && BuiltInRegistries.ENTITY_TYPE.containsKey(id)) {
             EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.getOptional(id).orElse(null);
             if (type == null) {
@@ -64,6 +67,9 @@ public final class WrathCageSpawnBehavior {
                   entity.moveTo(x, y, z, level.getRandom().nextFloat() * 360.0F, 0.0F);
                   if (level.noCollision(entity) && !level.containsAnyLiquid(entity.getBoundingBox())) {
                      level.addFreshEntity(entity);
+                     if (FmSpawnerMobs.isTaintedImprint(state.mobId()) && entity instanceof LivingEntity living) {
+                        HostAdapterRegistry.requireEntityClassification().taintMob(level, living);
+                     }
                      state.consumeFuel();
                   }
                }
