@@ -40,6 +40,8 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 public final class FmEnchantmentEffects {
    private static final TagKey<Block> INFUSED_STONES = TagKey.create(Registries.BLOCK, ForbiddenMagic.id("infused_stones"));
+   /** The host's shard items (Thaumaturge: {@code thaumaturge:vis_crystals}, the essentia crystal). Original: Config.thaumcraftShard. */
+   private static final TagKey<Item> SHARDS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("thaumaturge", "vis_crystals"));
    private static final List<String> SIN_POOL = List.of("wrath", "envy", "gluttony", "pride", "lust", "sloth", "greed");
 
    private FmEnchantmentEffects() {
@@ -113,15 +115,28 @@ public final class FmEnchantmentEffects {
             }
 
             int corrupting = FmEnchantments.level(player.level().registryAccess(), tool, FmEnchantments.CORRUPTING);
-            if (corrupting > 0 && event.getState().is(INFUSED_STONES)) {
+            // Original (FMEventHandler:415-443): one 1-in-3 roll per block; every shard drop then becomes that many sin
+            // shards, each picked on its own. Non-shard drops stay.
+            if (corrupting > 0 && event.getState().is(INFUSED_STONES) && corruptRoll(event.getLevel().getRandom())) {
                RandomSource random = event.getLevel().getRandom();
+               List<ItemEntity> extra = new java.util.ArrayList<>();
 
                for (ItemEntity drop : event.getDrops()) {
                   ItemStack stack = drop.getItem();
-                  if (corruptRoll(random) && BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("thaumaturge")) {
-                     drop.setItem(sinShard(random).copyWithCount(stack.getCount()));
+                  if (stack.is(SHARDS)) {
+                     List<ItemStack> sins = new java.util.ArrayList<>();
+                     for (int i = 0; i < stack.getCount(); i++) {
+                        ItemStack sin = sinShard(random);
+                        sins.stream().filter(s -> ItemStack.isSameItemSameComponents(s, sin)).findFirst()
+                           .ifPresentOrElse(s -> s.grow(1), () -> sins.add(sin));
+                     }
+                     drop.setItem(sins.get(0));
+                     for (int i = 1; i < sins.size(); i++) {
+                        extra.add(new ItemEntity(event.getLevel(), drop.getX(), drop.getY(), drop.getZ(), sins.get(i)));
+                     }
                   }
                }
+               event.getDrops().addAll(extra);
             }
 
             return;

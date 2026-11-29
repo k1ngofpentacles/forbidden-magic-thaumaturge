@@ -45,6 +45,9 @@ registered there).
 - Research: STUB and auto-unlock entries have one stage; the Apocrypha tab opens after `thaumaturge:unlock_infusion` (adapter).
 - Euclidaisy drops Thaumic Horizons wisp essence when Horizons is loaded, else essentia crystals (adapter).
 - Blood Seal polls the LP cap, since Neo Vitae posts no pre-add event (adapter).
+- Wrath Cage spawns only with a player within 16 blocks (Reforged's core; the original has no player check). Kept by the
+  user, 2026-11-28 (PORT_STATUS 0.2.8).
+- Impact stops its 3x3 when the tool breaks; the original went on harvesting with the broken stack (adapter, 0.2.8).
 - fr and ja were only partly translated upstream; missing and port-only keys fall back to English.
 
 Compared and found 1:1 on 2026-11-27, or made so in 0.2.5 (Wrath enchantment as a vanilla damage effect, Educational on base experience) (details on the decision page): the Wrath shard roll (the original's tool branch

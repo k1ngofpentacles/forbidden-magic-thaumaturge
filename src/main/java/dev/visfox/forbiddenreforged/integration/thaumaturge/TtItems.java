@@ -192,6 +192,9 @@ public final class TtItems {
                     && FmEnchantments.level(serverLevel.registryAccess(), stack, FmEnchantments.IMPACT) > 0
                     && stack.isCorrectToolForDrops(state)) {
                 TtHarvest.breakArea(stack, serverLevel, player, pos, stack::isCorrectToolForDrops);
+                if (stack.isEmpty()) {
+                    return true; // broke inside the 3x3: no second break event for the centre's normal charge
+                }
             }
             return super.mineBlock(stack, level, state, pos, owner);
         }

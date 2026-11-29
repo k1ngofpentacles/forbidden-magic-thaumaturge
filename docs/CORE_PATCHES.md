@@ -14,7 +14,7 @@ unchanged except:
 | `FmCreativeTab.java` | `HIDDEN` id set kept out of the creative tab; with Botania, adds the flower items | Items whose source mod has no 1.21.1 version (vinteum cap, witchwood rods, equivalent rod, alchemical cap); Euclidaisy, Whisperweed, Tainthistle |
 | `ForbiddenMagic.java` (Botania) | With Botania loaded, `BotaniaFlowers.register` (and the client half on the client) | The three Botania flowers |
 | `FmSpawnerMobs.java` | `thaumcraft:*` entity ids → Thaumaturge's (taint spider → mind spider, plus taint crawler, taintacle, brainy husk/drowned, cultist ranger) | Wrath Cage imprint list |
-| `FmEnchantmentEffects.java` | Corrupting checks for `thaumaturge` drops instead of `thaumcraft` | Infused stone drops |
+| `FmEnchantmentEffects.java` | Corrupting converts drops in `thaumaturge:vis_crystals` (the host's shard) instead of `thaumcraft` drops; since 0.2.8 one 1-in-3 roll per block (not per drop) and one random sin shard per crystal, extra kinds as new `ItemEntity`s | Infused stone drops, as the original's `FMEventHandler:415-443` (port audit) |
 | `FmConfig.java` | `SPEC = BUILDER.build()` moved back below the defines (the decompile had hoisted it to the top, as upstream builds it last in a static block) | With the spec built first it was empty, and reading any value in the mod constructor threw (fixed in 0.1.1) |
 | `data/forbiddenmagic/tags/...` | `thaumcraft:*` ids → Thaumaturge ids | Infused stones, taint ingredients, the primal crusher |
 | `FmCreativeTab.java` (Neo Vitae) | `alchemical_cap` leaves `HIDDEN` and is hidden only without Neo Vitae; with Neo Vitae adds `NeoVitaeContent.addCreativeContent` | The Blood Magic family on Neo Vitae |

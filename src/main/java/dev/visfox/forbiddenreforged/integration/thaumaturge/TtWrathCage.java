@@ -66,7 +66,9 @@ public final class TtWrathCage extends BlockEntity implements IEssentiaConduit {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, TtWrathCage cage) {
-        if (level.isClientSide() || !FmConfig.wrathCage()) {
+        // An empty cage sleeps: no redstone, essentia or spawn lookups until a mob crystal attunes it (the original's
+        // updateSpawner and drawEssentia both do nothing without a mob either).
+        if (cage.cageState.mobId() == null || level.isClientSide() || !FmConfig.wrathCage()) {
             return;
         }
         int cost = FmConfig.wrathCost();

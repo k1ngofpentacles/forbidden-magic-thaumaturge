@@ -99,3 +99,21 @@ Fiery Core (Cluster) plays the vanilla experience-orb chime, quiet and low, for 
 original's `random.orb` did (core patch; Reforged had dropped it). Morph tool cycling plays Thaumaturge's `wandfail` at the
 original's volume and pitch, in place of the `write` stand-in. No new sound event, so no subtitle or lang key (both sounds
 carry their own). QA check `sounds`.
+
+## Port audit fixes (0.2.8)
+
+From the workspace's Oculifelis port comparison (`docs/audits/oculifelis-comparison.md`), each checked against the
+original first. Bug fixes, so no QA check; pack test `fm_audit` (4 GameTests).
+- **Impact durability** (adapter, `TtHarvest`, `TtItems.MorphTool.mineBlock`): the 3x3 now charges as the original's
+  `ItemMorphPickaxe/ItemMorphShovel.onBlockDestroyed`: one point for every block of the area it harvests, the centre
+  included, plus the centre's normal break charge (10 for a full 3x3; before, 1). The loop stops as soon as the tool
+  breaks (the original kept harvesting with a size-0 stack).
+- **Corrupting** (core patch): one 1-in-3 roll per broken infused stone, not one per drop; only shard drops
+  (`thaumaturge:vis_crystals`, the essentia crystal) convert, each crystal into its own random sin shard, as the
+  original (`FMEventHandler:415-443`). Other drops stay.
+- **Wrath Cage idle cost** (adapter, `TtWrathCage.tick`): an empty cage returns before any lookup (redstone, essentia,
+  config) until a crystal attunes it. The ticker stays registered: `getTicker` has no block entity to check, and a
+  block state property for "attuned" would cost a model and a migration for ~nothing.
+- **Kept deviation: the 16-block player gate.** Reforged's core spawns only with a player within 16 blocks
+  (`WrathCageSpawnBehavior.spawnRound`); the original's `WrathSpawnerLogic.updateSpawner` has no player check. The user
+  chose to keep it (2026-11-28: "Keep the 16-block gate").
