@@ -90,7 +90,7 @@ w(f'data/{NS}/recipe/terrasteel_cap.json', {
 CAT = f'{NS}:forbidden'
 L = {}
 def note(pairs): return [{'aspect': f'{T}:{a}', 'amount': min(6, max(2, math.ceil(n / 2)))} for a, n in pairs]
-def entry(key, orig, col, row, icon, parents, notes, recipes, extra=None, warp=0, complexity=2, stub=False, meta=None):
+def entry(key, orig, col, row, icon, parents, notes, recipes, extra=None, warp=0, complexity=2, stub=False, meta=None, cond=None):
     texts = [old[f'forbidden.research_page.{orig}.1']] + ([extra] if extra else [])
     L[f'research.{NS}.{key}.title'] = old[f'forbidden.research_name.{orig}']
     if stub:
@@ -106,7 +106,7 @@ def entry(key, orig, col, row, icon, parents, notes, recipes, extra=None, warp=0
         stages[-1]['recipes'] = recipes
     if warp:
         stages[-1]['warp'] = warp
-    obj = {'neoforge:conditions': COND, 'category': CAT, 'name': f'research.{NS}.{key}.title', 'parents': parents,
+    obj = {'neoforge:conditions': cond or COND, 'category': CAT, 'name': f'research.{NS}.{key}.title', 'parents': parents,
            'column': col, 'row': row, 'icons': [icon], 'stages': stages, 'complexity': complexity}
     if notes:
         obj['note_aspects'] = note(notes)
@@ -114,7 +114,13 @@ def entry(key, orig, col, row, icon, parents, notes, recipes, extra=None, warp=0
         obj['meta'] = meta
     w(f'data/{NS}/thaumaturge/research_entry/{key}.json', obj)
 
-entry('botany', 'BOTANY', -3, 3, f'{B}:lexicon', [], [], [], stub=True, meta=['round', 'autounlock'])
+# SCHOOLS (ForbiddenResearch.java:157-164): stub at (-1, 1), parent of BOTANY and BLOODMAGIC. It lives here because the
+# Botania generator runs first; the OR condition (Botania or Neo Vitae) is one list, so one file expresses it.
+SCHOOLS_COND = [{'type': 'neoforge:or', 'values': [{'type': 'neoforge:mod_loaded', 'modid': B},
+                                                   {'type': 'neoforge:mod_loaded', 'modid': 'neovitae'}]}]
+entry('schools', 'SCHOOLS', -1, 1, 'minecraft:enchanting_table', [], [], [], stub=True, meta=['round', 'autounlock'],
+      cond=SCHOOLS_COND)
+entry('botany', 'BOTANY', -3, 3, f'{B}:lexicon', [f'{NS}:schools'], [], [], stub=True, meta=['round', 'autounlock'])
 entry('rod_livingwood', 'ROD_livingwood', -1, 3, f'{NS}:livingwood_rod',
       [f'{NS}:botany', f'{T}:rod_silverwood', f'{T}:infusion'], [('herba', 14), ('praecantatio', 4)], [r_living],
       extra="The infusion leaves a dormant rod. Toss it into a mana pool holding 10,000 mana to wake it. Only a wand on my "

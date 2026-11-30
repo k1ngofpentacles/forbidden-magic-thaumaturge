@@ -192,40 +192,4 @@ public final class BloodItems {
             return 2;
         }
     }
-
-    /** Sword of the Dragonslayer. Right-click raises it as a guard against dragons (see {@link NeoVitaeEvents}). */
-    public static class Dragonslayer extends SwordItem {
-        public Dragonslayer(Properties properties) {
-            super(Tiers.DIAMOND, properties.attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3.0F, -2.4F)));
-        }
-
-        @Override
-        public boolean hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
-            super.hurtEnemy(stack, victim, attacker);
-            if (!victim.level().isClientSide() && DragonRules.isDragon(victim)) {
-                var source = victim.level().damageSources().source(NeoVitaeContent.DRAGONSLAYER_DAMAGE, attacker);
-                DragonRules.absoluteDamage(victim, source, Math.max(4.0F, victim.getMaxHealth() / 5.0F));
-                if (victim instanceof Player) {
-                    DragonRules.drainGear(victim, 20);
-                }
-                victim.addEffect(new MobEffectInstance(NeoVitaeContent.DRAGONWRACK, 300));
-            }
-            return true;
-        }
-
-        @Override
-        public UseAnim getUseAnimation(ItemStack stack) {
-            return UseAnim.BLOCK;
-        }
-
-        @Override
-        public int getUseDuration(ItemStack stack, LivingEntity entity) {
-            return 72000;
-        }
-
-        @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            return ItemUtils.startUsingInstantly(level, player, hand);
-        }
-    }
 }

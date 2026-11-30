@@ -435,15 +435,11 @@
   "item.forbiddenmagic.boundwell": "Bound Scribing Tools",
   "item.forbiddenmagic.eldritch_blood_orb": "Eldritch Blood Orb",
   "item.forbiddenmagic.blood_rapier": "Rapier of the Strix",
-  "item.forbiddenmagic.dragonslayer": "Sword of the Dragonslayer",
   "item.forbiddenmagic.blood_rod": "Blood Rod",
   "item.forbiddenmagic.blood_inert_rod": "Inert Blood Rod",
   "item.forbiddenmagic.blood_staff_rod": "Blood Staff Core",
   "effect.forbiddenmagic.blood_seal": "Blood Seal",
-  "effect.forbiddenmagic.dragonwrack": "Dragonwrack",
   "death.attack.blooderp": "%1$s was bled dry",
-  "death.attack.dragonslayer": "%1$s was slain by %2$s",
-  "death.attack.dragonwrack": "%1$s succumbed to a mortal wound",
   "tooltip.forbiddenmagic.currentowner": "Current owner: %s",
   "tooltip.forbiddenmagic.divineorb": "Stores raw Life Essence",
   "ritual.forbiddenmagic.sanity": "Plea of Delayed Insanity",
@@ -455,5 +451,7 @@
   "block.forbiddenmagic.potted_bloodthorn": "Potted Bloodthorn",
   "aspect.forbiddenmagic.corpus": "Corpus",
   "aspect.forbiddenmagic.corpus.desc": "Flesh",
-  "aspect.forbiddenmagic.corpus.help": "Flesh, Body"
+  "aspect.forbiddenmagic.corpus.help": "Flesh, Body",
+  "research.forbiddenmagic.schools.title": "Schools of Magic",
+  "research.forbiddenmagic.schools.stage_0": "Many Thaumaturges scoff at the idea of dabbling in other forms of magic. Who needs anything other than the pure, miraculous power of Thaumaturgy?<BR><BR>Less judgmental Thaumaturges tell a different story, however. The other magical arts have a lot to offer a budding mage if you know where to look..."
 }

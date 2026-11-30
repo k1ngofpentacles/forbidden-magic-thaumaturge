@@ -4,14 +4,6 @@
     {
       "id": "forbiddenmagic:blooderp",
       "required": false
-    },
-    {
-      "id": "forbiddenmagic:dragonslayer",
-      "required": false
-    },
-    {
-      "id": "forbiddenmagic:dragonwrack",
-      "required": false
     }
   ]
 }

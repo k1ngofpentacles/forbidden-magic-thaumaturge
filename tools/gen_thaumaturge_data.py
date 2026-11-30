@@ -523,6 +523,10 @@ tag(f'data/{T}/tags/item/wand_caps.json', [f'{NS}:alchemical_cap'])
 tag('data/c/tags/item/hidden_from_recipe_viewers.json',
     [{'id': f'{NS}:{i}', 'required': False} for i in ('vinteum_cap', 'witchwood_rod', 'witchwood_staff_rod', 'equivalent_rod')])
 tag(f'data/{T}/tags/item/taint_tools.json', [f'{NS}:taint_shovel', f'{NS}:taint_pickaxe'])
+# E1 (docs/design/fm-port-finish-decisions.md): emerald ore gives emerald fragments in the infernal furnace, TC4's
+# no-bellows odds (O/ForbiddenRecipes.java:613).
+w(f'data/{T}/data_maps/item/infernal_bonus.json', {'replace': False, 'values': {
+    '#c:ores/emerald': [{'items': f'{NS}:emerald_fragment', 'count': 1, 'chance': 0.25}]}})
 w(f'data/{T}/data_maps/item/warp.json', {'values': {f'{NS}:wrath_cage': {'amount': 5}, f'{NS}:taint_sapling': {'amount': 1}}})
 
 # ------------------------------------------------------------------ lang

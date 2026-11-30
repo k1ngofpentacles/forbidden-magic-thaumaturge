@@ -37,17 +37,13 @@ public final class NeoVitaeContent {
     public static final DeferredRegister<Ritual> RITUALS = DeferredRegister.create(RitualRegistry.RITUAL_REGISTRY_KEY, MODID);
 
     public static final DeferredHolder<MobEffect, BloodSealEffect> BLOOD_SEAL = EFFECTS.register("blood_seal", BloodSealEffect::new);
-    public static final DeferredHolder<MobEffect, DragonwrackEffect> DRAGONWRACK = EFFECTS.register("dragonwrack", DragonwrackEffect::new);
 
     public static final ResourceKey<DamageType> BLOODERP_DAMAGE = damage("blooderp");
-    public static final ResourceKey<DamageType> DRAGONSLAYER_DAMAGE = damage("dragonslayer");
-    public static final ResourceKey<DamageType> DRAGONWRACK_DAMAGE = damage("dragonwrack");
 
     public static final DeferredItem<Item> BLOODWELL = ITEMS.registerItem("bloodwell", BloodItems.Bloodwell::new);
     public static final DeferredItem<Item> BOUNDWELL = ITEMS.registerItem("boundwell", BloodItems.Boundwell::new);
     public static final DeferredItem<Item> ELDRITCH_BLOOD_ORB = ITEMS.register("eldritch_blood_orb", BloodItems.EldritchOrb::new);
     public static final DeferredItem<Item> BLOOD_RAPIER = ITEMS.registerItem("blood_rapier", p -> new BloodItems.BloodRapier(p.rarity(Rarity.RARE)));
-    public static final DeferredItem<Item> DRAGONSLAYER = ITEMS.registerItem("dragonslayer", p -> new BloodItems.Dragonslayer(p.rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> BLOOD_INERT_ROD = ITEMS.registerSimpleItem("blood_inert_rod");
     public static final DeferredItem<Item> BLOOD_ROD = ITEMS.registerItem("blood_rod", p -> TtItems.wandPart("blood_rod", p));
     public static final DeferredItem<Item> BLOOD_STAFF_ROD = ITEMS.registerItem("blood_staff_rod", p -> TtItems.wandPart("blood_staff_rod", p));
@@ -75,7 +71,7 @@ public final class NeoVitaeContent {
     }
 
     public static void addCreativeContent(List<ItemStack> stacks) {
-        for (Supplier<? extends Item> item : List.of(BLOODWELL, BOUNDWELL, ELDRITCH_BLOOD_ORB, BLOOD_RAPIER, DRAGONSLAYER,
+        for (Supplier<? extends Item> item : List.of(BLOODWELL, BOUNDWELL, ELDRITCH_BLOOD_ORB, BLOOD_RAPIER,
                 BLOOD_INERT_ROD, BLOOD_ROD, BLOOD_STAFF_ROD)) {
             stacks.add(new ItemStack(item.get()));
         }

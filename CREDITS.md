@@ -11,12 +11,12 @@ The design, behaviour, research text and most of the art.
   (`textures/aspects/desidia`, `gula`, `infernus`, `invidia`, `ira`, `luxuria`, `superbia`), the blocks (Arcane Cake top,
   bottom and inside, Euclidaisy, Whisperweed, Tainthistle, Bloodthorn, black flower, Umbral Rose, Spirit Box, star
   block, tainted sapling, leaves, logs, planks and stone), the items (morphic and Eye tools, Skull Axe, Diabolist Fork,
-  Spork, Riding Crop, Collar of Pain, Ring of Nutrition, Blood Rapier, Dragonslayer, Eldritch Blood Orb, emerald
+  Spork, Riding Crop, Collar of Pain, Ring of Nutrition, Blood Rapier, Eldritch Blood Orb, emerald
   fragment, black dye, the envy, lust, pride, wrath and taint shards, Tainted Blood Shard, taint coal, taint fruit,
   tainted pickaxe and shovel, the Blink Focus ornament and the manasteel caps), the research icons in `textures/misc/`
   and the wand model textures in `textures/model/` (caps: alchemical, elementium, manasteel, orichalcum, terrasteel,
   vinteum; rods: blood, equivalent, livingwood, neutronium, profane, profaned, tainted).
-- **Art, altered:** the Blood Seal and Dragonwrack effect icons (`textures/mob_effect/`), cropped from the original's
+- **Art, altered:** the Blood Seal effect icon (`textures/mob_effect/`), cropped from the original's
   `misc/potions.png` by `tools/gen_neovitae_data.py`.
 - **Text:** the original lang files in `tools/original/` (`en_US`, `fr_FR`, `ja_JP`, `ko_KR`, `zh_CN`.lang), kept as data
   for the generator. The research text in the mod comes from them, altered: reworded where the Thaumaturge version works

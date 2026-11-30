@@ -7,7 +7,9 @@
   ],
   "category": "forbiddenmagic:forbidden",
   "name": "research.forbiddenmagic.bloodmagic.title",
-  "parents": [],
+  "parents": [
+    "forbiddenmagic:schools"
+  ],
   "column": -1,
   "row": -1,
   "icons": [

@@ -1,6 +1,6 @@
 """Generates Forbidden Magic's Blood Magic family for Thaumaturge on Neo Vitae: the blood rod and staff core, the
-alchemical cap's recipe, Bloody and Bound Scribing Tools, the Eldritch Blood Orb, the Rapier of the Strix, the Sword of
-the Dragonslayer, the Blood Seal and Dragonwrack effects, the Ritual of Sanity's text, and the seven research entries
+alchemical cap's recipe, Bloody and Bound Scribing Tools, the Eldritch Blood Orb, the Rapier of the Strix, the Blood
+Seal effect, the Ritual of Sanity's text, and the seven research entries
 (models, art, recipes, lang). Run from the repo root, after gen_thaumaturge_data.py and gen_botania_data.py:
 
     python tools/gen_neovitae_data.py
@@ -126,7 +126,7 @@ def entry(key, orig, col, row, icon, parents, notes, recipes, extra=None, warp=0
 
 NAMES = ("Neo Vitae renames Blood Magic's Life Points Essentia Vitae (EV): the numbers are the same. Blood altar tiers are one "
          "lower here, and the Blood Altar is the Ara Vitae.")
-entry('bloodmagic', 'BLOODMAGIC', -1, -1, f'{NV}:blood_orb_weak', [], [], [], stub=True, meta=['round', 'autounlock'],
+entry('bloodmagic', 'BLOODMAGIC', -1, -1, f'{NV}:blood_orb_weak', [f'{NS}:schools'], [], [], stub=True, meta=['round', 'autounlock'],
       extra=NAMES)
 entry('rod_blood', 'ROD_blood', -1, -3, f'{NS}:blood_rod', [f'{T}:rod_silverwood', f'{T}:infusion', f'{NS}:bloodmagic'],
       [('victus', 5), ('aqua', 4), ('aversio', 3)], [r_rod], warp=2,
@@ -156,7 +156,7 @@ entry('eldritchorb', 'ELDRITCHORB', 1, -3, f'{NS}:eldritch_blood_orb',
 ITEMS = {  # item -> (original icon, model parent)
     'bloodwell': ('bloodwell', 'generated'), 'boundwell': ('boundwell', 'generated'),
     'eldritch_blood_orb': ('divineorb', 'generated'), 'blood_rapier': ('blood_rapier', 'handheld'),
-    'dragonslayer': ('dragonslayer', 'handheld'), 'blood_rod': ('wand_rod_blood', 'generated'),
+    'blood_rod': ('wand_rod_blood', 'generated'),
     'blood_inert_rod': ('wand_rod_blood_inert', 'generated'), 'blood_staff_rod': ('wand_rod_blood_staff', 'generated'),
 }
 os.makedirs(f'{ROOT}/assets/{NS}/textures/item', exist_ok=True)
@@ -170,8 +170,8 @@ for item, (icon, parent) in ITEMS.items():
             shutil.copyfile(f'{ART}/items/{icon}.png.mcmeta', f'{ROOT}/assets/{NS}/textures/item/{item}.png.mcmeta')
 if os.path.isdir(ART):
     shutil.copyfile(f'{ART}/models/wand_rod_blood.png', f'{ROOT}/assets/{NS}/textures/model/wand_rod_blood.png')
-    # The potion icons are 18x18 cells of misc/potions.png: (4,0) blood seal and (4,1) dragonwrack, on the grid from y=198.
-    for name, y in (('blood_seal', 198), ('dragonwrack', 216)):
+    # The potion icons are 18x18 cells of misc/potions.png: (4,0) blood seal, on the grid from y=198.
+    for name, y in (('blood_seal', 198),):
         subprocess.run(['powershell', '-ExecutionPolicy', 'Bypass', '-File', '../../tools/img.ps1', 'crop',
                         f'{ART}/misc/potions.png', f'{ROOT}/assets/{NS}/textures/mob_effect/{name}.png', '72', str(y), '18', '18'],
                        check=True, stdout=subprocess.DEVNULL)
@@ -181,21 +181,20 @@ w(f'data/{NV}/data_maps/item/blood_orb_stats.json', {'values': {f'{NS}:eldritch_
     'tier': 6, 'fluidCapacity': 28000, 'animaCapacity': 80000000, 'fillRate': 25}}})
 
 # Damage types (death messages) and the tags that make them ignore armour, as the original's absolute damage did.
-for dt in ('blooderp', 'dragonslayer', 'dragonwrack'):
+for dt in ('blooderp',):
     w(f'data/{NS}/damage_type/{dt}.json', {'neoforge:conditions': COND, 'message_id': dt, 'scaling': 'never', 'exhaustion': 0.0})
 for tg in ('bypasses_armor', 'bypasses_cooldown', 'bypasses_effects', 'bypasses_enchantments', 'bypasses_resistance', 'bypasses_shield'):
     w(f'data/minecraft/tags/damage_type/{tg}.json', {'replace': False, 'values': [
-        {'id': f'{NS}:{dt}', 'required': False} for dt in ('blooderp', 'dragonslayer', 'dragonwrack')]})
+        {'id': f'{NS}:{dt}', 'required': False} for dt in ('blooderp',)]})
 
 L.update({
     f'item.{NS}.bloodwell': old['item.Bloodwell.name'], f'item.{NS}.boundwell': old['item.Boundwell.name'],
     f'item.{NS}.eldritch_blood_orb': old['item.EldritchOrb.name'], f'item.{NS}.blood_rapier': old['item.BloodRapier.name'],
-    f'item.{NS}.dragonslayer': old['item.Sword_Dragonslayer.name'], f'item.{NS}.blood_rod': old['item.WandCores.blood.name'],
+    f'item.{NS}.blood_rod': old['item.WandCores.blood.name'],
     f'item.{NS}.blood_inert_rod': old['item.WandCores.blood_inert.name'],
     f'item.{NS}.blood_staff_rod': old['item.WandCores.blood_staff.name'],
-    f'effect.{NS}.blood_seal': old['potion.blood_seal'], f'effect.{NS}.dragonwrack': old['potion.dragonwrack'],
-    'death.attack.blooderp': old['death.attack.blooderp'], 'death.attack.dragonslayer': old['death.attack.dragonslayer'],
-    'death.attack.dragonwrack': old['death.attack.dragonwrack'],
+    f'effect.{NS}.blood_seal': old['potion.blood_seal'],
+    'death.attack.blooderp': old['death.attack.blooderp'],
     'tooltip.forbiddenmagic.currentowner': 'Current owner: %s', 'tooltip.forbiddenmagic.divineorb': old['tooltip.divineorb'],
     'ritual.forbiddenmagic.sanity': 'Plea of Delayed Insanity',
     'ritual.forbiddenmagic.sanity.desc': 'Grants Warp Ward to every player in range, 15,000 EV each per 30 seconds.',

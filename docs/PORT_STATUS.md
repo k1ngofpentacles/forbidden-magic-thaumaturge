@@ -8,7 +8,7 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 
 | Area | Status | Notes |
 |---|---|---|
-| Sin aspects | ✅ | `forbiddenmagic:ira`, `gula`, `invidia`, `superbia`, `desidia`, `luxuria`. Infernus is Thaumic Additions CE's `thaumadditions:infernum`, with a fallback when that mod is absent. Lust can no longer be disabled by config |
+| Sin aspects | ✅ | `forbiddenmagic:ira`, `gula`, `invidia`, `superbia`, `desidia`, `luxuria`. Infernus is Thaumic Additions CE's `thaumadditions:infernum`, with a fallback when that mod is absent. `general.no_lust` (default false) removes Luxuria and its content; the lust shard becomes the Despair Shard, as the original |
 | Research tab "Apocrypha" | ✅ | 30 entries, original layout. Opens after Thaumaturge's `unlock_infusion`. Two stages per entry (theory, then recipes); STUB/auto-unlock entries have one |
 | Recipes | ✅ | 14 infusion, 8 enchantment infusion, 4 crucible, 2 arcane plus the vanilla crafting recipes |
 | Enchantments | ✅ | Real enchantments applied in Thaumaturge's infusion matrix through `forbiddenmagic:infusion_enchantment`, which reports Thaumaturge's infusion-enchantment recipe type (Thaumaturge's own type only takes its fixed list) |
@@ -25,7 +25,7 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 | Thaumic Tinkerer enchanter costs | ⬜ | Thaumaturge Tinker's cost table is immutable; the enchantments come from infusion instead |
 | Ars Magica / Botania / Equivalent Exchange content | ⬜ | No 1.21.1 versions: the witchwood rod and staff core (only registered with Ars Magica 2), vinteum cap, equivalent rod have no recipe. As the original did when the mod was absent, they are out of the creative tab (`FmCreativeTab.HIDDEN`) and tagged `c:hidden_from_recipe_viewers`; the ids stay registered |
 | Botania flowers | ✅ | Euclidaisy, Whisperweed and Tainthistle (with floating and potted variants, research in the Apocrypha tab, recipes), only with Botania; the Bloodthorn only with Botania and Neo Vitae (Ara Vitae recipe; no research, as the original). Code in `integration/botania`; data from `tools/gen_botania_data.py` and `tools/gen_neovitae_data.py`. Euclidaisy drops essentia crystals in place of Wisp Essence. Untested in game |
-| Blood Magic family (on Neo Vitae) | ✅ | Only with Neo Vitae (`integration/neovitae`, data `tools/gen_neovitae_data.py`): blood rod and staff core (vis refilled from the owner's LP), alchemical cap (recipe restored), Eldritch Blood Orb (tier 6, a `neovitae:blood_orb_stats` data map), Rapier of the Strix, Bloodwell and Boundwell, Blood Seal, Ritual of Sanity, 7 research entries. Dragonslayer and Dragonwrack are creative-only (never registered in the original). Blood Seal polls the LP cap (Neo Vitae posts no pre-add event). Untested in game |
+| Blood Magic family (on Neo Vitae) | ✅ | Only with Neo Vitae (`integration/neovitae`, data `tools/gen_neovitae_data.py`): blood rod and staff core (vis refilled from the owner's LP), alchemical cap (recipe restored), Eldritch Blood Orb (tier 6, a `neovitae:blood_orb_stats` data map), Rapier of the Strix, Bloodwell and Boundwell, Blood Seal, Ritual of Sanity, 7 research entries. Blood Seal polls the LP cap (Neo Vitae posts no pre-add event). Untested in game |
 | Translations | 🟡 | en, ru, plus fr, ja, ko, zh_CN generated from the original's `.lang` files (`tools/original/`). fr and ja were only partly translated upstream; untranslated and port-only keys fall back to English |
 | Corpus aspect (0.2.0) | ✅ | `forbiddenmagic:corpus` = TC4's FLESH (mortuus + bestia, colour 15615885, original icon `tools/gen_corpus_icon.py`). `flesh`/`corpus`/`thaumcraft:corpus` map to it (not victus; LIFE/HEAL/sano stay victus): Luxuria is now corpus + desiderium, the Sub Collar and its research use it, bacon carries it. Vanilla items TC4 gave FLESH (rotten flesh, bone, zombie head, raw/cooked fish, chicken, pork, beef, Thaumaturge's brain) carry it in `base_aspects`; where TC4's item had no LIFE the host's victus is replaced. Amounts are TC4's, unscaled (`CORPUS_SCALE` in the generator). Untested in game |
 | Wisp essence (0.1.8) | ✅ | Euclidaisy drops Thaumic Horizons wisp essence of the aspect when Horizons is loaded (`integration/thaumaturge/WispEssenceDrop`, registry lookup, no compile dependency), else the 2 essentia crystals. Untested in game |
@@ -117,3 +117,9 @@ original first. Bug fixes, so no QA check; pack test `fm_audit` (4 GameTests).
 - **Kept deviation: the 16-block player gate.** Reforged's core spawns only with a player within 16 blocks
   (`WrathCageSpawnBehavior.spawnRound`); the original's `WrathSpawnerLogic.updateSpawner` has no player check. The user
   chose to keep it (2026-11-28: "Keep the 16-block gate").
+
+## 0.2.9 (port finish)
+
+- **SCHOOLS** research stub (`forbiddenmagic:schools`, Apocrypha (-1, 1), round, auto-unlock, enchanting table icon), present with Botania or Neo Vitae; parent of BOTANY and BLOODMAGIC as the original.
+- **Emerald ore bonus**: `thaumaturge:infernal_bonus` data map, `#c:ores/emerald` gives `forbiddenmagic:emerald_fragment` (count 1, chance 0.25, TC4 no-bellows odds); pack test `fm_finish`.
+- Dragonslayer and Dragonwrack removed (the original never registered them; user 2026-11-30).

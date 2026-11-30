@@ -7,7 +7,9 @@
   ],
   "category": "forbiddenmagic:forbidden",
   "name": "research.forbiddenmagic.botany.title",
-  "parents": [],
+  "parents": [
+    "forbiddenmagic:schools"
+  ],
   "column": -3,
   "row": 3,
   "icons": [

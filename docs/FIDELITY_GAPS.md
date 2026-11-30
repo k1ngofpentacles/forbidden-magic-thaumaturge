@@ -21,15 +21,14 @@ Ars Magica 2 and Equivalent Exchange (`F:compat/Compat.java:130-235`). No 1.21.1
 Thaumic Tinkerer and TC4 internals.
 - Enchanter cost registration for the 8 enchantments and Kami aspect tags (`F:enchantments/DarkEnchantments.java`,
   `Compat.java:53-70`): Thaumaturge Tinker's table is immutable; the enchantments come from infusion instead.
-- `addSmeltingBonus` emerald to fragment (`F:ForbiddenRecipes.java:613`, stack count 0, may never have worked).
-- Soul rod core and Ender cap (`F:items/wands/ItemWandCores.java:25`): unused in the original's recipes.
+- Soul wand core (`F:items/wands/ItemWandCores.java:25`): unused in the original's recipes.
 
 Imprint list (`F:Config.java:169-209`).
 - Special Mobs and Twilight Forest mobs: those mods are not in the pack. Ours adds Thaumaturge-only mobs instead (brainy
   husk and drowned, taint crawler, taintacle, cultist ranger).
 
-Blood Magic leftovers: the Sword of the Dragonslayer and Dragonwrack are creative-only, as in the original (never
-registered there).
+Blood Magic leftovers: the Sword of the Dragonslayer and Dragonwrack are not ported, as in the original: never
+registered.
 
 ## 🟡 Changed
 
@@ -37,7 +36,7 @@ registered there).
   fallback pack when Thaumic Additions CE is absent (adapter).
 - Number scale: object aspects x2.5, infusion x2, enchant infusion x4, crucible x3, arcane vis = sum of costs
   (generator; adapter). TC4 numbers are not kept. Corpus amounts stay TC4's (unscaled).
-- `Config.noLust` removed; Lust is always on (adapter).
+- `general.no_lust` (default false) removes Luxuria and its content; the lust shard becomes the Despair Shard, as the original.
 - Tainted pig, sheep, cow, chicken and villager imprints: Thaumaturge has them as vanilla mobs with its `TAINTED` trait,
   so they imprint pseudo ids (`forbiddenmagic:tainted_pig` ...) and the cage taints what it spawns (0.2.5, adapter + core).
 - Hellfire and Pandemonium focus upgrades become settings of the `blink_focus` spell part (adapter).

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": {
+    "#c:ores/emerald": [
+      {
+        "items": "forbiddenmagic:emerald_fragment",
+        "count": 1,
+        "chance": 0.25
+      }
+    ]
+  }
+}
