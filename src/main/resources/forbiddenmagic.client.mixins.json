@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.visfox.forbiddenreforged.integration.thaumaturge.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ForbiddenResearchBackgroundMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

@@ -69,3 +69,7 @@ Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic co
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+# 0.2.10: draws our research tab background as one copy (client only; the host would tile it as a quilt).
+[[mixins]]
+config = "forbiddenmagic.client.mixins.json"

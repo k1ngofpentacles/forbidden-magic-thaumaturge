@@ -123,3 +123,9 @@ original first. Bug fixes, so no QA check; pack test `fm_audit` (4 GameTests).
 - **SCHOOLS** research stub (`forbiddenmagic:schools`, Apocrypha (-1, 1), round, auto-unlock, enchanting table icon), present with Botania or Neo Vitae; parent of BOTANY and BLOODMAGIC as the original.
 - **Emerald ore bonus**: `thaumaturge:infernal_bonus` data map, `#c:ores/emerald` gives `forbiddenmagic:emerald_fragment` (count 1, chance 0.25, TC4 no-bellows odds); pack test `fm_finish`.
 - Dragonslayer and Dragonwrack removed (the original never registered them; user 2026-11-30).
+
+## 0.2.10 (research background)
+
+- **Bug**: the host draws every tab background with `blitLegacyBackground` (256 GUI px per copy, wrapping), so our non-seamless `forbiddenmagic:textures/misc/runecircle.png` showed as a quilt.
+- **Cause**: TC4 (and so the original) showed one window of the texture and mapped the pan range over the rest (`GuiResearchBrowser.genResearchBackground` 264-270); the host tiles instead.
+- **Fix**: client mixin `ForbiddenResearchBackgroundMixin` (config `forbiddenmagic.client.mixins.json`) draws one clamped copy for `forbiddenmagic:` backgrounds only; maths in `ResearchBackdrop`. Pack test `fm_bg`.
