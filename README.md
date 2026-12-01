@@ -1,11 +1,11 @@
 # Forbidden Magic (Thaumaturge)
 
 Forbidden Magic for NeoForge 1.21.1 on **Thaumaturge**. It is built from
-Forbidden Magic: Reforged's host-agnostic core (MIT, by Tanjiro / MxxFoxx2) with a new
-Thaumaturge host adapter, and carries SpitefulFox's original content (WTFPL): the sin aspects, nether shards, morphic
+Forbidden Magic: Reforged's core (MIT, by Tanjiro / MxxFoxx2) with a new adapter for
+Thaumaturge, and carries SpitefulFox's original content (WTFPL): the sin aspects, nether shards, morphic
 tools, the Wrath Cage, the Blink Focus and the rest of the Apocrypha.
 
-It adds the Corpus (flesh) aspect, TC4's FLESH, next to the sins. With Botania installed it adds the livingwood and
+It adds the Corpus (flesh) aspect, TC4's FLESH, next to the sins. With Botania Revived installed it adds the livingwood and
 dreamwood wand cores, the manasteel, elementium and terrasteel caps and the Euclidaisy, Whisperweed and Tainthistle;
 with Neo Vitae, the Blood Magic family (Blood Rod, Blood Staff Core, Alchemical Wand Cap, Bloody Scrivener's Tools, Rapier of the Strix, Eldritch Blood Orb).
 
@@ -16,7 +16,7 @@ Current version: **2.0.3-thaumaturge.0.2.12**.
 - Requires: Minecraft 1.21.1, NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+,
   [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0+ (draws the research tab background)
 - Optional: Thaumic Additions CE (supplies the infernum aspect; a fallback is built in), Thaumaturge Tinker 1.1.3+,
-  Botania, Neo Vitae
+  Botania Revived, Neo Vitae
 
 Never install it alongside Forbidden Magic: Reforged (same mod id) or a Thaumcraft 4 port.
 
