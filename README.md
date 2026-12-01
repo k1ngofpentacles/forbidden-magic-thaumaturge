@@ -7,7 +7,7 @@ tools, the Wrath Cage, the Blink Focus and the rest of the Apocrypha.
 
 It adds the Corpus (flesh) aspect, TC4's FLESH, next to the sins. With Botania installed it adds the livingwood and
 dreamwood wand cores, the manasteel, elementium and terrasteel caps and the Euclidaisy, Whisperweed and Tainthistle;
-with Neo Vitae, the Blood Magic family (blood rod and staff, alchemical cap, Bloodwell, Blood Rapier, Eldritch Orb).
+with Neo Vitae, the Blood Magic family (Blood Rod, Blood Staff Core, Alchemical Wand Cap, Bloody Scrivener's Tools, Rapier of the Strix, Eldritch Blood Orb).
 
 Made for the moving castle pack; Thaumic Concilium's port requires it.
 
