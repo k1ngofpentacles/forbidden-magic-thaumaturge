@@ -70,6 +70,10 @@ Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic co
     ordering="AFTER"
     side="BOTH"
 
-# 0.2.10: draws our research tab background as one copy (client only; the host would tile it as a quilt).
-[[mixins]]
-config = "forbiddenmagic.client.mixins.json"
+# Research tab background drawn as one copy by Castle Lib's hook, from assets/forbiddenmagic/castlelib/research_backgrounds.json; data only, no compile dependency.
+[[dependencies.forbiddenmagic]]
+    modId="castlelib"
+    type="required"
+    versionRange="[0.2.0,)"
+    ordering="AFTER"
+    side="BOTH"

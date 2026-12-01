@@ -128,4 +128,8 @@ original first. Bug fixes, so no QA check; pack test `fm_audit` (4 GameTests).
 
 - **Bug**: the host draws every tab background with `blitLegacyBackground` (256 GUI px per copy, wrapping), so our non-seamless `forbiddenmagic:textures/misc/runecircle.png` showed as a quilt.
 - **Cause**: TC4 (and so the original) showed one window of the texture and mapped the pan range over the rest (`GuiResearchBrowser.genResearchBackground` 264-270); the host tiles instead.
-- **Fix**: client mixin `ForbiddenResearchBackgroundMixin` (config `forbiddenmagic.client.mixins.json`) draws one clamped copy for `forbiddenmagic:` backgrounds only; maths in `ResearchBackdrop`. Pack test `fm_bg`.
+- **Fix**: client mixin, replaced in 0.2.11 (below). Pack test `fm_bg`.
+
+## 0.2.11 (background moved to Castle Lib)
+
+- The research tab background is drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/forbiddenmagic/castlelib/research_backgrounds.json`; the module's own mixin, `forbiddenmagic.client.mixins.json` and `ResearchBackdrop` are deleted. No behaviour change. Pack test `fm_bg` checks the data file and that castlelib is loaded.
