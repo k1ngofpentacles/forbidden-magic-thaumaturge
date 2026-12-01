@@ -130,27 +130,30 @@ entry('bloodmagic', 'BLOODMAGIC', -1, -1, f'{NV}:blood_orb_weak', [f'{NS}:school
       extra=NAMES)
 entry('rod_blood', 'ROD_blood', -1, -3, f'{NS}:blood_rod', [f'{T}:rod_silverwood', f'{T}:infusion', f'{NS}:bloodmagic'],
       [('victus', 5), ('aqua', 4), ('aversio', 3)], [r_rod], warp=2,
-      extra="The inert rod is finished at an Ara Vitae of at least tier 3 (the fourth), given 20,000 EV. The wand fills from "
-            "its owner's soul network at 5 EV for every hundredth of a vis (4 with an alchemical cap), one vis of each "
-            "primal every five seconds, and binds itself to whoever carries it first.")
+      extra="You finish the inert rod at an Ara Vitae of the third tier or higher, which must pour 20,000 EV into it. "
+            "The wand then fills from its owner's soul network, five EV for every hundredth of a vis, or four with an "
+            "alchemical cap. It gathers one vis of each primal every five seconds, and it binds itself to whoever carries "
+            "it first.")
 entry('rod_blood_staff', 'ROD_blood_staff', -3, -2, f'{NS}:blood_staff_rod', [f'{T}:rod_silverwood', f'{NS}:rod_blood'],
       [('victus', 8), ('aqua', 7), ('aversio', 6)], [r_staff], meta=['spiky'],
-      extra="The core is made from a blood rod and a weak blood shard.")
+      extra="You make the staff core from a finished blood rod and a weak blood shard. Like the rod, it "
+            "drinks from your soul network.")
 entry('cap_alchemical', 'CAP_alchemical', -3, -3, f'{NS}:alchemical_cap', [f'{NS}:rod_blood', f'{T}:cap_gold'],
       [('victus', 4), ('instrumentum', 1), ('aqua', 3)], [r_cap], complexity=2,
-      extra="With the default setting a hundredth of a vis costs 4 EV with this cap, not 5.")
+      extra="With this cap on a blood rod, a hundredth of a vis costs you four EV instead of five, so your soul network "
+            "pays a little less for every vis the wand gathers.")
 entry('bloodwell', 'BLOODWELL', 1, -1, f'{NS}:bloodwell', [f'{NS}:bloodmagic'],
       [('victus', 5), ('cognitio', 4), ('sensus', 3)], [r_well], complexity=1,
       extra="Bound Scribing Tools, made from crystal scribing tools in a binding array, pay 10,000 EV when spent and then "
             "give four to seven points of every primal aspect. They are not part of this research.")
 entry('bloodrapier', 'BLOODRAPIER', 1, -2, f'{NS}:blood_rapier', [f'{NS}:bloodmagic', f'{T}:infusion', f'{T}:base_eldritch'],
       [('victus', 16), ('desiderium', 12), ('aversio', 12), ('praecantatio', 12)], [r_rapier], warp=2, complexity=3,
-      extra="It takes a quarter of the victim's network (at least 4,000 EV) and gives them Blood Seal for a minute: while it "
-            "lasts their network can only fall.")
+      extra="It takes a quarter of the victim's network, never less than 4,000 EV, and lays a Blood Seal on them for a "
+            "minute. While the seal lasts, their network can only fall.")
 entry('eldritchorb', 'ELDRITCHORB', 1, -3, f'{NS}:eldritch_blood_orb',
       [f'{NS}:bloodmagic', f'{T}:infusion', f'{T}:primordial_pearl', f'{T}:base_eldritch'],
       [('victus', 24), ('vacuos', 32), ('vitreus', 24), ('alienis', 12)], [r_orb], warp=3, complexity=3, meta=['spiky'],
-      extra="It is a tier 6 orb, one above the Divinus orb. The primordial pearl is worn, not used up.")
+      extra="It is an orb of the sixth tier, one above the Divinus orb. The primordial pearl is worn, not used up.")
 
 # ---------------------------------------------------------------- items: models, art, names
 ITEMS = {  # item -> (original icon, model parent)

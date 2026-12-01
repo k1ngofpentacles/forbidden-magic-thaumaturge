@@ -370,6 +370,29 @@ for r in CAT['research']:
     obj['complexity'] = complexity
     w(f'data/{NS}/thaumaturge/research_entry/{key}.json', obj)
 
+# English research text brought up to the port's mechanics (text step, 2026-12-01). Only en_us: the other languages keep
+# the original translations. Each fix names the sentence it replaces or the stage it extends; carried-over sentences
+# are otherwise never touched.
+WRATH_OLD = ("Unlike the original monster spawners, the Wrath Cage responds to redstone controls instead of the presence "
+             "of human beings and can run much faster than the ancient devices.")
+WRATH_NEW = ("Like the original monster spawners, the Wrath Cage stirs only when a human being stands within sixteen "
+             "blocks of it, but it also answers to redstone controls and can run much faster than the ancient devices.")
+# 16-block player gate kept (user, 2026-11-28; docs/PORT_STATUS.md "Kept deviation"); a redstone signal still stops it.
+assert WRATH_OLD in lang['en_us'][f'research.{NS}.wrathcage.stage_0'], 'Wrath Cage sentence changed upstream'
+# Emerald ore in an Infernal Furnace (E1, 0.2.9: #c:ores/emerald -> emerald fragment, chance 0.25). Stage 1 repeated
+# stage 0 before; it now carries the furnace sentence after the original page.
+EMERALD_ADD = ("<BR><BR>You have also noticed that emerald ore smelted in an Infernal Furnace now and then leaves an "
+               "emerald fragment behind, about one time in four, and more often with bellows at its side.")
+# A language whose line still equals the English one is untranslated (the writer drops it so the game falls back to
+# English); change it the same way, or it would keep the old English line.
+_k_wrath, _k_em = f'research.{NS}.wrathcage.stage_0', f'research.{NS}.transemerald.stage_1'
+_en_wrath, _en_em = lang['en_us'][_k_wrath], lang['en_us'][_k_em]
+for code in lang:
+    if lang[code].get(_k_wrath) == _en_wrath:
+        lang[code][_k_wrath] = _en_wrath.replace(WRATH_OLD, WRATH_NEW)
+    if lang[code].get(_k_em) == _en_em:
+        lang[code][_k_em] = _en_em + EMERALD_ADD
+
 # ------------------------------------------------------------------ aspect lang
 for a in CAT['aspects']:
     tag = a['id'].split(':')[1]

@@ -133,3 +133,10 @@ original first. Bug fixes, so no QA check; pack test `fm_audit` (4 GameTests).
 ## 0.2.11 (background moved to Castle Lib)
 
 - The research tab background is drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/forbiddenmagic/castlelib/research_backgrounds.json`; the module's own mixin, `forbiddenmagic.client.mixins.json` and `ResearchBackdrop` are deleted. No behaviour change. Pack test `fm_bg` checks the data file and that castlelib is loaded.
+
+## 0.2.12 (research text step, 2026-12-01)
+
+- English research text brought up to the mechanics: Wrath Cage stage 0 states the kept 16-block player gate (the
+  original sentence said redstone instead of players); Emerald Transmutation stage 1 adds the Infernal Furnace emerald
+  fragment. Our own addenda (Botania and Neo Vitae entries) rewritten to pass the `/text-style` lint (0 FAIL). Text only,
+  all through the generators (`WRATH_OLD`/`WRATH_NEW`, `EMERALD_ADD` in `gen_thaumaturge_data.py`).

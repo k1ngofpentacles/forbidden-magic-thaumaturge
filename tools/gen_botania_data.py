@@ -123,22 +123,25 @@ entry('schools', 'SCHOOLS', -1, 1, 'minecraft:enchanting_table', [], [], [], stu
 entry('botany', 'BOTANY', -3, 3, f'{B}:lexicon', [f'{NS}:schools'], [], [], stub=True, meta=['round', 'autounlock'])
 entry('rod_livingwood', 'ROD_livingwood', -1, 3, f'{NS}:livingwood_rod',
       [f'{NS}:botany', f'{T}:rod_silverwood', f'{T}:infusion'], [('herba', 14), ('praecantatio', 4)], [r_living],
-      extra="The infusion leaves a dormant rod. Toss it into a mana pool holding 10,000 mana to wake it. Only a wand on my "
-            "hotbar draws mana: eight mana for every hundredth of a vis, one vis of each primal every two seconds.",
+      extra="The infusion leaves you a dormant rod, which wakes when you toss it into a mana pool holding 10,000 mana. "
+            "The finished wand drinks from the mana you carry only while you keep it ready at hand. It pays eight mana for "
+            "every hundredth of a vis, and takes one vis of each primal every two seconds.",
       warp=2)
 entry('cap_manasteel', 'CAP_manasteel', 1, 2, f'{NS}:manasteel_cap', [f'{NS}:rod_livingwood'],
       [('auram', 6), ('praecantatio', 4), ('metallum', 4)], [r_manasteel],
       extra="The inert caps wake in a mana pool for 1,000 mana. On a mana-drinking wand they lower the price to six mana.")
 entry('rod_dreamwood', 'ROD_dreamwood_staff', 1, 3, f'{NS}:dreamwood_staff_rod',
       [f'{NS}:rod_livingwood', f'{T}:rod_silverwood'], [('herba', 16), ('praecantatio', 8), ('alienis', 6)], [r_dream, r_staff],
-      extra="Infuse the dreamwood rod as for livingwood, wake it in a mana pool with 10,000 mana, then bind two of them "
-            "with pixie dust into a staff core of 250 vis.")
+      extra="You infuse the dreamwood rod as you did the livingwood one and wake it in a mana pool with 10,000 mana. "
+            "Two of them, bound with pixie dust, make a staff core of 250 vis.")
 entry('cap_elementium', 'CAP_elementium', 3, 3, f'{NS}:elementium_cap', [f'{NS}:rod_dreamwood'],
       [('ignis', 8), ('praecantatio', 12), ('aqua', 8), ('aer', 8), ('terra', 8)], [r_elem_inert, r_elem], complexity=3,
-      extra="Like manasteel, elementium lowers a mana-drinking wand's price to six mana.")
+      extra="You have found that elementium, like manasteel, lowers the price of a mana-drinking wand to six mana for "
+            "every hundredth of a vis.")
 entry('cap_terrasteel', 'CAP_terrasteel', 3, 2, f'{NS}:terrasteel_cap', [f'{NS}:cap_manasteel'],
       [('potentia', 1), ('metallum', 1)], [], complexity=1,
-      extra="It is made at an ordinary crafting table, from terrasteel nuggets in the shape of a cap.")
+      extra="You need no infusion for this one: terrasteel nuggets, laid in the shape of a cap at an ordinary crafting "
+            "table, are enough.")
 
 # ---------------------------------------------------------------- the flowers (ForbiddenBotany.java:244-303)
 # Euclidaisy, Whisperweed, Tainthistle; code in integration/botania/BotaniaFlowers. The Bloodthorn is not ported: its
@@ -213,8 +216,8 @@ entry('whisperweed', 'WHISPERWEED', -4, 5, f'{NS}:whisperweed', [f'{NS}:botany']
             "aspect to one of them, mostly primal, and one time in five a few more and some temporary warp.")
 entry('tainthistle', 'TAINTHISTLE', -2, 5, f'{NS}:tainthistle', [f'{NS}:botany', f'{T}:infusion'],
       [('herba', 8), ('vitium', 10), ('praecantatio', 4)], [r_thistle],
-      extra="Every four seconds it drinks all flux goo and gas within four blocks and burns them for mana, three mana "
-            "every second tick, up to 200 seconds of fuel.")
+      extra="Every four seconds it drinks all flux goo and gas within four blocks and burns them for mana, thirty mana "
+            "a second, with room for up to 200 seconds of fuel.")
 
 # ---------------------------------------------------------------- items: models, art, names
 ITEMS = {  # item -> original icon
