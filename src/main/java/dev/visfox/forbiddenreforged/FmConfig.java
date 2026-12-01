@@ -1,6 +1,8 @@
 package dev.visfox.forbiddenreforged;
 
+import java.util.Collections;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -91,8 +93,21 @@ public final class FmConfig {
       return SPEC.isLoaded() ? (Boolean)emeraldTrans.get() : (Boolean)emeraldTrans.getDefault();
    }
 
+   /** The parsed list for the config string it came from: re-parsed only when the value changes (was once per drop). */
+   private static volatile Map.Entry<String, Set<Item>> garbageCache;
+
    public static Set<Item> garbageBlocks() {
       String raw = SPEC.isLoaded() ? (String)garbageBlocks.get() : (String)garbageBlocks.getDefault();
+      Map.Entry<String, Set<Item>> cached = garbageCache;
+      if (cached != null && cached.getKey().equals(raw)) {
+         return cached.getValue();
+      }
+      Set<Item> parsed = parseGarbage(raw);
+      garbageCache = Map.entry(raw, parsed);
+      return parsed;
+   }
+
+   private static Set<Item> parseGarbage(String raw) {
       Set<Item> result = new LinkedHashSet<>();
 
       for (String part : raw.split(";")) {
@@ -106,6 +121,6 @@ public final class FmConfig {
          }
       }
 
-      return result;
+      return Collections.unmodifiableSet(result);
    }
 }

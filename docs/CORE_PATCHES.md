@@ -29,3 +29,4 @@ unchanged except:
 | `client/WrathCageRenderer.java` (0.2.5) | Resolves the cage mob id through `FmSpawnerMobs.baseId` | A pseudo id has no entity type (the registry default would draw a pig) |
 | `integration/runtime/HostEntityClassificationServices.java` (0.2.5) | New default method `taintMob(ServerLevel, LivingEntity)` (no-op) | Host taint hook; `TtHostAdapter` calls `TaintInfection.tryInfect` (host internal, on the host-update watch list with `MobTraits`) |
 | `assets/forbiddenmagic/lang/en_us.json` (0.2.5) | `entity.forbiddenmagic.tainted_*` names | Crystal and creative-tab names (Russian and other languages fall back to English) |
+| `FmConfig.java` (triage, 2026-12-01) | `garbageBlocks()` caches the parsed set against the config string it came from and returns it read-only | It was re-parsed (split, `ResourceLocation.parse`, registry look-up) for every drop a Consuming tool made; pack test `fm_triage` |
