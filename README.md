@@ -1,32 +1,62 @@
 # Forbidden Magic (Thaumaturge)
 
-Forbidden Magic for NeoForge 1.21.1 on **Thaumaturge**. It is built from
-Forbidden Magic: Reforged's core (MIT, by Tanjiro / MxxFoxx2) with a new adapter for
-Thaumaturge, and carries SpitefulFox's original content (WTFPL): the sin aspects, nether shards, morphic
-tools, the Wrath Cage, the Blink Focus and the rest of the Apocrypha.
-
-It adds the Corpus (flesh) aspect, TC4's FLESH, next to the sins. With Botania Revived installed it adds the livingwood and
-dreamwood wand cores, the manasteel, elementium and terrasteel caps and the Euclidaisy, Whisperweed and Tainthistle;
-with Neo Vitae, the Blood Magic family (Blood Rod, Blood Staff Core, Alchemical Wand Cap, Bloody Scrivener's Tools, Rapier of the Strix, Eldritch Blood Orb).
+Forbidden Magic for NeoForge 1.21.1 on **Thaumaturge**. It is built from Forbidden Magic: Reforged's core (MIT, by
+Tanjiro / MxxFoxx2) with a new adapter for Thaumaturge, and carries SpitefulFox's original content (WTFPL): the sin
+aspects, nether shards, morphic tools, the Wrath Cage, the Blink Focus and the rest of the Apocrypha.
 
 Made for the moving castle pack; Thaumic Concilium's port requires it.
 
-Current version: **2.0.3-thaumaturge.0.2.12**.
+Current version: **2.0.3-thaumaturge.0.2.13**. Minecraft 1.21.1, NeoForge.
 
-- Requires: Minecraft 1.21.1, NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+,
-  [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0+ (draws the research tab background)
-- Optional: Thaumic Additions CE (supplies the infernum aspect; a fallback is built in), Thaumaturge Tinker 1.1.3+,
-  Botania Revived, Neo Vitae
+## Requirements
+
+- Required: NeoForge 21.1.265+, Thaumaturge 1.1.x (1.1.0 up to, not including, 1.2), Curios 9.5.1+,
+  [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0+ (draws the research tab background; data only)
+- Optional: Thaumic Additions CE (supplies the infernum aspect), Thaumaturge Tinker 1.1.3+, Botania Revived, Neo Vitae.
+  Thaumic Horizons and Witchery Remake are not listed as dependencies; their extra data applies only when they are loaded.
 
 Never install it alongside Forbidden Magic: Reforged (same mod id) or a Thaumcraft 4 port.
 
-See `docs/PORT_STATUS.md` for what maps to what, `docs/CORE_PATCHES.md` for changes to the Reforged core, and
-`tools/README.md` for the data generators.
+## From the original
+
+- **Aspects**: the sin aspects, including Infernus (mapped to Thaumic Additions' infernum when present).
+- **Research**: the Apocrypha tab, 30 entries, opened after Thaumaturge's infusion unlock; 33 recipes, 8 enchantment infusions.
+- **Enchantments** (applied by infusion): Wrath, Impact (3x3 break) and the other dark enchantments.
+- **Tools**: morph pickaxe, shovel, sword and axe; Skull axe; Diabolist Fork; Spork.
+- **Blocks**: tainted log, leaves, planks, sapling and stone; the Wrath Cage.
+- **Spells and gear**: Blink Focus with the Hellfire and Pandemonium upgrades; Ring of Nutrition; Collar of Pain
+  (banks vis on the stack); Crystalwell and Primewell scribing tools; Balanced Shard.
+- **Other**: Emerald Transmutation, the Consuming garbage list, villager trades, the Witchery demon aspect (data only),
+  the Corpus (flesh) aspect, tainted imprints of pig, sheep, cow, chicken and villager.
+- **With Botania**: livingwood and dreamwood wand rods, manasteel, elementium and terrasteel caps, and the Euclidaisy,
+  Whisperweed and Tainthistle. The Bloodthorn is registered but also needs Neo Vitae.
+- **With Neo Vitae**: Blood Rod, Blood Staff Core, Alchemical Wand Cap, Bloody Scrivener's Tools, Rapier of the Strix,
+  Eldritch Blood Orb, Bloodwell and Boundwell, Ritual of Sanity.
+
+Not yet ported: Thaumic Tinkerer enchanter costs (that table cannot be extended); the Ars Magica witchwood rods and
+vinteum cap and the Equivalent Exchange rod (ids exist, hidden, no recipe).
+
+## New in this port
+
+- **Balanced Shard variant with Thaumic Horizons**: when Horizons is loaded, the Balanced Shard recipes also use its
+  wisp essence.
+- **Wrath Cage player gate**: the cage only spawns while a player is within 16 blocks.
+- **Castle Lib research background**: the Apocrypha tab is drawn by Castle Lib.
+
+## Experimental (moving to Interstice)
+
+These additions are still in this jar and will move to the separate content mod Interstice.
+
+- Infernum fallback datapack: defines `thaumadditions:infernum` when Thaumic Additions is absent.
+- Botania floating flower variants and potted flowers.
 
 ## Download
 
 Take the newest build from the [Releases](../../releases) page. Builds marked **pre-release** have passed the automated
 tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of any release.
+
+See `docs/PORT_STATUS.md` for what maps to what, `docs/CORE_PATCHES.md` for changes to the Reforged core, and
+`tools/README.md` for the data generators.
 
 ## Building
 
