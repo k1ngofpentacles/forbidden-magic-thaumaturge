@@ -17,6 +17,7 @@ from collections import OrderedDict
 
 ROOT = 'src/main/resources'
 NS = 'forbiddenmagic'
+FALLBACK = 'packs/infernum_fallback'   # under ROOT; must match TtFallbackPacks.INFERNUM_PACK
 T = 'thaumaturge'
 CAT = json.load(open('tools/catalog.json'))
 # Thaumaturge's own data maps, needed to merge object/entity aspects. The workspace's tools/decompile.ps1 unpacks
@@ -143,9 +144,14 @@ for a in CAT['aspects']:
     comps = [aspect(c) for c in a['components']]
     obj = {'tag': None, 'color': a['color'], 'components': comps, 'blend': BLEND.get(a['blendMode'], 771), 'texture': a['texture']}
     if a['id'] == f'{NS}:infernus':
-        # The infernus aspect is Thaumic Additions CE's thaumadditions:infernum: no aspect file is written here.
-        # The fallback for when TA CE is absent moved to Interstice (tools/gen_forbiddenmagic.py).
-        continue
+        # Fallback for Thaumic Additions CE's infernum. It must not sit at TA CE's own path in our jar: datapacks
+        # override by path, so a conditioned copy there would shadow TA CE's file and leave infernum undefined.
+        # It lives in a built-in pack that TtFallbackPacks registers only when thaumadditions is absent.
+        # (Briefly in Interstice in 0.3.0; back here since 0.3.1, USER card 2026-12-03 "Back in Forbidden Magic".)
+        obj['tag'] = 'infernum'
+        w(f'{FALLBACK}/pack.mcmeta',
+          {'pack': {'pack_format': 48, 'description': 'Forbidden Magic: infernum aspect without Thaumic Additions'}})
+        w(f'{FALLBACK}/data/thaumadditions/thaumaturge/aspect/infernum.json', obj)
     else:
         obj['tag'] = a['id'].split(':')[1]
         w(f'data/{NS}/thaumaturge/aspect/{obj["tag"]}.json', obj)

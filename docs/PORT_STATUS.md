@@ -8,7 +8,7 @@ Legend: ✅ ported · 🟡 partial · ⬜ not available
 
 | Area | Status | Notes |
 |---|---|---|
-| Sin aspects | ✅ | `forbiddenmagic:ira`, `gula`, `invidia`, `superbia`, `desidia`, `luxuria`. Infernus is Thaumic Additions CE's `thaumadditions:infernum`, with a fallback datapack when that mod is absent (the fallback moved to Interstice). `general.no_lust` (default false) removes Luxuria and its content; the lust shard becomes the Despair Shard, as the original |
+| Sin aspects | ✅ | `forbiddenmagic:ira`, `gula`, `invidia`, `superbia`, `desidia`, `luxuria`. Infernus is Thaumic Additions CE's `thaumadditions:infernum`, with a fallback datapack when that mod is absent (`TtFallbackPacks`; briefly in Interstice in 0.3.0, back here since 0.3.1). `general.no_lust` (default false) removes Luxuria and its content; the lust shard becomes the Despair Shard, as the original |
 | Research tab "Apocrypha" | ✅ | 30 entries, original layout. Opens after Thaumaturge's `unlock_infusion`. Two stages per entry (theory, then recipes); STUB/auto-unlock entries have one |
 | Recipes | ✅ | 14 infusion, 8 enchantment infusion, 4 crucible, 2 arcane plus the vanilla crafting recipes |
 | Enchantments | ✅ | Real enchantments applied in Thaumaturge's infusion matrix through `forbiddenmagic:infusion_enchantment`, which reports Thaumaturge's infusion-enchantment recipe type (Thaumaturge's own type only takes its fixed list) |

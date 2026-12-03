@@ -12,7 +12,7 @@ Current version: **2.0.3-thaumaturge.0.2.13**. Minecraft 1.21.1, NeoForge.
 
 - Required: NeoForge 21.1.265+, Thaumaturge 1.1.x (1.1.0 up to, not including, 1.2), Curios 9.5.1+,
   [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0+ (draws the research tab background; data only)
-- Optional: Thaumic Additions CE (supplies the infernum aspect), Thaumaturge Tinker 1.1.3+, Botania Revived, Neo Vitae.
+- Optional: Thaumic Additions CE (supplies the infernum aspect; without it Forbidden Magic defines infernum itself), Thaumaturge Tinker 1.1.3+, Botania Revived, Neo Vitae.
   Thaumic Horizons and Witchery Remake are not listed as dependencies; their extra data applies only when they are loaded.
 
 Never install it alongside Forbidden Magic: Reforged (same mod id) or a Thaumcraft 4 port.
@@ -47,7 +47,6 @@ vinteum cap and the Equivalent Exchange rod (ids exist, hidden, no recipe).
 
 These additions now live in the separate content mod Interstice (install it to keep them).
 
-- Infernum fallback datapack: defines `thaumadditions:infernum` when Thaumic Additions is absent.
 - Botania floating flower variants and potted flowers (`interstice:floating_<flower>`, `interstice:potted_<flower>`).
 
 ## Download
