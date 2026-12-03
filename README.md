@@ -45,12 +45,22 @@ vinteum cap and the Equivalent Exchange rod (ids exist, hidden, no recipe).
 
 ## Moved to Interstice
 
-These additions now live in the separate content mod Interstice (install it to keep them).
+These additions now live in the separate content mod Interstice (install it to keep them). Interstice is not public
+yet; it ships in a later release. Without it, Forbidden Magic runs on its own.
 
 - Botania floating flower variants and potted flowers (`interstice:floating_<flower>`, `interstice:potted_<flower>`).
 
+## Looks still owed
+
+The mechanics work; these visual pieces are still being made:
+
+- Blink: a short push of the view on arrival, and a landing pose when you arrive on the ground.
+- Hellfire: the wand struck down at the stone.
+- Shovel of the Purifier: the original's small bolts to each cleared spot of flux.
+
 ## Download
 
+The current pre-release is [0.3.1](https://github.com/k1ngofpentacles/forbidden-magic-thaumaturge/releases/tag/v0.3.1).
 Take the newest build from the [Releases](../../releases) page. Builds marked **pre-release** have passed the automated
 tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of any release.
 
