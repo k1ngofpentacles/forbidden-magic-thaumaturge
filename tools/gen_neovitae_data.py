@@ -214,30 +214,20 @@ B = 'botania'
 w(f'data/{NS}/recipe/ara_vitae/bloodthorn.json', {
     'neoforge:conditions': BCOND, 'type': f'{NV}:ara_vitae_recipe', 'bloodNeeded': 15000, 'craftSpeed': 25, 'drainSpeed': 50,
     'input': it(f'{B}:red_mystical_flower'), 'minTier': 3, 'output': {'count': 1, 'id': f'{NS}:bloodthorn'}})
-w(f'data/{NS}/recipe/floating_bloodthorn.json', {
-    'neoforge:conditions': BCOND, 'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{B}:floating_flower',
-    'ingredients': [{'tag': f'{B}:floating_flowers'}, own('bloodthorn')], 'result': {'count': 1, 'id': f'{NS}:floating_bloodthorn'}})
-for prefix in ('', 'floating_', 'potted_'):
-    w(f'assets/{NS}/blockstates/{prefix}bloodthorn.json', {'variants': {'': {'model': f'{NS}:block/{prefix}bloodthorn'}}})
-    pools = [{'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-              'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{prefix}bloodthorn' if prefix != 'potted_' else 'minecraft:flower_pot'}]}]
-    if prefix == 'potted_':
-        pools.append({'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-                      'entries': [{'type': 'minecraft:item', 'name': f'{NS}:bloodthorn'}]})
-    w(f'data/{NS}/loot_table/blocks/{prefix}bloodthorn.json', {
-        'neoforge:conditions': BCOND, 'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/{prefix}bloodthorn', 'pools': pools})
+# The floating and potted Bloodthorn are Interstice's: mods/interstice/tools/gen_forbiddenmagic.py
+w(f'assets/{NS}/blockstates/bloodthorn.json', {'variants': {'': {'model': f'{NS}:block/bloodthorn'}}})
+w(f'data/{NS}/loot_table/blocks/bloodthorn.json', {
+    'neoforge:conditions': BCOND, 'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/bloodthorn',
+    'pools': [{'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+               'entries': [{'type': 'minecraft:item', 'name': f'{NS}:bloodthorn'}]}]})
 w(f'assets/{NS}/models/block/bloodthorn.json', {'parent': f'{B}:block/shapes/cross', 'textures': {'cross': f'{NS}:block/bloodthorn'}})
-floating_model = {'parent': 'minecraft:block/block', 'flower': {'parent': f'{NS}:block/bloodthorn'}, 'loader': f'{B}:floating_flower'}
-w(f'assets/{NS}/models/block/floating_bloodthorn.json', floating_model)
-w(f'assets/{NS}/models/block/potted_bloodthorn.json', {'parent': 'minecraft:block/flower_pot_cross', 'textures': {'plant': f'{NS}:block/bloodthorn'}})
 w(f'assets/{NS}/models/item/bloodthorn.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:block/bloodthorn'}})
-w(f'assets/{NS}/models/item/floating_bloodthorn.json', floating_model)
 if os.path.isdir(ART):
     os.makedirs(f'{ROOT}/assets/{NS}/textures/block', exist_ok=True)
     shutil.copyfile(f'{ART}/blocks/bloodthorn.png', f'{ROOT}/assets/{NS}/textures/block/bloodthorn.png')
-# Botania tags and flower pots list the Bloodthorn as an optional entry: see gen_botania_data.py
+# Botania special flower tags list the Bloodthorn as an optional entry: see gen_botania_data.py
 name = old['tile.botania:flower.bloodthorn.name']
-L.update({f'block.{NS}.bloodthorn': name, f'block.{NS}.floating_bloodthorn': f'Floating {name}', f'block.{NS}.potted_bloodthorn': f'Potted {name}'})
+L.update({f'block.{NS}.bloodthorn': name})
 
 p = f'{ROOT}/assets/{NS}/lang/en_us.json'
 cur = json.load(open(p, encoding='utf-8'))

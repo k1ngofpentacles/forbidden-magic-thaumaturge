@@ -1,5 +1,6 @@
 package dev.visfox.forbiddenreforged.integration.neovitae;
 
+import dev.movingcastle.castlelib.shared.neovitae.NvLp;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;

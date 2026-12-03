@@ -1,5 +1,6 @@
 package dev.visfox.forbiddenreforged.integration.neovitae;
 
+import dev.movingcastle.castlelib.shared.neovitae.NvLp;
 import com.breakinblocks.neovitae.api.soul.AnimaTicket;
 import com.breakinblocks.neovitae.api.soul.IAnima;
 import com.breakinblocks.neovitae.api.soul.SyphonResult;

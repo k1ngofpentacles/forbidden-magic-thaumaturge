@@ -8,3 +8,4 @@ Both are already in the moving castle pack's `mods` folder (and in `thaumic-conc
 Thaumaturge Tinker and Thaumic Additions CE are optional at runtime and not needed to compile.
 - Botania Revived 2.0.4 (`Botania-Revived-1.21.1-2.0.4-NeoForge.jar`, optional: mana API for the livingwood and dreamwood rods)
 - Neo Vitae 1.1.54 (`neovitae-1.21.1-1.1.54.jar`, MIT, optional: the Blood Magic family; only `integration/neovitae` touches it)
+- Castle Lib 0.7.8.1 (`castlelib-0.7.8.1-neoforge-1.21.1-0.7.8.1.jar`, from `mods/interstice/libs`): shared `BotaniaMana` and `NvLp`

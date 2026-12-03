@@ -43,12 +43,12 @@ vinteum cap and the Equivalent Exchange rod (ids exist, hidden, no recipe).
 - **Wrath Cage player gate**: the cage only spawns while a player is within 16 blocks.
 - **Castle Lib research background**: the Apocrypha tab is drawn by Castle Lib.
 
-## Experimental (moving to Interstice)
+## Moved to Interstice
 
-These additions are still in this jar and will move to the separate content mod Interstice.
+These additions now live in the separate content mod Interstice (install it to keep them).
 
 - Infernum fallback datapack: defines `thaumadditions:infernum` when Thaumic Additions is absent.
-- Botania floating flower variants and potted flowers.
+- Botania floating flower variants and potted flowers (`interstice:floating_<flower>`, `interstice:potted_<flower>`).
 
 ## Download
 

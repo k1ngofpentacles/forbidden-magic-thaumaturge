@@ -6,7 +6,6 @@ import dev.visfox.forbiddenreforged.integration.api.HostAdapterRegistry;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.BlinkFocusEffect;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtCapabilities;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtEnchantInfusion;
-import dev.visfox.forbiddenreforged.integration.thaumaturge.TtFallbackPacks;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtHostAdapter;
 import dev.visfox.forbiddenreforged.integration.thaumaturge.TtWands;
 import dev.visfox.forbiddenreforged.integration.botania.BotaniaFlowers;
@@ -33,7 +32,6 @@ public final class ForbiddenMagic {
       BlinkFocusEffect.register(modEventBus);
       TtCapabilities.register(modEventBus);
       TtEnchantInfusion.register(modEventBus);
-      TtFallbackPacks.register(modEventBus);
       HostAdapterRegistry.require().registerAspects(ForbiddenMagicAspectCatalog.definitions(!FmConfig.lustDisabled()));
       HostAdapterRegistry.require().registerAspectTags();
       FmComponents.register(modEventBus);

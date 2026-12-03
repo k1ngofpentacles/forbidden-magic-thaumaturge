@@ -168,31 +168,17 @@ w(f'data/{NS}/recipe/arcane_workbench/whisperweed.json', {
     'vis': 60, 'crystals': [{'aspect': f'{T}:{a}', 'amount': 1} for a in PRIMALS],
     'research': gate('whisperweed'), 'result': {'count': 1, 'id': f'{NS}:whisperweed'}})
 r_whisper = f'{NS}:arcane_workbench/whisperweed'
-# A floating flower is made the way every Botania flower is: any floating flower plus the flower.
-for f in FLOWERS:
-    w(f'data/{NS}/recipe/floating_{f}.json', {
-        'neoforge:conditions': COND, 'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'group': f'{B}:floating_flower',
-        'ingredients': [{'tag': f'{B}:floating_flowers'}, it(f'{NS}:{f}')], 'result': {'count': 1, 'id': f'{NS}:floating_{f}'}})
+# The floating and potted variants (recipes, blocks, models, loot, tags) are Interstice's: mods/interstice/tools/gen_forbiddenmagic.py
 
 # ---------------------------------------------------------------- the flowers: blocks, models, loot, tags
 for f in FLOWERS:
-    for prefix in ('', 'floating_', 'potted_'):
-        w(f'assets/{NS}/blockstates/{prefix}{f}.json', {'variants': {'': {'model': f'{NS}:block/{prefix}{f}'}}})
-        w(f'data/{NS}/loot_table/blocks/{prefix}{f}.json', {
-            'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/{prefix}{f}',
-            'pools': [{'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-                       'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{prefix}{f}'}]}
-                      ] if prefix != 'potted_' else [
-                {'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-                 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:flower_pot'}]},
-                {'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
-                 'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{f}'}]}]})
+    w(f'assets/{NS}/blockstates/{f}.json', {'variants': {'': {'model': f'{NS}:block/{f}'}}})
+    w(f'data/{NS}/loot_table/blocks/{f}.json', {
+        'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/{f}',
+        'pools': [{'rolls': 1.0, 'bonus_rolls': 0.0, 'conditions': [{'condition': 'minecraft:survives_explosion'}],
+                   'entries': [{'type': 'minecraft:item', 'name': f'{NS}:{f}'}]}]})
     w(f'assets/{NS}/models/block/{f}.json', {'parent': f'{B}:block/shapes/cross', 'textures': {'cross': f'{NS}:block/{f}'}})
-    floating_model = {'parent': 'minecraft:block/block', 'flower': {'parent': f'{NS}:block/{f}'}, 'loader': f'{B}:floating_flower'}
-    w(f'assets/{NS}/models/block/floating_{f}.json', floating_model)
-    w(f'assets/{NS}/models/block/potted_{f}.json', {'parent': 'minecraft:block/flower_pot_cross', 'textures': {'plant': f'{NS}:block/{f}'}})
     w(f'assets/{NS}/models/item/{f}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:block/{f}'}})
-    w(f'assets/{NS}/models/item/floating_{f}.json', floating_model)
     if os.path.isdir(ART):
         os.makedirs(f'{ROOT}/assets/{NS}/textures/block', exist_ok=True)
         shutil.copyfile(f'{ART}/blocks/{f}.png', f'{ROOT}/assets/{NS}/textures/block/{f}.png')
@@ -202,8 +188,6 @@ for kind in ('functional', 'generating'):
     fl = [f for f in FLOWERS if FLOWER_KIND[f] == kind] + (['bloodthorn'] if kind == 'functional' else [])   # Bloodthorn: gen_neovitae_data.py, optional entries
     for domain in ('block', 'item'):
         w(f'data/{B}/tags/{domain}/{kind}_special_flowers.json', opt([f'{NS}:{f}' for f in fl]))
-        w(f'data/{B}/tags/{domain}/{kind}_floating_flowers.json', opt([f'{NS}:floating_{f}' for f in fl]))
-w('data/minecraft/tags/block/flower_pots.json', opt([f'{NS}:potted_{f}' for f in FLOWERS + ('bloodthorn',)]))
 
 # ---------------------------------------------------------------- research (original positions and parents)
 entry('euclidaisy', 'EUCLIDAISY', -3, 5, f'{NS}:euclidaisy', [f'{NS}:botany', f'{T}:infusion'],
@@ -242,8 +226,6 @@ L.update({
 for f in FLOWERS:
     name = old[f'tile.botania:flower.{f}.name']
     L[f'block.{NS}.{f}'] = name
-    L[f'block.{NS}.floating_{f}'] = f'Floating {name}'
-    L[f'block.{NS}.potted_{f}'] = f'Potted {name}'
 # Assembled wands are named "<cap> <rod> Wand" from these keys (ItemWand.getName). Original part names where they exist.
 RODS = {'tainted': 'Tainted', 'infernal': 'Infernal', 'profane': 'Profane', 'profaned': 'Profaned',
         'equivalent': 'Equivalent', 'neutronium': 'Neutronium', 'witchwood': 'Witchwood', 'blood': 'Blood',

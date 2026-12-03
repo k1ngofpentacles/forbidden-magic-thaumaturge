@@ -1,5 +1,6 @@
 package dev.visfox.forbiddenreforged.integration.neovitae;
 
+import dev.movingcastle.castlelib.shared.neovitae.NvLp;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;

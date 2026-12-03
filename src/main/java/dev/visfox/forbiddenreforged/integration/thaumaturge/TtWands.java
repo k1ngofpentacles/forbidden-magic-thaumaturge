@@ -20,7 +20,7 @@ import dev.visfox.forbiddenreforged.core.wand.WandPartsAccess;
 import dev.visfox.forbiddenreforged.core.wand.WandRodKind;
 import dev.visfox.forbiddenreforged.core.wand.WandVisAccess;
 import dev.visfox.forbiddenreforged.integration.api.HostAdapterRegistry;
-import dev.visfox.forbiddenreforged.integration.botania.BotaniaMana;
+import dev.movingcastle.castlelib.shared.botania.BotaniaMana;
 import net.neoforged.fml.ModList;
 import java.util.LinkedHashMap;
 import java.util.List;

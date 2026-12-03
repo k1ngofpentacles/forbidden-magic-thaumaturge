@@ -70,10 +70,10 @@ Forbidden Magic 0.574, via the Forbidden Magic: Reforged port's host-agnostic co
     ordering="AFTER"
     side="BOTH"
 
-# Research tab background drawn as one copy by Castle Lib's hook, from assets/forbiddenmagic/castlelib/research_backgrounds.json; data only, no compile dependency.
+# Castle Lib: research tab background drawn as one copy by its hook (assets/forbiddenmagic/castlelib/research_backgrounds.json), and the shared BotaniaMana and NvLp helpers FM compiles against.
 [[dependencies.forbiddenmagic]]
     modId="castlelib"
     type="required"
-    versionRange="[0.2.0,)"
+    versionRange="[0.7.8.1,)"
     ordering="AFTER"
     side="BOTH"
